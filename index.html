@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>备战期末考 · 自学复习导航</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-hover: #fbfdff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 14px 32px rgba(15, 23, 42, 0.10);
+      --ml: #2563eb;
+      --ml-soft: rgba(37, 99, 235, 0.10);
+      --dl: #7c3aed;
+      --dl-soft: rgba(124, 58, 237, 0.10);
+      --en: #059669;
+      --en-soft: rgba(5, 150, 105, 0.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-hover: #172033;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #1f2937;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+        --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.45);
+        --ml: #60a5fa;
+        --ml-soft: rgba(96, 165, 250, 0.14);
+        --dl: #a78bfa;
+        --dl-soft: rgba(167, 139, 250, 0.14);
+        --en: #34d399;
+        --en-soft: rgba(52, 211, 153, 0.14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    header {
+      margin-bottom: 36px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ml-soft);
+      color: var(--ml);
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      background: var(--surface-hover);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .ml .icon { background: var(--ml-soft); color: var(--ml); }
+    .dl .icon { background: var(--dl-soft); color: var(--dl); }
+    .en .icon { background: var(--en-soft); color: var(--en); }
+    .card h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 650;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .ml .btn:hover { border-color: var(--ml); background: var(--ml-soft); }
+    .dl .btn:hover { border-color: var(--dl); background: var(--dl-soft); }
+    .en .btn:hover { border-color: var(--en); background: var(--en-soft); }
+    .arrow {
+      color: var(--muted);
+      font-size: 16px;
+      transition: transform 0.15s ease;
+    }
+    .btn:hover .arrow { transform: translateX(3px); }
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">Final Exam Review</span>
+      <h1>备战期末考 · 自学复习导航</h1>
+      <p class="subtitle">涵盖机器学习、深度学习与应用实践、实用英语写作三门课程的交互式复习页面。</p>
+    </header>
+
+    <main class="grid">
+      <section class="card ml">
+        <div class="card-head">
+          <div class="icon">ML</div>
+          <div>
+            <h2>机器学习</h2>
+          </div>
+        </div>
+        <p>10 讲分章复习、课件原页对照、分题型专项刷题与错题纠错本。</p>
+        <div class="links">
+          <a class="btn" href="./ml/">
+            <span>机器学习期末 · 分章练习</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="card dl">
+        <div class="card-head">
+          <div class="icon">DL</div>
+          <div>
+            <h2>深度学习与应用实践</h2>
+          </div>
+        </div>
+        <p>完整课程测验复习题库与期末简答题高分复习指南。</p>
+        <div class="links">
+          <a class="btn" href="./dl/quiz.html">
+            <span>全部测验复习题库</span>
+            <span class="arrow">→</span>
+          </a>
+          <a class="btn" href="./dl/short-answers.html">
+            <span>简答题期末复习指南</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="card en">
+        <div class="card-head">
+          <div class="icon">EN</div>
+          <div>
+            <h2>实用英语写作</h2>
+          </div>
+        </div>
+        <p>题型考点梳理、模板范文与互动自测复习全攻略。</p>
+        <div class="links">
+          <a class="btn" href="./english-writing/">
+            <span>实用英语写作 · 期末复习全攻略</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>GitHub Pages 在线复习站</span>
+      <span>支持桌面端与移动端浏览器直接刷题</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深度学习与应用实践 · 简答题期末复习指南（全8章 45 题）</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-hover: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-2: #475569;
+    --text-3: #64748b;
+    --accent: #4f46e5;
+    --accent-soft: #eef2ff;
+    --accent-border: #c7d2fe;
+    --kw-bg: #fef08a;
+    --kw-text: #713f12;
+    --kw-border: #facc15;
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+    --ok-border: #a7f3d0;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --warn-border: #fde68a;
+    --err: #dc2626;
+    --err-soft: #fef2f2;
+    --err-border: #fecaca;
+    --star: #eab308;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+    --radius: 14px;
+    --sidebar-w: 296px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --surface-hover: #263348;
+    --border: #1f2937;
+    --border-strong: #334155;
+    --text: #f1f5f9;
+    --text-2: #cbd5e1;
+    --text-3: #94a3b8;
+    --accent: #818cf8;
+    --accent-soft: rgba(99, 102, 241, 0.16);
+    --accent-border: rgba(129, 140, 248, 0.35);
+    --kw-bg: rgba(250, 204, 21, 0.22);
+    --kw-text: #fde047;
+    --kw-border: rgba(250, 204, 21, 0.45);
+    --ok: #34d399;
+    --ok-soft: rgba(16, 185, 129, 0.14);
+    --ok-border: rgba(52, 211, 153, 0.35);
+    --warn: #fbbf24;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+    --warn-border: rgba(251, 191, 36, 0.35);
+    --err: #f87171;
+    --err-soft: rgba(239, 68, 68, 0.14);
+    --err-border: rgba(248, 113, 113, 0.35);
+    --code-bg: #020617;
+    --code-text: #cbd5e1;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .layout {
+    display: flex;
+    min-height: 100vh;
+    max-width: 1480px;
+    margin: 0 auto;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 20px 16px 26px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .sidebar::-webkit-scrollbar { width: 6px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+  .brand { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .brand-title { font-size: 16px; font-weight: 800; line-height: 1.3; }
+  .brand-sub { font-size: 12px; color: var(--text-3); margin-top: 3px; }
+  .theme-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 10px;
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+    font-size: 15px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+  }
+  .theme-btn:hover { background: var(--surface-hover); }
+
+  /* 3-mode switcher */
+  .mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-2);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 4px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .14s;
+  }
+  .mode-btn.active { background: var(--accent); color: #fff; box-shadow: var(--shadow-sm); }
+
+  .side-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-3);
+    padding: 0 6px;
+    margin-bottom: 5px;
+  }
+  .nav-list { display: flex; flex-direction: column; gap: 2.5px; }
+  .nav-item {
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-2);
+    padding: 7px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12.8px;
+    transition: all .13s;
+  }
+  .nav-item:hover { background: var(--surface-hover); color: var(--text); }
+  .nav-item.active {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .nav-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav-count {
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-3);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .nav-item.active .nav-count { background: var(--accent); color: #fff; }
+
+  .side-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .side-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-2);
+    padding: 7px 6px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .side-btn:hover { background: var(--surface-hover); color: var(--text); }
+  .side-btn.danger:hover { color: var(--err); border-color: var(--err-border); background: var(--err-soft); }
+
+  /* Main */
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 22px 28px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .mobile-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .mobile-menu-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Exam Banner */
+  .exam-banner {
+    background: linear-gradient(125deg, var(--accent-soft) 0%, var(--surface) 65%);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
+  }
+  .exam-banner h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+  .exam-banner p { font-size: 13px; color: var(--text-2); margin-top: 3px; }
+  .exam-chip {
+    background: var(--accent);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Stats */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat-label { font-size: 12px; color: var(--text-3); font-weight: 600; }
+  .stat-val { font-size: 21px; font-weight: 800; margin-top: 2px; }
+  .stat-sub { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+  .progress-bar {
+    height: 6px;
+    background: var(--surface-2);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 7px;
+  }
+  .progress-fill { height: 100%; background: var(--ok); transition: width .25s ease; }
+
+  /* Strategy Tips */
+  .tips-box {
+    background: var(--warn-soft);
+    border: 1px solid var(--warn-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .tips-head {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--warn);
+    padding: 11px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .tips-body { padding: 0 20px 13px; font-size: 13px; color: var(--text); }
+  .tips-body.collapsed { display: none; }
+  .tips-body li { margin-left: 16px; margin-bottom: 4px; }
+
+  /* Toolbar */
+  .toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .search-wrap { flex: 1 1 250px; position: relative; }
+  .search-input {
+    width: 100%;
+    padding: 8.5px 34px 8.5px 13px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13.5px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: var(--surface); }
+  .search-clear {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    border: none; background: transparent; color: var(--text-3); cursor: pointer; display: none;
+  }
+  .search-clear.show { display: block; }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5.5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .pill:hover { border-color: var(--border-strong); color: var(--text); }
+  .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .result-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.8px;
+    color: var(--text-3);
+    padding: 0 4px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Chapter banner */
+  .ch-banner {
+    margin-top: 8px;
+    padding: 11px 16px;
+    background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+    border: 1px solid var(--accent-border);
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ch-banner h2 { font-size: 15.5px; font-weight: 800; }
+  .ch-banner span { font-size: 12px; color: var(--text-3); }
+
+  /* Card */
+  .sa-list { display: flex; flex-direction: column; gap: 14px; }
+  .sa-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .sa-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); }
+  .sa-card.mastered { border-left: 4px solid var(--ok); }
+  .sa-card.review { border-left: 4px solid var(--warn); }
+
+  .sa-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .badge {
+    font-size: 11.2px;
+    font-weight: 700;
+    padding: 2px 8.5px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  .b-ch { background: var(--surface-2); color: var(--text-2); border-color: var(--border); }
+  .b-p3 { background: var(--err-soft); color: var(--err); border-color: var(--err-border); }
+  .b-p2 { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+  .b-p1 { background: var(--surface-2); color: var(--text-3); border-color: var(--border); }
+  .b-cat { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
+
+  .card-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .act-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-2);
+    border-radius: 8px;
+    padding: 3px 9px;
+    font-size: 11.8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .13s;
+  }
+  .act-btn:hover { background: var(--surface-hover); color: var(--text); }
+  .act-btn.on-star { background: rgba(234,179,8,.15); border-color: rgba(234,179,8,.5); color: #ca8a04; }
+  [data-theme="dark"] .act-btn.on-star { color: #facc15; }
+  .act-btn.on-master { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+  .act-btn.on-review { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+
+  .sa-q {
+    font-size: 15.8px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.55;
+  }
+  .sa-src { font-size: 12px; color: var(--text-3); margin-bottom: 12px; }
+
+  /* Answer Points */
+  .sa-ans {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .sa-ans.hidden { display: none; }
+  .pt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13.9px;
+  }
+  .pt-idx {
+    min-width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .pt-body { flex: 1; color: var(--text-2); }
+  .pt-lead { color: var(--text); font-weight: 700; }
+
+  /* Keyword & Cloze */
+  .kw {
+    background: var(--kw-bg);
+    color: var(--kw-text);
+    border: 1px solid var(--kw-border);
+    padding: 0 5px;
+    border-radius: 5px;
+    font-weight: 700;
+  }
+  .cloze {
+    display: inline-block;
+    min-width: 44px;
+    background: var(--accent-soft);
+    color: transparent;
+    border: 1px dashed var(--accent);
+    border-radius: 5px;
+    padding: 0 6px;
+    cursor: pointer;
+    user-select: none;
+    transition: all .14s;
+    position: relative;
+  }
+  .cloze::after {
+    content: "点击查看";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .cloze.revealed {
+    background: var(--kw-bg);
+    color: var(--kw-text);
+    border: 1px solid var(--kw-border);
+    font-weight: 700;
+    user-select: text;
+  }
+  .cloze.revealed::after { content: none; }
+
+  .sa-code {
+    margin-top: 4px;
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 10px 13px;
+    border-radius: 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.4px;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    line-height: 1.55;
+  }
+  .sa-tip {
+    margin-top: 4px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--text);
+    font-size: 12.8px;
+  }
+  .sa-tip strong { color: var(--accent); }
+
+  .ans-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .primary-btn {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    padding: 6.5px 14px;
+    border-radius: 9px;
+    font-size: 12.8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .primary-btn:hover { opacity: 0.92; }
+  .ghost-btn {
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text-2);
+    padding: 6px 12px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ghost-btn:hover { background: var(--surface-hover); color: var(--text); }
+
+  /* Compare Tables */
+  .tables-section { display: flex; flex-direction: column; gap: 16px; }
+  .tbl-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+    overflow-x: auto;
+  }
+  .tbl-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 3px; }
+  .tbl-src { font-size: 12px; color: var(--text-3); margin-bottom: 11px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--surface-2); font-weight: 700; color: var(--text); }
+  td { color: var(--text-2); }
+  tr:hover td { background: var(--surface-hover); }
+
+  .empty-state {
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    padding: 46px 20px;
+    text-align: center;
+    color: var(--text-3);
+  }
+  .footer-note { text-align: center; font-size: 12px; color: var(--text-3); margin-top: 12px; }
+
+  @media (max-width: 1024px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .main { padding: 16px 16px 54px; }
+  }
+  @media (max-width: 820px) {
+    .layout { display: block; }
+    .mobile-bar { display: flex; }
+    .sidebar {
+      position: fixed; left: 0; top: 0; bottom: 0; z-index: 500;
+      transform: translateX(-105%); transition: transform .22s ease;
+      box-shadow: 0 12px 40px rgba(0,0,0,.25);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .drawer-mask {
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,.45); z-index: 450;
+    }
+    .drawer-mask.open { display: block; }
+  }
+
+  @media print {
+    .sidebar, .mobile-bar, .toolbar, .card-acts, .ans-bar, .side-actions { display: none !important; }
+    .layout { display: block; max-width: 100%; }
+    .main { padding: 0; }
+    .sa-card, .tbl-card { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; margin-bottom: 12px; }
+    .sa-ans.hidden { display: flex !important; }
+    .tips-body.collapsed { display: block !important; }
+    .cloze { color: var(--kw-text) !important; background: var(--kw-bg) !important; border: 1px solid var(--kw-border) !important; }
+    .cloze::after { content: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="drawer-mask" id="drawerMask"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div>
+        <div class="brand-title">深度学习与应用实践</div>
+        <div class="brand-sub">期末简答题指南 · 15份原版讲义提炼</div>
+      </div>
+      <button class="theme-btn" id="themeBtn" title="切换深浅主题">🌙</button>
+    </div>
+
+    <div class="mode-switch" role="tablist">
+      <button class="mode-btn active" data-mode="study">精读背诵</button>
+      <button class="mode-btn" data-mode="cloze">挖空回忆</button>
+      <button class="mode-btn" data-mode="quiz">自测隐藏</button>
+    </div>
+
+    <div>
+      <div class="side-label">按讲义章节</div>
+      <div class="nav-list" id="chapterNav"></div>
+    </div>
+
+    <div>
+      <div class="side-label">专项筛选与速查</div>
+      <div class="nav-list" id="specialNav">
+        <button class="nav-item active" data-special="all">
+          <span class="nav-text">全部简答题</span>
+          <span class="nav-count">45</span>
+        </button>
+        <button class="nav-item" data-special="p3">
+          <span class="nav-text">🔥 ★★★ 高频必背</span>
+          <span class="nav-count">30</span>
+        </button>
+        <button class="nav-item" data-special="tables">
+          <span class="nav-text">📊 5张高频对比速查表</span>
+          <span class="nav-count">5</span>
+        </button>
+        <button class="nav-item" data-special="starred">
+          <span class="nav-text">⭐ 我的星标收藏</span>
+          <span class="nav-count" id="cntStar">0</span>
+        </button>
+        <button class="nav-item" data-special="review">
+          <span class="nav-text">🔁 待巩固复习</span>
+          <span class="nav-count" id="cntReview">0</span>
+        </button>
+        <button class="nav-item" data-special="unmastered">
+          <span class="nav-text">📝 尚未背熟</span>
+          <span class="nav-count" id="cntUnmaster">45</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="side-actions">
+      <button class="side-btn" id="expandAllBtn">👁️ 全展答案</button>
+      <button class="side-btn" id="printBtn">🖨️ 打印 / PDF</button>
+      <button class="side-btn danger" id="resetBtn" style="grid-column:1/-1;">🗑️ 清空背诵进度（保留收藏）</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="mobile-bar">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰ 章节与模式</button>
+      <span style="font-weight:700;font-size:14px;">简答题期末复习指南</span>
+      <button class="theme-btn" id="themeBtnMobile" style="width:30px;height:30px;font-size:14px;">🌙</button>
+    </div>
+
+    <section class="exam-banner">
+      <div>
+        <h1>《深度学习与应用实践》简答题核心考点手册</h1>
+        <p>依据学习通「资料/讲义」全部 15 份 PDF 原版讲义（581 页）精准提炼，共 45 题 · 380 个采分关键词挖空</p>
+      </div>
+      <div class="exam-chip">📅 12月22日 13:00 · 60分钟 · 单选+多选+简答</div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">核心简答题</div>
+        <div class="stat-val" style="color:var(--accent);">45</div>
+        <div class="stat-sub">★★★必背 30 · ★★重点 13 · ★拓展 2</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">已背熟进度</div>
+        <div class="stat-val" style="color:var(--ok);" id="statMaster">0 / 45</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">待巩固标记</div>
+        <div class="stat-val" style="color:var(--warn);" id="statReview">0</div>
+        <div class="stat-sub">考前最后一轮优先过</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">高频对比速查表</div>
+        <div class="stat-val">5 张</div>
+        <div class="stat-sub">一表通吃对比类简答</div>
+      </div>
+    </section>
+
+    <section class="tips-box">
+      <button class="tips-head" id="tipsToggle">
+        <span>💡 60 分钟线上机考 · 简答题高分作答技巧（点击展开/收起）</span>
+        <span id="tipsArrow">▼</span>
+      </button>
+      <ul class="tips-body" id="tipsBody">
+        <li><strong>先答核心词，再一句话解释</strong>：线上阅卷按采分点给分，打字务必分条列 <code>1. 2. 3.</code>，每条先亮出加粗术语关键词（如“局部连接、权值共享”“携带轨道、三门机制”）。</li>
+        <li><strong>对比题用维度对齐法</strong>：从“结构/原理 → 优点 → 缺点 → 适用场景”四维作答，直接复用下方「5 张高频对比速查表」。</li>
+        <li><strong>流程题严守先后顺序</strong>：BP 反向传播 4 步、建模 5 步、微调 5 步（先冻结训分类器再解冻）、超长序列 <code>1D-CNN 在 RNN 之前</code>、RAG 三阶段（检索→增强→生成）。</li>
+        <li><strong>时间分配建议</strong>：单选+多选尽量在 20 分钟内凭测验题库肌肉记忆完成，留足 <strong>35~40 分钟</strong> 从容打字答简答题并检查保存上传。</li>
+      </ul>
+    </section>
+
+    <section class="toolbar" id="toolbar">
+      <div class="search-wrap">
+        <input class="search-input" id="searchInput" type="text" placeholder="搜索知识点、题干、讲义关键词（如 过拟合、感受野、LoRA、RAG、温度采样）... 按 / 聚焦">
+        <button class="search-clear" id="searchClear">✕</button>
+      </div>
+      <div class="pill-group" id="catPills">
+        <button class="pill active" data-cat="all">全部类型</button>
+        <button class="pill" data-cat="原理概念">原理概念</button>
+        <button class="pill" data-cat="对比辨析">对比辨析</button>
+        <button class="pill" data-cat="实践调优">实践调优</button>
+        <button class="pill" data-cat="流程步骤">流程步骤</button>
+      </div>
+    </section>
+
+    <div class="result-bar">
+      <span id="resultSummary">加载中...</span>
+      <span id="modeHint">当前：精读背诵模式（黄底高亮采分关键词）</span>
+    </div>
+
+    <section id="contentArea"></section>
+
+    <div class="footer-note">
+      数据来源：东华大学学习通《深度学习与应用实践》全部 15 份 PDF 讲义（不含实验压缩包） · 纯离线单文件 · 进度与收藏自动保存于本地浏览器
+    </div>
+  </main>
+</div>
+
+<script>
+const CHAPTERS = [{"id": 1, "code": "第1章", "title": "神经网络原理与实现", "source_pdf": "1_神经网络_原理与实现.pdf", "count": 6}, {"id": 2, "code": "第2章", "title": "应用案例、调优与训练监控", "source_pdf": "2_1 / 2_2 讲义", "count": 7}, {"id": 3, "code": "第3章", "title": "CNN 计算机视觉基础与可视化", "source_pdf": "4_1 / 4-2 讲义", "count": 6}, {"id": 4, "code": "第4章", "title": "基于小数据集的 CNN 应用", "source_pdf": "5_卷积神经网络_小数据集应用.pdf", "count": 4}, {"id": 5, "code": "第5章", "title": "循环神经网络与自然语言处理", "source_pdf": "6_循环神经网络_自然语言处理基础.pdf", "count": 5}, {"id": 6, "code": "第6章", "title": "时间序列、模型优化与 Transformer", "source_pdf": "7 / 7-1 / 7-2 / 7-3 讲义", "count": 6}, {"id": 7, "code": "第7章", "title": "复杂网络结构与生成式深度学习", "source_pdf": "8_1 / 8_2 / 8 生成式讲义", "count": 6}, {"id": 8, "code": "第8章", "title": "大语言模型集成、RAG、Agent 与微调", "source_pdf": "9_大语言模型应用集成及微调.pdf", "count": 5}];
+const QUESTIONS = [{"uid": "sa1_1", "chapterId": 1, "num": 1, "priority": 2, "category": "对比辨析", "source": "讲义 1_神经网络_原理与实现.pdf P5、P9", "question": "简述人工智能第三次热潮的三大推动力（AI 三要素），并说明人工智能、机器学习与深度学习三者之间的包含关系及核心区别。", "points": [{"lead": "AI 三要素", "text": "第三次人工智能热潮的核心推动力是{{大数据}}、{{云计算（算力）}}和{{深度学习算法}}。"}, {"lead": "三者包含关系", "text": "从大到小依次为：{{人工智能}} ⊃ {{机器学习}} ⊃ {{深度学习}}。"}, {"lead": "人工智能（AI）", "text": "能够感知、推理、行动和适应的程序，将通常由人类完成的智力任务自动化。"}, {"lead": "机器学习（ML）", "text": "通过学习如何组合输入信息来建立模型，进而对未见过的数据做出预测；传统浅层算法通常只学习{{一两层}}数据表示。"}, {"lead": "深度学习（DL）", "text": "强调通过{{连续的多层（layer）}}对数据表示进行逐层抽象学习，典型算法是{{深度神经网络}}，无须大量手工特征工程。"}], "tip": "口诀：大数据 + 算力 + 深度学习；AI 包含 ML，ML 包含 DL，DL 核心在于“连续多层表示学习”。"}, {"uid": "sa1_2", "chapterId": 1, "num": 2, "priority": 3, "category": "原理概念", "source": "讲义 1_神经网络_原理与实现.pdf P22、P27", "question": "简述前馈神经网络（FNN）与反馈型神经网络（RNN）在拓扑结构、信号流向和典型应用场景上的区别。", "points": [{"lead": "前馈神经网络（单向无环）", "text": "由一层输入层、多层隐藏层、一层输出层构成；{{相邻层之间全连接}}，{{同层神经元之间无连接}}，信号从输入层单向流向输出层，整个网络{{无反馈回路}}。"}, {"lead": "反馈型神经网络（含循环）", "text": "又称自联想记忆网络，存在从输出/隐状态到输入的{{反馈连接}}，当前时刻的结果受到{{先前所有时刻状态}}的影响，属于反馈动力学系统。"}, {"lead": "典型应用场景", "text": "前馈网络常用于{{图像识别、检测、分割}}和常规表格分类回归；反馈型网络常用于{{语音、文本处理、问答系统}}等序列数据任务。"}], "tip": "回答前馈网络别漏掉两句话：“同层无连接，相邻层全连接；输入层只传递不加工”。"}, {"uid": "sa1_3", "chapterId": 1, "num": 3, "priority": 3, "category": "原理概念", "source": "讲义 1_神经网络_原理与实现.pdf P25-26", "question": "神经网络中为什么要引入激活函数？激活函数通常需具备什么特性？请对比 Sigmoid、tanh 和 ReLU 三种常见激活函数的特点。", "points": [{"lead": "引入原因（非线性）", "text": "增强网络表达能力，将线性变换转化为{{非线性映射}}；若无激活函数，多层神经网络叠加本质上仍等价于{{单层线性网络}}。"}, {"lead": "必备特性（连续可导）", "text": "激活函数需要具有{{连续性}}和{{可导性}}（几乎处处可导），才能使用梯度下降/反向传播等最优化方法求解参数。"}, {"lead": "Sigmoid 函数", "text": "将输出映射到 {{(0, 1)}} 区间，常用于{{二分类输出层}}；缺点是计算量较大、易出现{{梯度消失}}。"}, {"lead": "tanh 函数", "text": "将输出映射到 {{(-1, 1)}} 区间（零中心），常用于 {{RNN 隐藏层}}；缺点同样是易出现{{梯度消失}}。"}, {"lead": "ReLU 函数", "text": "公式为 max(0, z)，在正区间导数恒为 1，计算{{效率极高}}、缓解梯度消失，是目前{{隐藏层最常用}}的激活函数。"}], "code": "Sigmoid: σ(z) = 1 / (1 + e^(-z))\ntanh:    tanh(z) = (e^z - e^(-z)) / (e^z + e^(-z))\nReLU:    relu(z) = max(0, z)", "tip": "二分类输出用 Sigmoid，多分类输出用 Softmax，隐藏层首选 ReLU，RNN 常用 tanh。"}, {"uid": "sa1_4", "chapterId": 1, "num": 4, "priority": 3, "category": "流程步骤", "source": "讲义 1_神经网络_原理与实现.pdf P15、P33-35", "question": "简述梯度下降法与误差反向传播（BP）算法的基本思想，并写出 BP 算法完成一次参数更新的 4 个步骤。", "points": [{"lead": "梯度下降核心思想", "text": "一种沿损失函数{{梯度反方向}}（下降最快方向）迭代更新参数的优化方法；{{学习率 η}} 控制步长，过小收敛慢，过大可能越过极小值导致{{无法收敛}}。"}, {"lead": "BP 算法基本思想", "text": "利用链式法则将输出层误差{{逐层反向传播}}给各隐藏层，分摊计算所有参数的梯度；{{一次前向+一次反向}}即可求得全网所有参数的梯度，解决逐一求偏导效率低下的问题。"}, {"lead": "步骤 1：参数初始化", "text": "为网络中每个连接随机初始化权重和偏置参数 {{w1, w2, …, wn}}。"}, {"lead": "步骤 2：前向传播", "text": "逐层计算各隐藏层和输出层的输出值，并结合真实标签通过损失函数计算误差 {{Error}}。"}, {"lead": "步骤 3-4：反向传播与更新", "text": "反向计算损失对各层参数的偏导数（梯度）{{δi = ∂Error / ∂wi}}，再按公式 {{wi' = wi - η · δi}} 同步更新全网所有参数。"}], "tip": "测验1原题强调：一次误差反向传播可以修改网络中“所有”神经元的可训练参数（不改变激活函数类型）。"}, {"uid": "sa1_5", "chapterId": 1, "num": 5, "priority": 3, "category": "流程步骤", "source": "讲义 1_神经网络_原理与实现.pdf P56-57", "question": "简述使用 Keras 构建神经网络应用的一般建模步骤（5步），并总结人工神经网络算法的优缺点。", "points": [{"lead": "建模 5 步流程", "text": "①{{数据准备}}（向量化、标准化、独热编码标签）→ ②{{网络配置}}（定义模型结构、损失函数、优化器并 compile）→ ③{{模型训练}}（model.fit 并保存模型）→ ④{{模型评估}}（model.evaluate 观察损失与指标）→ ⑤{{模型预测}}（加载模型调用 model.predict）。"}, {"lead": "主要优点", "text": "具有很强的{{非线性拟合能力}}（万能近似定理），学习规则简单便于计算机实现；具备较强{{鲁棒性、容错性}}、联想记忆和自学习能力。"}, {"lead": "主要缺点", "text": "BP 算法本质是梯度下降，{{学习速度慢}}；易陷入{{局部极值}}导致训练失败；网络结构缺乏统一理论指导（依赖经验）；且模型参数多，{{容易过拟合}}、可解释性差（黑盒）。"}], "code": "model.compile(loss=..., optimizer=..., metrics=...)\nmodel.fit(x, y, epochs=..., batch_size=..., validation_data=...)\nmodel.evaluate(x_test, y_test)\nmodel.predict(x_new)", "tip": "5步记牢顺序：数据准备 → 网络配置 → 模型训练 → 模型评估 → 模型预测（对应测验1第9题 4-2-3-1-5）。"}, {"uid": "sa1_6", "chapterId": 1, "num": 6, "priority": 1, "category": "原理概念", "source": "讲义 1_神经网络_原理与实现.pdf P54", "question": "简述 Keras 底层采用“符号计算”的三个核心执行步骤。", "points": [{"lead": "定义计算图", "text": "首先定义各种符号变量，建立规定变量之间计算关系的{{计算图（Computation Graph）}}。"}, {"lead": "编译生成可执行函数", "text": "通过编译确定计算图内部细节，或借助 {{K.function()}} 生成可调用函数，此时仍是未灌入数据的“空壳子”。"}, {"lead": "输入数据执行计算", "text": "只有把实际运算输入送入模型后，才能在整个计算图中形成{{数据流}}，最终计算得到输出 NumPy 数组。"}], "tip": "Keras 底层依托 TensorFlow/Theano，因此是先建图编译、后喂数据运行。"}, {"uid": "sa2_1", "chapterId": 2, "num": 1, "priority": 3, "category": "对比辨析", "source": "讲义 2_1神经网络_应用案例与调优.pdf P13、P27、P38", "question": "对于二分类、单标签多分类（N类）和标量回归三类典型任务，其神经网络输出层神经元个数、激活函数、损失函数和常用评价指标应如何选择？多分类时隐藏层维度有何注意事项？", "points": [{"lead": "二分类任务", "text": "输出层 {{1 个神经元}} + {{sigmoid}} 激活（输出 0~1 概率）；损失函数选 {{binary_crossentropy}}；指标常用精度（acc）。"}, {"lead": "单标签多分类（N类）", "text": "输出层 {{N 个神经元}} + {{softmax}} 激活（输出 N 类概率分布）；标签为独热编码时损失选 {{categorical_crossentropy}}，标签为整数索引时选 {{sparse_categorical_crossentropy}}。"}, {"lead": "标量回归任务", "text": "输出层 {{1 个神经元}} + {{无激活函数（线性输出）}}；损失函数常用 {{MSE（均方误差）}}；评价指标常用 {{MAE（平均绝对误差）}}，精度不适用于回归。"}, {"lead": "多分类信息瓶颈", "text": "将样本划分到较多类别时，{{中间隐藏层维度不能小于类别数 N}}，否则会造成严重的{{信息瓶颈}}，丢失分类所需特征信息。"}], "tip": "极高频必背！重点区分“独热用 categorical_crossentropy，整数标签用 sparse_categorical_crossentropy”，以及“回归无激活、指标用 MAE”。"}, {"uid": "sa2_2", "chapterId": 2, "num": 2, "priority": 3, "category": "流程步骤", "source": "讲义 2_1神经网络_应用案例与调优.pdf P41-43", "question": "简述深度学习数据预处理的主要步骤，并解释什么是特征工程及其核心目标。", "points": [{"lead": "向量化", "text": "神经网络的输入和目标都必须是{{浮点数张量}}（特定情况为整数张量）；文本、图像、声音都需先转为张量，分类标签常用 {{one-hot 编码}}。"}, {"lead": "值标准化", "text": "不同特征量纲差异大会导致梯度震荡，需使各特征取值较小且同质；常用 {{Min-Max 归一化}}（缩放到 [0,1]）和 {{Z-Score 标准化}}（均值 0、标准差 1）。"}, {"lead": "处理缺失值", "text": "若 0 本身不是有意义的值，可将缺失值{{填充为 0}}，网络会自行学会将其视为缺失并忽略；若训练集无缺失而预测集可能缺失，可在训练中人工注入带缺失值的样本。"}, {"lead": "特征工程的定义与本质", "text": "在数据输入模型前，利用领域知识对数据进行{{硬编码的变换}}（非模型学得）。本质是用{{更简单的方式表述问题}}，从而用更少的资源和更少的数据获得更好效果（并非单纯减少特征个数）。"}], "tip": "测验2陷阱提醒：特征工程的目标“不是”单纯减少特征个数；标准化时必须用训练集的均值和标准差来缩放验证集/测试集，防数据泄露。"}, {"uid": "sa2_3", "chapterId": 2, "num": 3, "priority": 3, "category": "实践调优", "source": "讲义 2_1神经网络_应用案例与调优.pdf P10、P45、P48-55", "question": "什么是优化与泛化？如何判断模型出现了过拟合或欠拟合？请详述 5 种常用的避免过拟合方法。", "points": [{"lead": "优化、泛化与判定", "text": "{{优化}}是在训练集上取得最佳性能，{{泛化}}是在未见过的数据上的表现。训练集好而验证/测试集差（训练精度升、验证精度降）为{{过拟合}}；两者都差为{{欠拟合}}。"}, {"lead": "方法1：获取更多数据 / 数据增强", "text": "最优方案是{{收集更多训练数据}}；也可通过翻转、裁剪、旋转、加噪声等{{数据增强}}人工扩充训练集多样性。"}, {"lead": "方法2：减小网络大小", "text": "减少层数和每层神经元数，降低{{模型容量}}与参数量，迫使网络只学习最具预测价值的表示（需防过小导致欠拟合）。"}, {"lead": "方法3：添加权重正则化", "text": "在损失函数中加入权重惩罚项（如 {{L1 正则化}} 产生稀疏权重、{{L2 正则化/权重衰减}} 限制权重大小），使权重分布熵更小、模型更简单。"}, {"lead": "方法4 & 5：Dropout 与提前停止", "text": "{{Dropout}} 在训练时随机将一层部分输出置 0（比率常取 {{0.2~0.5}}），引入噪声打破偶然模式；{{提前停止（EarlyStopping）}} 跟踪验证集指标，在开始恶化时限制迭代轮次及时停止。"}], "code": "Dense(16, kernel_regularizer=regularizers.l2(0.001), activation='relu')\nDropout(0.5)", "tip": "记忆口诀：“加数据、缩网络、正则化、Dropout、早停止”。记住调优3步曲：先打败随机基准 → 刻意做到过拟合 → 再正则化调回理想界线。"}, {"uid": "sa2_4", "chapterId": 2, "num": 4, "priority": 2, "category": "对比辨析", "source": "讲义 2_1神经网络_应用案例与调优.pdf P46-47", "question": "对比 BGD、SGD、Momentum、RMSProp 和 Adam 五种优化器的特点；并简述参数初始化方法（为何权重 W 不能全零初始化）。", "points": [{"lead": "BGD 与 SGD", "text": "{{BGD（批量梯度下降）}} 每次用全部样本更新，方向稳但大样本慢；{{SGD（随机梯度下降）}} 每次取 1 个或小批量 m 个样本，适合大数据但易震荡、易陷局部极小。"}, {"lead": "Momentum 与 RMSProp", "text": "{{Momentum}} 引入历史梯度动量，加快收敛并抑制震荡；{{RMSProp}} 对梯度平方做指数加权平均以自适应缩放学习率，解决摆动幅度过大问题。"}, {"lead": "Adam 优化器", "text": "结合了 {{Momentum（一阶动量）}} 与 {{RMSProp（二阶自适应学习率）}} 的优点，收敛快且调参相对稳健。"}, {"lead": "参数初始化与全零禁忌", "text": "偏置 b 可初始化为 0，但{{权重 W 绝不能全零（或完全相同）}}，否则同层神经元前向输出和反向梯度完全对称相同，无法学到不同特征。"}, {"lead": "Xavier 与 He 初始化", "text": "{{Xavier}} 适合 {{Sigmoid/tanh}} 激活函数，保持各层方差相近；{{He 初始化}} 适合 {{ReLU}} 激活函数，补偿负半轴置零带来的方差损失。"}], "tip": "速记：Sigmoid/tanh 配 Xavier，ReLU 配 He；Adam = Momentum + RMSProp。"}, {"uid": "sa2_5", "chapterId": 2, "num": 5, "priority": 3, "category": "实践调优", "source": "讲义 2_1神经网络_应用案例与调优.pdf P32、P56", "question": "什么是 K 折交叉验证？它适用于什么场景？划分数据集时有哪些关键注意事项（数据代表性、时间箭头、数据冗余）？", "points": [{"lead": "K 折交叉验证原理", "text": "将训练数据划分为 {{K 个大小相似的互斥子集}}（K 常取 4 或 5）；依次取 1 份作{{验证集}}、其余 {{K-1 份}}作训练集，实例化并训练 K 个相同模型，取 K 次验证分数的{{平均值}}作为最终评估结果。"}, {"lead": "适用场景", "text": "适用于{{可用数据量较小}}的情况（如波士顿房价预测），可避免单次留出验证集过小导致评估分数剧烈波动。"}, {"lead": "注意事项1：数据代表性", "text": "保证各子集类别和分布与总体一致，常规非时序数据在分割前应先{{随机打乱}}。"}, {"lead": "注意事项2：时间箭头", "text": "对于{{时间序列}}或预测未来的任务，{{绝对不能打乱数据}}，测试集时间必须晚于训练集，以防信息/时间泄露。"}, {"lead": "注意事项3：数据冗余", "text": "严格保证训练集、验证集和测试集之间{{互斥无交集}}（去重），否则验证结果失真虚高。"}], "tip": "三项注意顺口溜：“分布要代表、时序别打乱、集合无交集”。"}, {"uid": "sa2_6", "chapterId": 2, "num": 6, "priority": 3, "category": "原理概念", "source": "讲义 2_2神经网络_训练监控.pdf P3-12、P14-15", "question": "什么是 Keras 回调函数（Callback）？列举 4 种常用内置回调函数并说明各自的作用，以及自定义回调时可重写的事件钩子。", "points": [{"lead": "回调函数的概念", "text": "作为参数传入 `model.fit()` 的特殊对象，在训练特定时机自动被调用，通过读取 {{logs 字典}}（含 loss、acc、val_loss、val_acc 等）监控训练并执行{{中断、保存、调参}}等操作。"}, {"lead": "EarlyStopping（训练早停）", "text": "监控验证指标（如 `val_loss`），连续 `patience` 轮无改善时{{自动停止训练}}，防止过拟合，可配合 `restore_best_weights=True` 恢复最优权重。"}, {"lead": "ModelCheckpoint（模型检查点）", "text": "每轮后按条件保存模型或权重，设置 {{save_best_only=True}} 仅保留验证集性能最佳的模型，常与 EarlyStopping 联合使用。"}, {"lead": "ReduceLROnPlateau（动态降学习率）", "text": "当验证损失进入{{平台期（Loss Plateau）}}不再下降时，自动将学习率乘以因子 `factor`（常缩小 2~10 倍），帮助模型跳出局部极小或平稳收敛。"}, {"lead": "TensorBoard & 自定义钩子", "text": "{{TensorBoard}} 生成本地{{日志文件}}（注意不是数据库！），通过浏览器可视化指标曲线、计算图、激活直方图与降维词嵌入；自定义需继承 `Callback` 并重写 `on_train / on_epoch / on_batch` 的 `_begin/_end` 方法。"}], "code": "callbacks = [\n  EarlyStopping(monitor='val_loss', patience=3, restore_best_weights=True),\n  ModelCheckpoint('best.h5', monitor='val_loss', save_best_only=True),\n  ReduceLROnPlateau(monitor='val_loss', factor=0.1, patience=5),\n  TensorBoard(log_dir='./logs')\n]", "tip": "测验2高频坑：TensorBoard 生成的是“日志文件”而非“数据库”；回调 logs 监控 train/epoch/batch，不包含 net。"}, {"uid": "sa2_7", "chapterId": 2, "num": 7, "priority": 2, "category": "原理概念", "source": "讲义 2_2神经网络_训练监控.pdf P21-22", "question": "说明 `model.summary()` 和 `plot_model()` 的作用，并写出 Dense、Conv1D、Conv2D 和 Embedding 四类层的可训练参数量计算公式。", "points": [{"lead": "两个查看工具", "text": "`model.summary()` 以表格打印各层结构、输出张量维度及参数量；`keras.utils.plot_model()` 将网络拓扑绘制为图片文件保存（需依赖 pydot、graphviz）。"}, {"lead": "Dense 全连接层", "text": "参数量 = {{(输入维度 + 1) × 神经元个数}}（其中 +1 为每个神经元的偏置 bias）。"}, {"lead": "Conv2D 二维卷积层", "text": "参数量 = {{(核高 × 核宽 × 输入通道数 + 1) × 卷积核个数}}（下一层的通道数等于上一层卷积核个数）。"}, {"lead": "Conv1D 一维卷积层", "text": "参数量 = {{(卷积核长度 × 词向量/特征维度 + 1) × 卷积核个数}}。"}, {"lead": "Embedding 词嵌入层", "text": "参数量 = {{词表大小（vocab_size） × 词向量维度}}（无偏置项）。"}], "tip": "极易出小计算或简答附加公式：除了 Embedding 层外，其余三类层别忘记每个神经元/卷积核都要加 1 个 bias。"}, {"uid": "sa3_1", "chapterId": 3, "num": 1, "priority": 3, "category": "对比辨析", "source": "讲义 4_1卷积神经网络_计算机视觉基础.pdf P12-14", "question": "深度全连接神经网络（MLP）处理图像有哪些主要缺陷？卷积神经网络（CNN）通过哪两大核心机制和哪三类典型层解决这些问题？", "points": [{"lead": "全连接网络的缺陷1：空间结构丢失", "text": "需要将二维/三维图像拉平为一维向量，{{破坏了相邻像素间的二维空间局部关联}}，丢失形状信息。"}, {"lead": "全连接网络的缺陷2：参数量爆炸", "text": "例如 1000×1000 灰度图接同规模隐层，仅第一层就需 {{10^12（1T）个参数}}（约 4TB 内存），计算和存储代价无法接受。"}, {"lead": "CNN 两大核心机制", "text": "{{局部连接}}（每个神经元只感知输入局部窗口）与{{权值共享}}（同一卷积核在整图滑动共用参数），大幅减少参数量并赋予{{平移不变性}}。"}, {"lead": "CNN 三类典型层", "text": "{{卷积层}}（提取局部特征）、{{池化层}}（下采样压缩特征图、减少节点数）、{{全连接层}}（放在最后，将提取的局部特征综合为全局特征并输出分类结果）。"}], "tip": "彩图在 Keras 默认的张量格式为 4D：(样本数, 高度, 宽度, 通道数)。"}, {"uid": "sa3_2", "chapterId": 3, "num": 2, "priority": 3, "category": "原理概念", "source": "讲义 4_1卷积神经网络_计算机视觉基础.pdf P17-18、P25-26", "question": "说明卷积层中 stride（步长）和 padding（补零：valid vs same）的作用及输出尺寸计算公式；简述池化层的类型和两大作用。", "points": [{"lead": "卷积核与步长（stride）", "text": "卷积核常用 {{3×3 或 5×5}}；`stride` 控制滑动步长（实践中常设 1，尺寸缩减多交给池化层）。"}, {"lead": "Padding 补零策略", "text": "{{valid}} 表示不补零，stride=1 时每次卷积宽高各减少 `F-1`；{{same}} 表示在输入四周补零，使 stride=1 时卷积前后{{高度和宽度保持不变}}。"}, {"lead": "输出尺寸计算公式", "text": "输入 `W1×H1×D1`，核大小 F、个数 K、步长 S、补零 P，则输出宽高 {{W2 = (W1+2P-F)/S + 1}}，输出深度 {{D2 = K}}。"}, {"lead": "池化层类型与作用", "text": "常见为{{最大池化（MaxPooling）}}和{{平均池化（AveragePooling）}}（常用 2×2、stride=2）。作用：①{{下采样压缩特征图}}，减少下层计算量；②{{扩大后续层的感受野}}，使网络提取更全局的模式。"}], "tip": "注意：并非每个卷积层之后都必须有池化层（如 VGG 常连续 2~3 个卷积后再接 1 个池化）。"}, {"uid": "sa3_3", "chapterId": 3, "num": 3, "priority": 2, "category": "原理概念", "source": "讲义 4_1卷积神经网络_计算机视觉基础.pdf P29-30", "question": "什么是 CNN 的感受野（Receptive Field）？它有哪些基本性质？为什么层数越深感受野越大？", "points": [{"lead": "感受野定义", "text": "CNN 每一层卷积特征图上的单个像素点在{{原始输入图像中映射的区域大小}}；只有该区域内的像素内容会对该神经元的激活产生影响。"}, {"lead": "表征要素", "text": "一个感受野由{{中心位置（center location）}}和{{大小（size）}}共同表征。"}, {"lead": "三大性质", "text": "①{{中心越重要}}（越靠近感受野中心对激活贡献越大）；②{{各向同性}}（距中心等远的位置重要程度一致）；③从中心向周围的重要性衰减速度可通过网络结构控制。"}, {"lead": "越深越大原因", "text": "深层特征图的每一个像素都综合了上一层一个窗口内的多个像素，通过多层卷积和池化逐级叠加映射回原图，覆盖范围不断扩大。"}], "tip": "示例：第 1 层原图 1×1 → 经 3×3/s=2 卷积后感受野 3×3 → 再经 3×3/s=1 卷积后感受野 7×7。"}, {"uid": "sa3_4", "chapterId": 3, "num": 4, "priority": 3, "category": "对比辨析", "source": "讲义 4_1卷积神经网络_计算机视觉基础.pdf P43-48", "question": "简述从 LeNet-5 到 AlexNet、VGG16、GoogLeNet 再到 ResNet 的演进脉络及各网络最核心的创新特点。", "points": [{"lead": "LeNet-5（1998，雏形）", "text": "开创性确立“{{卷积提取特征 + 池化下采样 + 全连接分类}}”的经典 CNN 范式（7 层、Sigmoid 激活）。"}, {"lead": "AlexNet（2012）", "text": "引入 {{ReLU 激活}}加快收敛、{{Dropout}} 防过拟合、{{数据增强}}、{{重叠最大池化}}、LRN 与双 GPU 训练，引爆深度学习浪潮。"}, {"lead": "VGG16（2014）", "text": "结构极其规整（5 个 Block），全部采用堆叠的 {{3×3 小卷积核}}和 2×2 最大池化，减少参数同时加深网络非线性表达。"}, {"lead": "GoogLeNet（2014）", "text": "提出 {{Inception 多分支并行模块}}（融合 1×1、3×3、5×5 卷积与池化），并用 {{1×1 卷积降维}}大幅压缩参数；引入辅助分类器、{{批归一化（BN）}}及平均池化替代全连接。"}, {"lead": "ResNet（2015）", "text": "针对超深网络{{梯度消失与退化（负优化）}}问题，设计{{短路/残差连接（Shortcut）}}对位相加，让梯度畅通回传，使训练数百上千层网络成为可能。"}], "tip": "记忆锚点：LeNet 奠基 → AlexNet 用 ReLU+Dropout → VGG 全 3×3 → GoogLeNet 多分支 Inception+1×1降维 → ResNet 残差短路。"}, {"uid": "sa3_5", "chapterId": 3, "num": 5, "priority": 3, "category": "原理概念", "source": "讲义 4-2卷积神经网络_可视化.pdf P3-6、P12、P14、P22-23", "question": "进行 CNN 可视化有什么意义？讲义介绍了哪三种可视化方法？分别简述其实现思路和发现的规律。", "points": [{"lead": "可视化的意义", "text": "解释模型为何工作（打开“{{黑盒子}}”）、了解网络结构性能和调参方向、{{定位模型失败原因}}，并向用户解释预测决策。"}, {"lead": "方法1：中间层激活（特征图）", "text": "展示各卷积/池化层输出特征图。规律：{{底层}}是边缘/颜色探测器且保留原图信息；{{越往高层}}特征越抽象（如猫耳/猫眼），视觉内容越少、类别语义越多，且{{激活稀疏度越大}}（更多滤波器为空白）。"}, {"lead": "方法2：卷积核（过滤器）模式", "text": "构造使某卷积核输出平均激活最大化的损失，从随机噪声灰度图出发，利用{{梯度上升}}反复更新{{输入图像像素值}}（固定网络权重），得到该卷积核最敏感的视觉模式。"}, {"lead": "方法3：类激活热力图（CAM/Grad-CAM）", "text": "给定输入图像，用目标类别输出相对于最后卷积层各通道的{{梯度}}对该层特征图通道加权求和并归一化，叠回原图得到{{二维激活强度空间图}}，辅助观察{{分类对象位置}}及{{激活强度分布}}。"}], "tip": "重点区分：训练网络是“固定输入、梯度下降改权重”；卷积核可视化是“固定权重、梯度上升改输入图像”！"}, {"uid": "sa3_6", "chapterId": 3, "num": 6, "priority": 2, "category": "对比辨析", "source": "讲义 4-2卷积神经网络_可视化.pdf P6 & 5_卷积神经网络_小数据集应用.pdf P22", "question": "卷积神经网络底层和高层提取的特征在通用性、抽象程度和稀疏度上有什么差异？这对迁移学习有什么指导意义？", "points": [{"lead": "底层特征特点", "text": "提取局部的{{边缘、颜色、简单纹理}}，保留大量原始图像信息，{{通用性极强}}（几乎所有自然图像任务共用），激活较为稠密。"}, {"lead": "高层特征特点", "text": "提取具体的{{物体部件和语义概念}}（如眼睛、耳朵、轮子），视觉细节减少、{{高度任务特定（通用性弱）}}，且特征图{{稀疏度显著增大}}。"}, {"lead": "对迁移学习的指导", "text": "因为底层特征通用，复用预训练网络时通常{{冻结底层}}；如果新数据集与原始数据集差异较大，可只复用底层部分或解冻更多高层进行{{微调}}。"}], "tip": "记住一句话：“底层通用稠密看边缘，高层抽象稀疏看语义”。"}, {"uid": "sa4_1", "chapterId": 4, "num": 1, "priority": 3, "category": "实践调优", "source": "讲义 5_卷积神经网络_小数据集应用.pdf P3、P12、P20、P32、P38", "question": "深度学习在小图像数据集上面临的最大问题是什么？结合课程猫狗分类案例，说明提升小数据集 CNN 性能的四个递进阶段。", "points": [{"lead": "核心难题", "text": "样本数量不足导致模型极易发生严重的{{过拟合}}（训练精度迅速逼近 100%，验证精度停滞下降）。"}, {"lead": "阶段1：建立基准模型", "text": "从头训练一个小型 CNN 作为性能基线（猫狗案例精度约 {{70%~72%}}）。"}, {"lead": "阶段2：使用数据增强（+Dropout）", "text": "对训练集做随机几何变换以扩充多样性，并在全连接层前加 Dropout（精度提升至 {{82%~87%}}）。"}, {"lead": "阶段3：预训练模型特征提取", "text": "复用在大数据集（如 ImageNet）上训练好的{{卷积基}}提取特征，重新训练顶层分类器（精度跃升至 {{96%}}）。"}, {"lead": "阶段4：微调预训练模型", "text": "先训练好新分类器，再解冻卷积基顶部若干高层，以极小学习率联合训练（精度进一步提升至 {{97%}}）。"}], "tip": "记忆数字梯队：70%~72%（基准）→ 82%~87%（数据增强）→ 96%（特征提取）→ 97%（微调）。"}, {"uid": "sa4_2", "chapterId": 4, "num": 2, "priority": 2, "category": "实践调优", "source": "讲义 5_卷积神经网络_小数据集应用.pdf P13-16", "question": "什么是数据增强（Data Augmentation）？列出 Keras `ImageDataGenerator` 常用的图像增强变换，并说明使用时的两个关键注意事项。", "points": [{"lead": "定义与目的", "text": "通过对现有训练样本施加可信的随机变换人工生成新样本，让模型每轮看到不同形态的图像，从而有效{{抑制过拟合}}。"}, {"lead": "常用随机变换", "text": "旋转（`rotation_range`）、水平/垂直平移（`width/height_shift_range`）、错切（`shear_range`）、缩放（`zoom_range`）、水平翻转（`horizontal_flip`）以及像素填充（`fill_mode`）等。"}, {"lead": "注意1：仅增强训练集", "text": "{{绝对不能对验证集和测试集进行数据增强}}，验证/测试集生成器只需做 `rescale=1./255` 归一化，以保持客观评估。"}, {"lead": "注意2：仍需配合 Dropout", "text": "增强后的图像来自同一批原图，样本之间仍高度相关，仅靠数据增强无法完全消除过拟合，通常需在全连接层前搭配 {{Dropout}}；此外生成器是{{无限循环}}的，需指定 `steps_per_epoch`。"}], "tip": "测验4考点提醒：原题问 ImageDataGenerator 作用时选“自动批量加载磁盘图像 + 实现数据转换”。"}, {"uid": "sa4_3", "chapterId": 4, "num": 3, "priority": 3, "category": "对比辨析", "source": "讲义 5_卷积神经网络_小数据集应用.pdf P21-22、P24、P27、P30", "question": "什么是预训练模型的卷积基？使用预训练 CNN 进行“特征提取”有哪两种具体实现用法？对比它们的优缺点与适用场景。", "points": [{"lead": "卷积基定义", "text": "预训练 CNN 中由一系列{{卷积层和池化层}}组成的前半部分（不包含末尾的全连接分类器），负责学习通用的视觉空间特征。"}, {"lead": "用法1：离线提取静态特征", "text": "将新数据集一次性通过 `conv_base.predict()` 计算并保存特征为 NumPy 数组，再输入独立的小型全连接分类器训练。优点：{{速度快、计算代价极低}}（无 GPU 也能跑）；缺点：{{不能使用数据增强}}。"}, {"lead": "用法2：冻结卷积基端到端训练", "text": "将 `conv_base` 作为一层嵌入模型顶部并加 `Dense` 分类器，设置 {{conv_base.trainable = False}} 后用图像生成器端到端训练。优点：{{可以使用数据增强}}，抗过拟合更强；缺点：每轮都要前向经过卷积基，{{计算代价高}}，通常需 GPU。"}], "code": "# 用法2核心：\nconv_base.trainable = False  # 冻结卷积基，必须在 compile 之前设置！", "tip": "核心权衡：用法1“快但不能数据增强”；用法2“能数据增强但算力开销大”。"}, {"uid": "sa4_4", "chapterId": 4, "num": 4, "priority": 3, "category": "流程步骤", "source": "讲义 5_卷积神经网络_小数据集应用.pdf P33", "question": "写出微调（Fine-tuning）预训练模型的 5 个标准步骤，说明为什么要“先冻结训练分类器，再解冻联合训练”，并简述不同数据集条件下的冻结层数策略。", "points": [{"lead": "微调 5 个步骤", "text": "①在预训练卷积基上添加自定义分类网络 → ②{{冻结}}整个卷积基 → ③{{单独训练}}新增的分类器 → ④{{解冻}}卷积基顶部的若干高层卷积层 → ⑤以极小学习率{{联合训练}}解冻层和分类器。"}, {"lead": "必须两阶段训练的原因", "text": "新添加的分类器参数是随机初始化的，若一开始就解冻卷积基，初期产生的{{巨大误差梯度}}会通过反向传播{{破坏预训练卷积基已经学好的通用特征表示}}。"}, {"lead": "冻结层数决策规律", "text": "总体原则：{{数据集越大、与原始数据集相似性越小，冻结层数越少}}（微调层数越多）。"}, {"lead": "四象限策略", "text": "小且相似→{{冻结卷积基}}（仅训分类器）；小且不相似→{{冻结底部多数层}}；大且相似→{{冻结底部少数层}}；大且不相似→{{训练整个模型}}。"}], "tip": "记住“两阶段微调”对应测验4：先“分类器训练”，再“分类器和解冻层训练”。"}, {"uid": "sa5_1", "chapterId": 5, "num": 1, "priority": 3, "category": "对比辨析", "source": "讲义 6_循环神经网络_自然语言处理基础.pdf P4-8、P12、P19", "question": "什么是文本向量化？对比“独热编码（One-Hot）/词袋模型”与“词嵌入（Word Embedding）”在维度、稀疏性、语义表达和词序方面的差异。", "points": [{"lead": "文本向量化与分词", "text": "将原始文本切分为词/字符/词素（{{分词/Tokenization}}），再将标记转换为{{数值张量}}的过程，中文因无空格且存在切分歧义（如“和尚未”）需用 jieba 等工具。"}, {"lead": "独热编码 / 词袋模型", "text": "属于离散表示，向量长度等于词表大小（常 >20000），特点是{{二进制、高维、极其稀疏}}；各词向量彼此正交独立，{{无法表达词间语义相似性}}，且忽略{{词序、语法和句法}}。"}, {"lead": "词嵌入（词向量）", "text": "将词映射到低维连续空间（如 50~300 或 256~1024 维，远小于词表总词数），特点是{{浮点数、低维、稠密}}；通过语料学习获得，{{语义与语法相近的词在向量空间距离更近}}。"}, {"lead": "两种获取词嵌入的方式", "text": "①在任务网络底层添加 {{Embedding 层}}，随主任务端到端联合学习；②直接加载大规模语料预训练好的词向量（如 {{Word2Vec、GloVe}}）。"}], "tip": "对比四词诀：One-Hot = “二、高、稀、无语义”；Embedding = “浮、低、密、有语义”。"}, {"uid": "sa5_2", "chapterId": 5, "num": 2, "priority": 2, "category": "原理概念", "source": "讲义 6_循环神经网络_自然语言处理基础.pdf P9、P16", "question": "简述 TF-IDF 的核心思想和计算原理；说明静态词嵌入与动态词嵌入的区别以及预训练词嵌入的作用。", "points": [{"lead": "TF-IDF 核心思想", "text": "兼顾词频与“新鲜度”（区分度）：一个词的重要性与它在{{当前文档中出现的次数（TF）成正比}}，与它在{{整个语料库文档中出现的普遍程度（IDF 反比项）成反比}}，从而自动压低“的/是/a/the”等常见停用词权重。"}, {"lead": "典型应用", "text": "搜索引擎排序、关键词提取、文本相似性计算和自动文本摘要。"}, {"lead": "静态 vs 动态词嵌入", "text": "静态词嵌入（{{Word2Vec、GloVe、FastText}}）中单词与向量是一对一固定映射，{{无法解决一词多义}}；动态词嵌入（{{ELMo、BERT、GPT、T5}}）能根据上下文语境动态调整词向量表示。"}, {"lead": "预训练词嵌入的作用", "text": "当目标任务{{训练数据较少}}时，直接复用大规模语料学得的预训练词向量可注入先验语义知识，显著提升模型性能与泛化能力。"}], "code": "TF(w, Di)  = count(w in Di) / |Di|\nIDF(w)     = log(N / (文档包含w的篇数))\nTF-IDF     = TF × IDF", "tip": "记比例关系：文档内越多越高（正比），全库越普遍越低（反比）。"}, {"uid": "sa5_3", "chapterId": 5, "num": 3, "priority": 3, "category": "对比辨析", "source": "讲义 6_循环神经网络_自然语言处理基础.pdf P21-25", "question": "前馈神经网络处理文本序列有哪些弱点？SimpleRNN、LSTM 和 GRU 的核心结构与优势分别是什么？", "points": [{"lead": "前馈网络的弱点", "text": "同层无连接，{{无法体现词序关系}}（例如无法区分“A的儿子是B”和“B的儿子是A”）；且输入输出长度固定，{{无法处理变长序列}}。"}, {"lead": "SimpleRNN 原理与局限", "text": "神经元带{{自反馈}}，各时间步共享同一套参数：`ht = f(U·ht-1 + W·xt + b)`，可处理任意长度序列并保留上下文；但结构简单，易发生{{梯度消失}}，无法记住很久之前的早期信息。"}, {"lead": "LSTM（长短时记忆网络）", "text": "在 SimpleRNN 基础上增加一条跨越时间步的{{携带轨道（细胞状态 ct）}}和三个门——{{遗忘门 ft}}、{{输入门 it}}、{{输出门 ot}}（输出在 [0,1]），自主决定遗忘旧信息与写入新信息，有效缓解梯度消失并捕捉长期依赖。"}, {"lead": "GRU（门控循环单元）", "text": "LSTM 的简化高效版：将输入门和遗忘门合并为一个{{更新门}}，同时合并细胞状态与隐藏状态，参数更少、计算代价更低，性能接近 LSTM。"}], "tip": "口诀：LSTM 有“携带轨道 + 三门（遗忘、输入、输出）”；GRU 简化为“更新门 + 重置门”，算力更省。"}, {"uid": "sa5_4", "chapterId": 5, "num": 4, "priority": 2, "category": "对比辨析", "source": "讲义 6_循环神经网络_自然语言处理基础.pdf P26-27、P30 & 7-2 P7-8", "question": "简述双向 RNN（Bidirectional RNN）和堆叠 RNN（深度循环网络）的工作原理、适用场景及实现注意点。", "points": [{"lead": "双向 RNN 原理", "text": "包含两个独立的 RNN，分别沿{{正序}}和{{逆序}}处理同一输入序列，再将两个方向的输出表示合并，同时捕捉过去和未来的上下文信息。"}, {"lead": "双向 RNN 适用性", "text": "在{{自然语言处理}}中极为有效（词义依赖前后文）；但在{{严格因果的时间序列预测}}（如温度预测，近期数据更关键）中，逆序甚至比常识基准更差，帮助不明显。"}, {"lead": "堆叠 RNN 原理", "text": "当模型未过拟合但性能遇瓶颈时，可垂直堆叠多个循环层（可混合堆叠 LSTM、GRU、BiLSTM 等不同类型）以{{提高网络容量和表示能力}}。"}, {"lead": "堆叠实现关键参数", "text": "所有中间循环层必须设置 {{return_sequences=True}}，以输出完整的 3D 时间步序列供下一层循环层继续处理，而非仅输出最后一个时间步。"}], "tip": "堆叠要点：可混搭 LSTM/GRU，中间层必开 `return_sequences=True`；双向适合 NLP，未必适合时序预测。"}, {"uid": "sa5_5", "chapterId": 5, "num": 5, "priority": 1, "category": "流程步骤", "source": "讲义 6_循环神经网络_自然语言处理基础.pdf P4、P13、P34-38", "question": "使用 Keras 搭建基于词嵌入和 LSTM 的文本情感分类模型，需要经过哪几个核心步骤？", "points": [{"lead": "分词与整数编码", "text": "将原始评论切分为词元序列，构建词表将每个词映射为整数索引，并用 `pad_sequences` 补齐/截断为等长二维张量 `(样本数, 序列长度)`。"}, {"lead": "嵌入层向量化", "text": "模型首层添加 `Embedding(vocab_size, embed_dim, input_length=maxlen)`（或加载预训练词向量并冻结），输出 3D 张量 `(样本数, 序列长度, 嵌入维数)`。"}, {"lead": "序列建模层", "text": "接入 `LSTM` / `GRU` / `Bidirectional(LSTM)` 层提取序列上下文特征（可加入 `dropout` 和 `recurrent_dropout`）。"}, {"lead": "分类输出与编译训练", "text": "末尾接 `Dense(1, activation='sigmoid')`，配合 `binary_crossentropy` 损失完成训练与验证曲线监控，再按需堆叠循环层或调节学习率。"}], "tip": "注意 Embedding 层张量维度变化：2D `(batch, seq_len)` → 3D `(batch, seq_len, embed_dim)`。"}, {"uid": "sa6_1", "chapterId": 6, "num": 1, "priority": 3, "category": "流程步骤", "source": "讲义 7_深度学习_时间序列数据处理.pdf P18-28 & 7-1 P9-10", "question": "在解决实际时间序列预测问题（如气温预测）时，讲义推荐的渐进式建模与调优流程是怎样的？为什么要先建立“基于常识的非机器学习基准”？", "points": [{"lead": "常识基准的意义", "text": "作为{{合理性检查}}和后续所有机器学习/深度学习模型的{{最低对比基线}}（例如气温预测中直接预测“24小时后温度=当前温度”，MAE=0.29）；若复杂模型还不如常识方法，则说明方案有问题。"}, {"lead": "第2步：简单全连接基准", "text": "先建计算代价低的小型 {{Flatten + Dense}} 模型，确认后续引入高开销模型确实带来实质性收益。"}, {"lead": "第3步：RNN 基准 + 正则化", "text": "建立 {{GRU/LSTM}} 基准模型，观察过拟合后加入 `dropout` 和 `recurrent_dropout` 降低过拟合。"}, {"lead": "第4-5步：扩容与多向尝试", "text": "未过拟合但遇瓶颈时尝试{{堆叠循环层}}；必要时尝试{{双向 RNN}}（需验证逆序是否真有贡献）。"}, {"lead": "第6步：CNN+RNN 混合与调参", "text": "面对超长序列时结合 {{1D-CNN + RNN}} 兼顾速度与时序敏感性，并进一步调节单元数、学习率等超参数。"}], "tip": "工程建模铁律：“先常识基线 → 再简单低代价模型 → 后逐步加复杂度并对比验证”，切忌一上来就上最复杂模型。"}, {"uid": "sa6_2", "chapterId": 6, "num": 2, "priority": 3, "category": "原理概念", "source": "讲义 7-2 改善序列深度模型.pdf P4-6", "question": "为什么普通的随机 Dropout 不能直接应用于循环神经网络（RNN）？Keras 的循环 Dropout 是如何解决的？说明 `dropout` 与 `recurrent_dropout` 两个参数的区别。", "points": [{"lead": "普通 Dropout 失效原因", "text": "在普通网络中每次随机清零不同权重单元即可抑制过拟合；但在 RNN 中大量权重用于记录跨时间步的{{时间关联性}}，若每步使用不同的随机掩码，会{{破坏时间误差信号传播}}并扰乱学习，反而降低精度。"}, {"lead": "循环 Dropout 核心原理", "text": "在每一个时间步上使用{{相同（不随时间变化）的 dropout 掩码}}，从而使网络能够在时间维度上正确传播学习误差，同时引入正则化效果。"}, {"lead": "dropout 参数", "text": "作用于循环层的{{输入单元（层间输入/输出连接）}}的失活比例。"}, {"lead": "recurrent_dropout 参数", "text": "作用于{{同一循环层内部}}（时间步之间的循环状态连接）的失活比例。"}, {"lead": "训练注意事项", "text": "启用 dropout 正则化后，网络需要{{更长的训练时间}}才能完全收敛，因此通常需要相应{{增加 epochs 轮数}}。"}], "code": "layers.GRU(32, dropout=0.2, recurrent_dropout=0.2, input_shape=(None, features))", "tip": "测验6判断题原考点：`recurrent_dropout` 是同一循环层内的失活比例；掩码必须“所有时间步相同”！"}, {"uid": "sa6_3", "chapterId": 6, "num": 3, "priority": 3, "category": "对比辨析", "source": "讲义 7_深度学习_时间序列数据处理.pdf P12、P16、P27-28 & 7-2 P11-12", "question": "一维卷积（Conv1D）为什么也能处理序列数据？对比 1D-CNN 与 RNN 的优缺点，并说明处理超长序列时为什么要把 1D-CNN 放在 RNN 之前。", "points": [{"lead": "1D-CNN 处理序列原理", "text": "用长度为 5/7/9 等的一维卷积核在时间轴上滑动，提取{{局部一维子序列模式}}，并具备{{时间平移不变性}}。"}, {"lead": "1D-CNN vs RNN 对比", "text": "{{1D-CNN}} 可高度并行计算、{{速度快、计算代价远低于 RNN}}，在全局顺序不敏感（如单词级情感分类）的任务上可替代 RNN；{{RNN}} 对{{全局时序和长程顺序}}更敏感，但串行计算慢。"}, {"lead": "CNN + RNN 联合架构", "text": "对于{{非常长的序列}}，先将序列送入 {{Conv1D + MaxPooling1D}} 进行降采样和局部模式提取，将超长低级序列压缩为较短的高级特征序列，再交给 {{RNN（LSTM/GRU）}} 做全局时序建模。"}, {"lead": "为何 CNN 在前（绝不能在后）", "text": "只有把 CNN 放在 RNN {{之前}}，才能先缩短序列长度，大幅降低后续 RNN 串行展开的计算代价（若放在之后则失去了降维加速的意义）。"}], "tip": "测验6必错陷阱题：“在 RNN 之后使用一维 CNN 来减少计算代价”判错！记住顺序：Conv1D → Pool → RNN。"}, {"uid": "sa6_4", "chapterId": 6, "num": 4, "priority": 2, "category": "流程步骤", "source": "讲义 7_深度学习_时间序列数据处理.pdf P32-38", "question": "数字声音信号是如何产生的？简述传统语音识别的处理流程（分帧、特征提取、两大核心模型）与基于深度学习的端到端语音识别的区别。", "points": [{"lead": "声音数字化", "text": "声音是对连续声波信号的{{振幅}}按固定{{采样频率}}（如 16kHz / 22kHz）进行采样量化得到的离散时间序列数据。"}, {"lead": "声音分帧", "text": "利用移动窗函数将语音切分为{{有交叠的等长短帧}}（如帧长 25ms、交叠 10ms），保证短时平稳且避免边界信息丢失。"}, {"lead": "特征提取与音素", "text": "对每帧做 {{FFT}} 转频域并提取 {{MFCC（梅尔倒谱系数）}} 或 LPCC 特征向量；传统方法以{{音素（Phoneme）}}为最小识别基本单元。"}, {"lead": "传统两大核心模型", "text": "①{{声学模型}}（特征向量 → 音素/状态概率）；②{{语言模型}}（基于大规模文本语料训练，给出词序列概率，与语种和领域高度相关），再结合字典联合解码。"}, {"lead": "深度学习端到端 ASR", "text": "如百度 Deep Speech，直接学习音频时频谱到文本的映射（{{speech-to-text}}），大幅简化了手工特征、音素字典等繁琐流水线。"}], "tip": "记牢四个高频词：采样“振幅”、分帧“有交叠等长”、特征“MFCC”、传统双模型“声学+语言”。"}, {"uid": "sa6_5", "chapterId": 6, "num": 5, "priority": 2, "category": "实践调优", "source": "讲义 7-3 模型优化与范式.pdf P3-7", "question": "简述深度学习中常用的四项高级模型优化技巧：批标准化（Batch Normalization）、深度可分离卷积、超参数自动优化和模型集成。", "points": [{"lead": "批标准化（BN）", "text": "在网络层间将激活分布动态拉回{{均值 0、方差 1}}（内部维护均值方差指数移动平均）；作用是{{有助于梯度传播、允许更深网络、加快收敛、允许更大学习率}}并降低对初始化的敏感度。"}, {"lead": "深度可分离卷积（SeparableConv2D）", "text": "拆分为对每个输入通道独立做的{{深度空间卷积}}和 {{1×1 逐点卷积}}（混合通道）；相比标准 Conv2D {{参数更少、计算更快}}，用更少数据即可获得更好表现。"}, {"lead": "超参数自动优化", "text": "针对层数、单元数、BN、Dropout、学习率等离散不可微超参数，采用{{随机搜索、贝叶斯优化、遗传算法}}（如 Hyperopt）系统搜索；难点在于计算量大、空间不连续和容易{{验证集过拟合}}。"}, {"lead": "模型集成（Model Ensembling）", "text": "将多个{{性能相近且具有多样性}}的不同模型预测结果取平均或加权融合，从不同角度互补误差，获得比单一模型更稳健准确的泛化性能。"}], "tip": "BN 的 axis 默认为 -1（channels_last 通道维）；模型集成成功的关键在于“各模型性能类似 + 足够多样”。"}, {"uid": "sa6_6", "chapterId": 6, "num": 6, "priority": 3, "category": "原理概念", "source": "讲义 7-3 模型优化与范式.pdf P9-15 & 8_2生成式深度学习.pdf P14、P21-24", "question": "传统 RNN 存在哪些固有局限性？Transformer 是如何克服这些局限的？简述 Transformer 的核心组件（位置编码、自注意力、多头注意力、残差+LN）及其与 BERT 的关系。", "points": [{"lead": "传统 RNN 局限", "text": "①t 时刻计算严格依赖 t-1 时刻，{{无法并行计算}}，训练慢；②即使 LSTM/GRU 缓解了梯度消失，面对{{超长距离依赖}}仍会衰减遗忘。"}, {"lead": "Transformer 整体架构", "text": "抛弃 RNN 和 CNN，完全基于{{注意力机制}}，由 {{6 层 Encoder + 6 层 Decoder}} 堆叠组成；Encoder 含自注意力 + FFN，Decoder 额外含{{掩码自注意力}}（防止看到未来词）与 Encoder-Decoder 交叉注意力，均配有{{残差连接}}与 {{Layer Normalization}}。"}, {"lead": "位置编码（Positional Encoding）", "text": "因为并行输入丢失了先后次序，通过向词嵌入叠加{{位置编码}}显式标记单词在序列中的相对/绝对位置关系。"}, {"lead": "自注意力与多头注意力", "text": "{{Self-Attention}} 让句子中每个词直接与其他所有词交互（如解析 “it” 指代 “animal”），{{并行度高}}且直接捕获任意距离依赖；{{Multi-Head Attention}} 在多个语义子空间中并行执行注意力打分并聚合，从不同角度捕捉关联。"}, {"lead": "与 BERT 的关系", "text": "BERT 只采用 Transformer 的 {{Encoder 部分}}进行多层双向堆叠，擅长语言理解与特征提取；GPT 系列则主要基于 Decoder 架构进行自回归生成。"}], "tip": "一句话总结：Transformer 靠“自注意力 + 位置编码”解决 RNN 的“不能并行 + 长程遗忘”。"}, {"uid": "sa7_1", "chapterId": 7, "num": 1, "priority": 3, "category": "对比辨析", "source": "讲义 8_1深度学习_复杂结构神经网络.pdf P3-4、P9、P13、P16、P18-22", "question": "对比 Keras 中 Sequential（序贯模型）与 Functional Model（函数式泛型模型）的区别；并列举 4 类只能用函数式 API 实现的复杂网络结构及各自要点。", "points": [{"lead": "Sequential vs Functional", "text": "{{Sequential}} 仅支持单输入单输出、网络层按顺序线性堆叠，无跨层连接；{{Model 函数式 API}} 把层当作可调用函数传递张量，支持任意拓扑图，Sequential 只是它的一个特例。"}, {"lead": "1. 多输入模型", "text": "用多个独立分支处理不同模态/来源输入，再通过 {{Merge 层}}（`Add`、`Concatenate`、`Multiply`、`Average`、`Dot` 等）聚合张量。"}, {"lead": "2. 多输出（多任务）模型", "text": "同一主干引出多个不同任务的输出头（如性别二分类+收入多分类+年龄回归），需为每个头{{单独定义损失函数并加权合并}}（`loss_weights`），防止数值范围大的损失（如 MSE）主导梯度导致其他任务训练失衡。"}, {"lead": "3. 有向无环图（Inception / 残差）", "text": "{{Inception 模块}}将一个输入送入多个不同尺度的并行分支最后拼接（各分支需保持输出尺寸一致）；{{残差连接}}将上游特征直接或经线性变换（1×1 卷积调整形状）后与下游相加，缓解深层梯度消失。"}, {"lead": "4. 共享层权重 / 连体网络", "text": "重复调用同一个层实例（或子模型）处理左右两个分支（如共享 LSTM 判断句意相似度、共享卷积基处理双目图像），两输入共同更新同一套权重。"}], "code": "model.compile(optimizer='rmsprop',\n  loss={'age':'mse', 'income':'categorical_crossentropy', 'gender':'binary_crossentropy'},\n  loss_weights={'age':0.25, 'income':1.0, 'gender':10.0})", "tip": "测验7高频点：多输出损失加权（loss_weights）解决不同任务损失量纲失衡；实例化类名为大写 `Model(inputs, outputs)`。"}, {"uid": "sa7_2", "chapterId": 7, "num": 2, "priority": 2, "category": "原理概念", "source": "讲义 8_2生成式深度学习.pdf P6、P12 & 8 生成式深度学习.pdf P8-9", "question": "深度学习进行文本生成的本质是什么？在逐 Token 生成文本时，贪婪采样与基于温度（Temperature）的随机采样有何区别？温度高低如何影响生成结果？", "points": [{"lead": "文本生成的本质", "text": "模型从语料中学习语言的{{统计潜在空间}}（而非显式人工语法规则）；生成过程是根据已有的上下文序列，预测下一个字符或单词的概率分布（“文字接龙”），本质上是{{对序列词表的多分类预测任务}}（输出层 Softmax）。"}, {"lead": "特点与风格", "text": "生成结果的文风与训练语料高度相似；借助预训练词嵌入可进一步提升语义连贯性。"}, {"lead": "贪婪采样（Greedy Sampling）", "text": "每一步都直接选取 Softmax 概率{{最大}}的下一个 Token；没有随机性（信息熵最小），结果高度可预测，极易陷入{{机械重复}}的句子。"}, {"lead": "随机采样与温度（Temperature）", "text": "引入温度参数对原始 Softmax 分布重新加权后再做多项式随机采样：{{温度越低}}分布越尖锐、越趋近贪婪采样（更保守稳妥）；{{温度越高}}分布越平坦、{{熵越大}}，生成内容越随机、更有创意但也更易离谱。"}], "tip": "记忆口诀：“低温保守像贪婪，高温随机熵变大”。"}, {"uid": "sa7_3", "chapterId": 7, "num": 3, "priority": 3, "category": "原理概念", "source": "讲义 8_2生成式深度学习.pdf P15-16、P19、P26", "question": "简述 Seq2Seq（Encoder-Decoder）模型的结构与作用，以及引入 Attention（注意力）机制解决了什么问题、如何计算语义向量 Context。", "points": [{"lead": "Seq2Seq 结构与优势", "text": "由 {{Encoder（编码器）}} 和 {{Decoder（解码器）}} 组成（经典实现采用 LSTM/GRU）；Encoder 将输入序列编码为{{语义向量（Context）}}交给 Decoder 逐词解码。最大优势是允许{{输入与输出序列长度不同}}（用于机器翻译、摘要、对话）。"}, {"lead": "无注意力结构的瓶颈", "text": "传统做法把整句信息压缩进一个{{定长语义向量 C}}，输入句越长越容易丢失早期关键细节，形成信息瓶颈。"}, {"lead": "Attention 的作用", "text": "在解码每个词时动态计算输入端各位置的关注权重，使解码器每次只聚焦与当前目标词最相关的源词（实现{{软对齐}}），缓解定长向量瓶颈。"}, {"lead": "Context 计算步骤", "text": "①用打分函数（如点积 `s(hi, q) = hi^T · q`）计算 Encoder 各隐状态 `hi` 与 Decoder 当前查询向量 `q` 的相似度；②经 {{Softmax}} 归一化得到注意力权重 `ai`；③加权求和得到当前动态语义向量 {{Context = Σ ai · hi}}。"}], "tip": "注意计算三步：算相似度（点积）→ Softmax 变权重 → 加权求和得 Context。"}, {"uid": "sa7_4", "chapterId": 7, "num": 4, "priority": 3, "category": "对比辨析", "source": "讲义 8_2生成式深度学习.pdf P29-32、P35-36 & 8 生成式深度学习.pdf P28-30", "question": "简述并对比神经风格迁移、变分自编码器（VAE）、生成对抗网络（GAN）和 CLIP 四种模型的原理与特点。", "points": [{"lead": "神经风格迁移", "text": "在保留目标图像{{内容（高层宏观结构激活）}}的同时应用参考图像的{{风格（不同层纹理/色彩激活相关性）}}；通过联合最小化 {{Loss = 内容Loss + 风格Loss}} 迭代更新生成图。"}, {"lead": "VAE（变分自编码器）", "text": "无监督将图像编码为低维潜在空间的{{正态分布参数（均值和方差）}}，从中采样再解码重构。特点：潜在空间{{连续、结构良好}}，适合平滑插值编辑。"}, {"lead": "GAN（生成对抗网络）", "text": "由{{生成器（G）}}（随机向量→合成图）和{{判别器（D）}}（判别真图/假图）对抗博弈训练，逼迫合成图与真图难分真假；图像逼真，但潜在空间{{不连续}}、易出现棋盘状伪影且{{训练调校困难}}。"}, {"lead": "CLIP（对比图文预训练）", "text": "在海量图文对上通过{{自监督对比学习}}对齐图像和文本到同一向量空间，不需要手工标注；核心功能是{{匹配图像和文本}}，并具备强大的{{零样本预测}}能力，常用来引导文生图。"}], "tip": "区分 VAE 与 GAN：“VAE 稳健连续爱发糊（编码均值方差），GAN 逼真锐利难训练（双网博弈）”。CLIP = 图文跨模态匹配。"}, {"uid": "sa7_5", "chapterId": 7, "num": 5, "priority": 3, "category": "原理概念", "source": "讲义 8_2生成式深度学习.pdf P37-38 & 8 生成式深度学习.pdf P31-33", "question": "简述扩散模型（Diffusion Model）的前向与反向过程，以及 Stable Diffusion（潜在扩散模型）相比常规像素级扩散模型的改进之处。", "points": [{"lead": "前向扩散过程（构造训练数据）", "text": "预设固定的马尔可夫加噪过程，向清晰原始图像中{{持续逐步添加高斯噪声}}，直到退化为纯随机噪声，自动获得各时间步的带噪训练样本。"}, {"lead": "反向去噪过程（学习与生成）", "text": "训练一个基于 {{U-Net}} 的噪声预测器（损失为预测噪声与真实添加噪声的差异）；生成时从纯高斯噪声出发，{{一步步迭代减去预测噪声}}，最终恢复清晰图像。"}, {"lead": "常规扩散模型的局限", "text": "因需多步迭代采样，计算量通常是单步模型（如 GAN）的 10~2000 倍；若直接在高维像素空间扩散，{{资源消耗巨大}}。"}, {"lead": "Stable Diffusion 核心改进", "text": "①利用 {{VAE（变分自编码器）}} 将图像压缩到低维{{潜在空间（Latent Space）}}再执行扩散去噪，最后解码回像素图，极大降低算力消耗；②引入{{文本条件引导（Conditioning / CLIP）}}实现高质量文生图、图生图与图像修复。"}], "tip": "记住两个关键词：Diffusion = “前向加噪 + U-Net 反向逐步去噪”；Stable Diffusion = “VAE 压缩到 Latent 空间 + 文本条件引导”。"}, {"uid": "sa7_6", "chapterId": 7, "num": 6, "priority": 2, "category": "原理概念", "source": "讲义 8_2生成式深度学习.pdf P42-43 & 8 生成式深度学习.pdf P19-22", "question": "简述深度学习的局限性与脆弱性（什么是对抗样本？），并简要列出讲义提到的 DeepSeek-V3 / R1 的主要技术创新点。", "points": [{"lead": "深度学习的局限性", "text": "本质上是将一个向量空间映射到另一个向量空间的{{连续几何变换}}，缺乏真正的{{抽象逻辑推理与长期规划}}，也不具备人类的{{心智、情感和意识}}（切忌误以为模型真正理解任务）。"}, {"lead": "脆弱性与对抗样本", "text": "{{对抗样本}}是指在原图上施加人眼几乎难以察觉的微小扰动（类似梯度上升构造最大化错误类别的输入），即可{{欺骗深度学习模型}}产生高置信度误判，绝不能提高模型学习能力。"}, {"lead": "DeepSeek-V3 主要创新（拓展）", "text": "671B 总参 / 37B 激活参数的 MoE 架构，四大创新：①{{MLA（多头潜在注意力）}}；②{{DeepSeek MoE}}；③{{多 Token 预测（MTP）}}；④{{FP8 混合精度训练}}，大幅降低训练成本。"}, {"lead": "DeepSeek-R1 主要创新（拓展）", "text": "以 V3-Base 为基座对标 o1，三大创新：①用 {{GRPO}} 强化学习范式取代 PPO；②用 {{ORM（面向结果的奖励）}} 取代传统 RLHF；③新的{{蒸馏模式}}。"}], "tip": "测验7必背判断：对抗样本是“欺骗模型”的样本（不是提高学习能力）；生成式 AI 出色不代表产生人类情感心智。"}, {"uid": "sa8_1", "chapterId": 8, "num": 1, "priority": 2, "category": "原理概念", "source": "讲义 9_大语言模型应用集成及微调.pdf P4-6、P13", "question": "列举大模型的四种主要访问/集成方式；说明为什么原生大模型无法直接做多轮对话以及工程上如何实现多轮对话；简述 LangChain 的核心作用。", "points": [{"lead": "四种访问方式", "text": "①{{云端 API 调用}}（HTTP + Key，免运维）；②{{本地部署}}（Ollama、Docker，隐私可控省开销）；③{{函数调用（Function Calling）}}（返回结构化参数调工具）；④{{MCP 协议}}（模型上下文协议，标准化连接数据源与工具）。"}, {"lead": "多轮对话无状态问题", "text": "原生大语言模型本身{{无记忆、无状态}}，每次调用互相独立，无法自动记住前文。"}, {"lead": "多轮对话实现三步", "text": "①添加{{记忆组件（Memory）}}保存对话历史；②每次请求时将{{历史记录拼接进 Prompt}} 发给模型；③将本轮模型输出结果{{回存到记忆组件}}。"}, {"lead": "LangChain 两大作用与核心概念", "text": "具备{{数据感知}}（连接外部数据源）和{{主动性}}（与环境交互）；核心概念包括 Models（LLM/Chat/Embedding）、{{Chains（链式组合组件）}}、Components（提示模板/检索索引等）以及 Agents。"}], "tip": "记忆要点：LLM 原生无状态 → 靠 Memory 维护历史并拼入 Prompt 实现多轮对话。"}, {"uid": "sa8_2", "chapterId": 8, "num": 2, "priority": 3, "category": "流程步骤", "source": "讲义 9_大语言模型应用集成及微调.pdf P19-21", "question": "什么是 RAG（检索增强生成）？简述其三个核心阶段、向量数据库的作用、LangChain 的 RAG 四大组件，以及相比纯生成式大模型 RAG 更适合哪些任务。", "points": [{"lead": "RAG 核心思想与三阶段", "text": "结合“检索”与“生成”增强回答准确性和相关性。三阶段：①{{检索（Retrieval）}}（从外部向量知识库检索语义相关片段）；②{{增强（Augmentation）}}（将检索结果作为上下文拼接到 Prompt）；③{{生成（Generation）}}（交由 LLM 生成最终回答）。"}, {"lead": "向量数据库与嵌入", "text": "如 Pinecone、Milvus、FAISS、Chroma；将文本嵌入为高维向量后建索引，支持高效的{{语义相似性搜索（如 KNN）}}，而非简单的关键词字面匹配。"}, {"lead": "LangChain RAG 四大组件", "text": "①{{文档加载器}}（如 PDFLoader）；②{{文本分割器}}（切分为可处理的数据块 Chunk）；③{{文本嵌入模型}}（文本→向量）；④{{向量存储系统}}（索引与检索）。"}, {"lead": "适用任务与优势", "text": "相比纯大模型，RAG 更适合{{企业私有知识库客服问答}}、{{实时更新数据分析（如最新股票/新闻）}}等对私域事实与时效性要求高、需抑制幻觉的场景（开放创意写作和多语言翻译纯 LLM 即可胜任）。"}], "tip": "测验8高频题：RAG = 检索 + （增强）+ 生成；可以同时用于大模型微调和 RAG 优化的技术是“Prompt（提示）”。"}, {"uid": "sa8_3", "chapterId": 8, "num": 3, "priority": 3, "category": "原理概念", "source": "讲义 9_大语言模型应用集成及微调.pdf P7-8、P31-34", "question": "什么是基于 LLM 的智能体（Agent）？为什么需要 Agent？说明其三大核心能力（规划、记忆、工具使用）以及 ReAct 框架的工作机制与工具调用流程。", "points": [{"lead": "定义与动机", "text": "以 LLM 为核心推理引擎，具备规划思考、记忆和工具调用能力，能自主完成复杂任务的程序。弥补原生大模型{{缺乏复杂逻辑、无法直接访问实时信息}}的缺陷。"}, {"lead": "规划（Planning）", "text": "分解子任务并决策反思，常用提示与推理策略有 {{CoT（思维链，Let's think step by step）}}、{{ToT（思维树，多分支展开）}} 和自我反思（Reflection）。"}, {"lead": "记忆（Memory）", "text": "不仅依赖模型参数！包含{{短期记忆}}（当前对话上下文窗口）和{{长期记忆}}（借助外部向量数据库/持久化存储跨会话保存历史）。"}, {"lead": "ReAct 框架机制", "text": "Reasoning + Acting：通过 {{Thought（思考推理）→ Action（调用外部工具/API）→ Observation（获取环境观察反馈）}} 的多轮迭代循环逐步完成任务，Act 阶段核心作用是{{调用外部工具或 API}}。"}, {"lead": "工具调用（Function Calling）流程", "text": "用户提问 → 代理携工具列表发给 LLM → LLM 返回需调用的{{函数名与 JSON 参数}} → 代理实际执行工具/API → 将结果回传给 LLM → LLM 整合上下文生成最终回答返回用户。"}], "tip": "测验8判断必防坑：Agent 访问实时数据“必须”依赖外部工具；记忆“不只”依赖模型参数（还靠外部向量库）。"}, {"uid": "sa8_4", "chapterId": 8, "num": 4, "priority": 3, "category": "对比辨析", "source": "讲义 9_大语言模型应用集成及微调.pdf P42-45 & 8_2 P25", "question": "简述大语言模型训练的三个核心阶段（PT、SFT、RLHF）；对比 Few-shot 学习与微调（Fine-tuning）的本质区别；并简述全参数微调与参数高效微调（PEFT）的差异。", "points": [{"lead": "大模型三阶段训练", "text": "①{{PT（预训练）}}：海量无标注数据无监督预测下一 Token，得基座模型（学到海量知识）；②{{SFT（有监督指令微调）}}：少量高质量问答/指令数据微调（学会对话与遵循指令）；③{{RLHF（人类反馈强化学习）}}：借助奖励模型与人类偏好对齐价值观（说人期望听的话）。"}, {"lead": "Few-shot vs 微调", "text": "{{Few-shot（少样本提示）}} 仅在输入 Prompt 中给出少量示例，{{直接推理、不更新模型参数}}；{{微调（Fine-tuning）}} 使用领域标注数据通过反向传播{{更新模型（或适配层）参数}}。"}, {"lead": "全参数微调 vs PEFT", "text": "{{全参数微调（Full Fine-tuning）}} 更新全部模型参数，数据需求和算力成本极高，适合高精度单任务；{{PEFT（参数高效微调）}} 冻结预训练主干参数、仅训练极少量新增/特定参数，成本低且效果接近，适合大多数企业场景。"}, {"lead": "常见 PEFT 方法", "text": "主要包括 {{LoRA}}、{{Adapter Tuning（适配器微调，层间插小网络）}}、{{Prefix Tuning（前缀微调，序列前加可训练前缀）}} 和 {{Prompt Tuning（提示微调，输入引入可学习提示嵌入）}}。"}], "tip": "测验8判断坑：微调“不会”让模型推理速度一定更快（架构和参数量未变，加速靠量化/剪枝/蒸馏）。"}, {"uid": "sa8_5", "chapterId": 8, "num": 5, "priority": 3, "category": "原理概念", "source": "讲义 9_大语言模型应用集成及微调.pdf P46-48", "question": "详述 LoRA（低秩适应）微调的核心原理与数学公式，说明其为何能大幅节省显存与计算量，并写出使用 LLaMA-Factory 进行大模型 LoRA 微调的通用流程。", "points": [{"lead": "LoRA 核心思想", "text": "冻结预训练权重矩阵 `W0`，认为微调带来的参数增量 `ΔW` 具有{{低秩特性}}，在旁路引入两个极小的{{低秩矩阵 B 和 A}} 来近似拟合任务增量信息，训练时仅更新 A 和 B。"}, {"lead": "数学公式与维度", "text": "权重更新：{{W0 + ΔW = W0 + BA}}；前向输出：{{h = W0·x + B·A·x}}。其中 `W0 ∈ R^(d×k)`，`B ∈ R^(d×r)`，`A ∈ R^(r×k)`，且秩 {{r ≪ min(d, k)}}。"}, {"lead": "参数量节省效果", "text": "原需更新 `d × k` 个参数，低秩分解后仅需更新 {{r × (d + k)}} 个参数（例如 d=4096, k=4096, r=8 时，参数量从约 16.8M 降至 65.5K，压缩超过 250 倍）；推理时还可将 `BA` 合并回 `W0`，无额外推理延迟。"}, {"lead": "LLaMA-Factory 微调通用流程", "text": "依次包括：①{{选择基础模型}}（如 Qwen2-1.5B-Instruct）→ ②{{数据构建与加载}}（准备 JSON 格式如 alpaca/sharegpt 并配置 `dataset_info.json`）→ ③{{参数配置}}（选 LoRA 方式、数据集、轮数、学习率）→ ④{{启动训练}} → ⑤{{评估优化与部署}}。"}], "code": "W = W0 + ΔW = W0 + B·A   (r ≪ min(d, k))\n可训练参数量: d×k  →  r×(d+k)", "tip": "注：讲义 P46 公式本身正确（W0+BA），原 PPT 算例笔误将 d×k=2B 误印为 200M、r(d+k)=1.68M 误印为 0.24M，考试写公式 `r×(d+k)` 最严谨。"}];
+const TABLES = [{"id": "tbl_tasks", "title": "表 1：三大基础任务神经网络配置对照表（必背）", "source": "讲义 2_1 P13 / P27 / P38", "headers": ["任务类型", "典型案例", "输出层单元数", "输出层激活", "损失函数", "常用评价指标"], "rows": [["二分类", "IMDB 电影评论、猫狗识别", "1", "sigmoid", "binary_crossentropy", "acc（精度）/ AUC"], ["单标签多分类 (N类)", "路透社新闻 (46类)、MNIST (10类)", "N", "softmax", "categorical_crossentropy（独热） / sparse_categorical_crossentropy（整数）", "acc（精度）"], ["标量回归", "波士顿房价、气温预测", "1", "无激活（线性）", "mse（均方误差） / mae", "MAE（平均绝对误差）"]]}, {"id": "tbl_transfer", "title": "表 2：预训练 CNN 迁移学习四象限决策矩阵", "source": "讲义 5_卷积神经网络_小数据集应用.pdf P33", "headers": ["数据集规模", "与原数据集相似", "与原数据集不相似"], "rows": [["数据集小（如几千张）", "冻结整个卷积基，仅重新训练新分类器（特征提取，防过拟合）", "冻结底部多数层，解冻并微调高层 + 分类器"], ["数据集大", "冻结底部少数层，微调中高层 + 分类器（或整网微调）", "数据集充足且差异大，可直接从头训练或微调全部层"]]}, {"id": "tbl_text_seq", "title": "表 3：文本表示方法与序列建模架构对比", "source": "讲义 6 P6/P19/P23-26 & 7-2 P11-12", "headers": ["类别 / 模型", "核心表示或机制", "优点", "局限 / 适用场景"], "rows": [["独热 / 词袋 / TF-IDF", "高维稀疏离散向量", "简单直观，TF-IDF 可过滤常见停用词", "维数高、忽略词序与语义关系"], ["静态词嵌入 (Word2Vec/GloVe)", "低维稠密连续向量", "表达语义相似性，距离近", "词与向量一对一，难解一词多义"], ["SimpleRNN", "单向自反馈隐藏状态", "可处理任意长序列", "易梯度消失，难记远距离信息"], ["LSTM / GRU", "携带轨道 + 门控机制", "缓解梯度消失，捕捉长程依赖；GRU更轻量", "串行依赖难以并行，超长序列仍吃力"], ["1D-CNN", "一维滑窗卷积提取局部子序列", "高度并行、速度快、计算代价低", "弱于全局长程顺序；超长序列放在 RNN 之前"], ["Transformer", "位置编码 + 多头自注意力", "完全并行、直接建模任意距离依赖", "数据与算力需求大，现代 LLM 基石"]]}, {"id": "tbl_keras_api", "title": "表 4：Keras Sequential 序贯模型 vs Functional 函数式 API", "source": "讲义 8_1深度学习_复杂结构神经网络.pdf P3-4 / P22", "headers": ["对比维度", "Sequential 序贯模型", "Functional Model 函数式泛型模型"], "rows": [["拓扑结构", "单输入单输出、层顺序线性堆叠", "多输入、多输出、DAG（Inception/残差）、共享层"], ["跨层/分支连接", "不支持", "支持（layers.add / concatenate 等 Merge 层）"], ["构建方式", "model.add(layer)", "y = Layer()(x); Model(inputs, outputs)"], ["关系", "Model 函数式模型的一个特例", "覆盖全部复杂网络与序贯结构"]]}, {"id": "tbl_llm", "title": "表 5：大语言模型四大应用范式对比", "source": "讲义 9_大语言模型应用集成及微调.pdf P19 / P31-33 / P43-46", "headers": ["技术范式", "是否改权重", "外部数据/工具", "核心优势", "典型场景"], "rows": [["Prompt / Few-shot", "否（直接推理）", "无", "零训练成本、即改即用", "通用问答、少样本格式引导"], ["RAG 检索增强生成", "否（外部注入）", "向量数据库/知识库", "实时更新、抑制幻觉、溯源可控", "企业私域客服、实时新闻/行情"], ["ReAct Agent 智能体", "否（推理引擎）", "API / 搜索 / 计算器等", "思考-行动-观察迭代，解决复杂多步任务", "查天气订票、自动化工作流"], ["全参数微调 / PEFT (LoRA)", "是（全量或低秩旁路）", "领域标注 JSON 数据", "深度适配特定风格/专业能力；LoRA 极省显存", "垂直医疗/法律模型、指令跟随"]]}];
+
+const STORAGE_KEY = "dl_chaoxing_sa_v1";
+const PRIORITY_META = {
+  3: { label: "★★★ 必背高频", cls: "b-p3" },
+  2: { label: "★★ 核心重点", cls: "b-p2" },
+  1: { label: "★ 拓展理解", cls: "b-p1" },
+};
+
+const state = {
+  mode: "study",          // study | cloze | quiz
+  chapterId: "all",       // all | 1..8
+  special: "all",         // all | p3 | tables | starred | review | unmastered
+  cat: "all",             // all | 原理概念 | 对比辨析 | 实践调优 | 流程步骤
+  search: "",
+  theme: "light",
+  starred: new Set(),
+  status: {},             // uid -> "mastered" | "review"
+  revealedAns: new Set(), // for quiz mode
+  revealedCloze: new Set(), // key: uid + ":" + pIdx + ":" + cIdx
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (Array.isArray(d.starred)) state.starred = new Set(d.starred);
+    if (d.status && typeof d.status === "object") state.status = d.status;
+    if (d.theme === "dark" || d.theme === "light") state.theme = d.theme;
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      starred: [...state.starred],
+      status: state.status,
+      theme: state.theme,
+    }));
+  } catch (e) {}
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  const icon = state.theme === "dark" ? "☀️" : "🌙";
+  document.getElementById("themeBtn").textContent = icon;
+  document.getElementById("themeBtnMobile").textContent = icon;
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function formatRichText(raw, uid, pIdx) {
+  const escaped = escapeHtml(raw);
+  let cIdx = 0;
+  return escaped.replace(/\{\{(.*?)\}\}/g, (_, kw) => {
+    const cid = `${uid}:${pIdx}:${cIdx++}`;
+    if (state.mode === "cloze") {
+      const rev = state.revealedCloze.has(cid) ? " revealed" : "";
+      return `<span class="cloze${rev}" data-cloze="${cid}">${kw}</span>`;
+    }
+    return `<span class="kw">${kw}</span>`;
+  });
+}
+
+function getFilteredQuestions() {
+  const kw = state.search.trim().toLowerCase();
+  return QUESTIONS.filter(q => {
+    if (state.special === "tables") return false;
+    if (state.chapterId !== "all" && q.chapterId !== state.chapterId) return false;
+    if (state.cat !== "all" && q.category !== state.cat) return false;
+    if (state.special === "p3" && q.priority !== 3) return false;
+    if (state.special === "starred" && !state.starred.has(q.uid)) return false;
+    if (state.special === "review" && state.status[q.uid] !== "review") return false;
+    if (state.special === "unmastered" && state.status[q.uid] === "mastered") return false;
+    if (kw) {
+      const hay = (
+        q.question + " " + q.source + " " + q.category + " " +
+        q.points.map(p => p.lead + " " + p.text).join(" ") + " " +
+        (q.tip || "") + " " + (q.code || "")
+      ).toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+}
+
+function renderSidebar() {
+  const chNav = document.getElementById("chapterNav");
+  let html = `
+    <button class="nav-item ${state.chapterId === "all" && state.special !== "tables" ? "active" : ""}" data-ch="all">
+      <span class="nav-text">📚 全部 8 章简答</span>
+      <span class="nav-count">${QUESTIONS.length}</span>
+    </button>
+  `;
+  for (const ch of CHAPTERS) {
+    const active = state.chapterId === ch.id && state.special !== "tables" ? "active" : "";
+    html += `
+      <button class="nav-item ${active}" data-ch="${ch.id}" title="${escapeHtml(ch.code + ' ' + ch.title + '（' + ch.source_pdf + '）')}">
+        <span class="nav-text">${escapeHtml(ch.code + " · " + ch.title)}</span>
+        <span class="nav-count">${ch.count}</span>
+      </button>
+    `;
+  }
+  chNav.innerHTML = html;
+
+  const masteredCnt = Object.values(state.status).filter(v => v === "mastered").length;
+  const reviewCnt = Object.values(state.status).filter(v => v === "review").length;
+  const pct = Math.round((masteredCnt / QUESTIONS.length) * 100);
+
+  document.getElementById("cntStar").textContent = state.starred.size;
+  document.getElementById("cntReview").textContent = reviewCnt;
+  document.getElementById("cntUnmaster").textContent = QUESTIONS.length - masteredCnt;
+
+  document.getElementById("statMaster").textContent = `${masteredCnt} / ${QUESTIONS.length}`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+  document.getElementById("statReview").textContent = reviewCnt;
+
+  document.querySelectorAll("#specialNav .nav-item").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.special === state.special);
+  });
+}
+
+function renderTables() {
+  const kw = state.search.trim().toLowerCase();
+  const filtered = TABLES.filter(t => {
+    if (!kw) return true;
+    const hay = (t.title + " " + t.headers.join(" ") + " " + t.rows.flat().join(" ")).toLowerCase();
+    return hay.includes(kw);
+  });
+  if (!filtered.length) {
+    return `<div class="empty-state"><p>没有匹配当前搜索词的对比表。</p></div>`;
+  }
+  return `<div class="tables-section">` + filtered.map(t => `
+    <article class="tbl-card" id="${t.id}">
+      <h3>${escapeHtml(t.title)}</h3>
+      <div class="tbl-src">来源依据：${escapeHtml(t.source)}</div>
+      <table>
+        <thead><tr>${t.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
+        <tbody>
+          ${t.rows.map(r => `<tr>${r.map(cell => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}
+        </tbody>
+      </table>
+    </article>
+  `).join("") + `</div>`;
+}
+
+function renderCard(q) {
+  const pm = PRIORITY_META[q.priority];
+  const st = state.status[q.uid];
+  const isStar = state.starred.has(q.uid);
+  const ansHidden = state.mode === "quiz" && !state.revealedAns.has(q.uid);
+
+  const pointsHtml = q.points.map((pt, i) => `
+    <div class="pt-item">
+      <span class="pt-idx">${i + 1}</span>
+      <div class="pt-body"><span class="pt-lead">${escapeHtml(pt.lead)}：</span>${formatRichText(pt.text, q.uid, i)}</div>
+    </div>
+  `).join("");
+
+  let ansBarHtml = "";
+  if (state.mode === "quiz") {
+    ansBarHtml = `
+      <div class="ans-bar">
+        <button type="button" class="primary-btn" data-toggle-ans="${q.uid}">
+          ${ansHidden ? "👁️ 展开参考答案与采分点" : "🙈 收起参考答案"}
+        </button>
+      </div>
+    `;
+  } else if (state.mode === "cloze") {
+    ansBarHtml = `
+      <div class="ans-bar">
+        <button type="button" class="ghost-btn" data-reveal-card-cloze="${q.uid}">✨ 全部显示本题挖空</button>
+        <button type="button" class="ghost-btn" data-hide-card-cloze="${q.uid}">↺ 重新遮盖本题</button>
+      </div>
+    `;
+  }
+
+  return `
+    <article class="sa-card ${st === "mastered" ? "mastered" : st === "review" ? "review" : ""}" id="${q.uid}">
+      <div class="sa-meta">
+        <div class="badges">
+          <span class="badge b-ch">第${q.chapterId}章 · 第${q.num}题</span>
+          <span class="badge ${pm.cls}">${pm.label}</span>
+          <span class="badge b-cat">${escapeHtml(q.category)}</span>
+        </div>
+        <div class="card-acts">
+          <button type="button" class="act-btn ${st === "mastered" ? "on-master" : ""}" data-status="mastered" data-uid="${q.uid}">✅ 已背熟</button>
+          <button type="button" class="act-btn ${st === "review" ? "on-review" : ""}" data-status="review" data-uid="${q.uid}">🔁 待巩固</button>
+          <button type="button" class="act-btn ${isStar ? "on-star" : ""}" data-star="${q.uid}">${isStar ? "★ 已收藏" : "☆ 收藏"}</button>
+        </div>
+      </div>
+      <div class="sa-q">${escapeHtml(q.question)}</div>
+      <div class="sa-src">📖 ${escapeHtml(q.source)}</div>
+      ${ansBarHtml}
+      <div class="sa-ans ${ansHidden ? "hidden" : ""}">
+        ${pointsHtml}
+        ${q.code ? `<pre class="sa-code">${escapeHtml(q.code)}</pre>` : ""}
+        ${q.tip ? `<div class="sa-tip"><strong>💡 速记与避坑：</strong>${escapeHtml(q.tip)}</div>` : ""}
+      </div>
+    </article>
+  `;
+}
+
+function renderContent() {
+  const area = document.getElementById("contentArea");
+  const modeHints = {
+    study: "当前：精读背诵模式（黄底高亮采分关键词）",
+    cloze: "当前：挖空回忆模式（点击虚线遮罩逐个揭晓关键词）",
+    quiz: "当前：自测隐藏模式（先口述/打字作答，再展开核对并标记状态）",
+  };
+  document.getElementById("modeHint").textContent = modeHints[state.mode];
+
+  if (state.special === "tables") {
+    document.getElementById("resultSummary").textContent = "高频对比速查表专区（5 张核心表格，可配合搜索词筛选）";
+    area.innerHTML = renderTables();
+    return;
+  }
+
+  const list = getFilteredQuestions();
+  document.getElementById("resultSummary").textContent = `当前展示 ${list.length} / ${QUESTIONS.length} 道简答题`;
+
+  if (!list.length) {
+    area.innerHTML = `
+      <div class="empty-state">
+        <p style="margin-bottom:12px;">没有符合当前筛选条件的简答题。</p>
+        <button type="button" class="primary-btn" id="resetFilterBtn">重置全部筛选条件</button>
+      </div>
+    `;
+    const btn = document.getElementById("resetFilterBtn");
+    if (btn) btn.addEventListener("click", () => {
+      state.chapterId = "all"; state.special = "all"; state.cat = "all"; state.search = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchClear").classList.remove("show");
+      document.querySelectorAll("#catPills .pill").forEach(p => p.classList.toggle("active", p.dataset.cat === "all"));
+      renderAll();
+    });
+    return;
+  }
+
+  const chMap = Object.fromEntries(CHAPTERS.map(c => [c.id, c]));
+  let html = `<div class="sa-list">`;
+  let lastCh = null;
+  for (const q of list) {
+    if (q.chapterId !== lastCh) {
+      const ch = chMap[q.chapterId];
+      html += `
+        <div class="ch-banner">
+          <div>
+            <h2>${escapeHtml(ch.code + "：" + ch.title)}</h2>
+            <span>讲义依据：${escapeHtml(ch.source_pdf)}</span>
+          </div>
+          <span class="badge b-ch">本章 ${ch.count} 题</span>
+        </div>
+      `;
+      lastCh = q.chapterId;
+    }
+    html += renderCard(q);
+  }
+  html += `</div>`;
+  // Show tables preview at bottom when viewing full list with no search
+  if (state.chapterId === "all" && state.special === "all" && state.cat === "all" && !state.search.trim()) {
+    html += `
+      <div class="ch-banner" style="margin-top:26px;margin-bottom:12px;">
+        <div>
+          <h2>附录：5 张期末简答高频对比速查表</h2>
+          <span>考前 10 分钟快速过一遍所有对比类采分点</span>
+        </div>
+        <span class="badge b-cat">对比神器</span>
+      </div>
+    ` + renderTables();
+  }
+  area.innerHTML = html;
+}
+
+function renderAll() {
+  renderSidebar();
+  renderContent();
+}
+
+function closeDrawer() {
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("drawerMask").classList.remove("open");
+}
+
+function setupEvents() {
+  const toggleTheme = () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyTheme();
+    saveState();
+  };
+  document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+  document.getElementById("themeBtnMobile").addEventListener("click", toggleTheme);
+
+  document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("drawerMask").classList.add("open");
+  });
+  document.getElementById("drawerMask").addEventListener("click", closeDrawer);
+
+  document.querySelectorAll(".mode-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.mode = btn.dataset.mode;
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderContent();
+      closeDrawer();
+    });
+  });
+
+  document.getElementById("chapterNav").addEventListener("click", e => {
+    const btn = e.target.closest(".nav-item");
+    if (!btn) return;
+    if (state.special === "tables") state.special = "all";
+    state.chapterId = btn.dataset.ch === "all" ? "all" : Number(btn.dataset.ch);
+    renderAll();
+    closeDrawer();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.getElementById("specialNav").addEventListener("click", e => {
+    const btn = e.target.closest(".nav-item");
+    if (!btn) return;
+    state.special = btn.dataset.special;
+    renderAll();
+    closeDrawer();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.getElementById("catPills").addEventListener("click", e => {
+    const p = e.target.closest(".pill");
+    if (!p) return;
+    state.cat = p.dataset.cat;
+    document.querySelectorAll("#catPills .pill").forEach(x => x.classList.toggle("active", x === p));
+    if (state.special === "tables") state.special = "all";
+    renderAll();
+  });
+
+  const searchInput = document.getElementById("searchInput");
+  const searchClear = document.getElementById("searchClear");
+  searchInput.addEventListener("input", () => {
+    state.search = searchInput.value;
+    searchClear.classList.toggle("show", state.search.length > 0);
+    renderContent();
+  });
+  searchClear.addEventListener("click", () => {
+    state.search = ""; searchInput.value = "";
+    searchClear.classList.remove("show");
+    renderContent();
+    searchInput.focus();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "/" && document.activeElement !== searchInput) {
+      e.preventDefault(); searchInput.focus();
+    } else if (e.key === "Escape") {
+      closeDrawer();
+    }
+  });
+
+  document.getElementById("tipsToggle").addEventListener("click", () => {
+    const collapsed = document.getElementById("tipsBody").classList.toggle("collapsed");
+    document.getElementById("tipsArrow").textContent = collapsed ? "▶" : "▼";
+  });
+
+  document.getElementById("expandAllBtn").addEventListener("click", () => {
+    if (state.mode === "quiz") {
+      const allOpen = QUESTIONS.every(q => state.revealedAns.has(q.uid));
+      if (allOpen) state.revealedAns.clear();
+      else QUESTIONS.forEach(q => state.revealedAns.add(q.uid));
+    } else if (state.mode === "cloze") {
+      let total = 0;
+      QUESTIONS.forEach(q => q.points.forEach(pt => {
+        total += (pt.text.match(/\{\{.*?\}\}/g) || []).length;
+      }));
+      if (state.revealedCloze.size >= total) state.revealedCloze.clear();
+      else {
+        QUESTIONS.forEach(q => q.points.forEach((pt, pi) => {
+          const m = pt.text.match(/\{\{.*?\}\}/g) || [];
+          m.forEach((_, ci) => state.revealedCloze.add(`${q.uid}:${pi}:${ci}`));
+        }));
+      }
+    } else {
+      state.mode = "quiz";
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === "quiz"));
+      state.revealedAns.clear();
+    }
+    renderContent();
+  });
+
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (!confirm("确定清空所有「已背熟 / 待巩固」进度吗？（星标收藏将保留）")) return;
+    state.status = {};
+    state.revealedAns.clear();
+    state.revealedCloze.clear();
+    saveState();
+    renderAll();
+  });
+
+  document.getElementById("contentArea").addEventListener("click", e => {
+    const clozeEl = e.target.closest("[data-cloze]");
+    if (clozeEl) {
+      const cid = clozeEl.dataset.cloze;
+      if (state.revealedCloze.has(cid)) state.revealedCloze.delete(cid);
+      else state.revealedCloze.add(cid);
+      clozeEl.classList.toggle("revealed");
+      return;
+    }
+
+    const revCard = e.target.closest("[data-reveal-card-cloze]");
+    if (revCard) {
+      const uid = revCard.dataset.revealCardCloze;
+      const q = QUESTIONS.find(x => x.uid === uid);
+      q.points.forEach((pt, pi) => {
+        (pt.text.match(/\{\{.*?\}\}/g) || []).forEach((_, ci) => state.revealedCloze.add(`${uid}:${pi}:${ci}`));
+      });
+      renderContent();
+      return;
+    }
+
+    const hideCard = e.target.closest("[data-hide-card-cloze]");
+    if (hideCard) {
+      const uid = hideCard.dataset.hideCardCloze;
+      [...state.revealedCloze].forEach(k => { if (k.startsWith(uid + ":")) state.revealedCloze.delete(k); });
+      renderContent();
+      return;
+    }
+
+    const tAns = e.target.closest("[data-toggle-ans]");
+    if (tAns) {
+      const uid = tAns.dataset.toggleAns;
+      if (state.revealedAns.has(uid)) state.revealedAns.delete(uid);
+      else state.revealedAns.add(uid);
+      renderContent();
+      return;
+    }
+
+    const stBtn = e.target.closest("[data-status]");
+    if (stBtn) {
+      const uid = stBtn.dataset.uid;
+      const val = stBtn.dataset.status;
+      if (state.status[uid] === val) delete state.status[uid];
+      else state.status[uid] = val;
+      saveState();
+      renderAll();
+      return;
+    }
+
+    const starBtn = e.target.closest("[data-star]");
+    if (starBtn) {
+      const uid = starBtn.dataset.star;
+      if (state.starred.has(uid)) state.starred.delete(uid);
+      else state.starred.add(uid);
+      saveState();
+      renderAll();
+    }
+  });
+}
+
+loadState();
+applyTheme();
+setupEvents();
+renderAll();
+</script>
+</body>
+</html>

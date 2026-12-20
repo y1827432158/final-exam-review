@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>机器学习期末·分章练习</title>
+  <link rel="stylesheet" href="ml_assets/styles.css">
+</head>
+<body>
+  <div class="layout">
+    <button class="sidebar-scrim" data-action="menu" aria-label="关闭章节导航" hidden></button>
+    <aside class="sidebar" id="sidebar" aria-label="课程导航">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">ML</div>
+        <div><strong>机器学习期末</strong><small>分章练习</small></div>
+        <button class="ghost theme" data-action="theme" aria-label="切换深色主题" aria-pressed="false">☾</button>
+      </div>
+      <div class="nav-heading">课程章节 <kbd>Ctrl K</kbd></div>
+      <nav id="chapters" aria-label="10 讲课程"></nav>
+      <div class="sidebar-footer">
+        <div id="course-progress"></div>
+        <button class="ghost" data-action="errata">纠错总表 <span>(8)</span></button>
+        <button class="ghost" data-action="progress">导出 / 导入进度</button>
+        <button class="ghost" data-action="help">使用说明</button>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <div class="row">
+          <button class="menu-toggle ghost" data-action="menu" aria-controls="sidebar" aria-expanded="false">☰ <span>章节</span></button>
+          <span id="breadcrumb"></span>
+        </div>
+        <div class="row toolbar-actions">
+          <button data-action="search" aria-keyshortcuts="Control+K Meta+K">⌕ <span>搜索</span> <kbd>Ctrl K</kbd></button>
+          <details id="print-menu">
+            <summary class="button">打印 <span aria-hidden="true">⌄</span></summary>
+            <div class="print-menu">
+              <button data-action="print" data-value="blank">打印空白练习卷</button>
+              <button data-action="print" data-value="answers">打印含解析卷</button>
+              <button data-action="print" data-value="page">打印当前课件原页（附纠错）</button>
+              <button data-action="print" data-value="group">打印本组课件原页（附纠错）</button>
+            </div>
+          </details>
+        </div>
+      </header>
+      <main id="main">
+        <p id="storage-warning" class="notice warning" role="alert" hidden></p>
+        <section class="chapter-head" aria-labelledby="chapter-title">
+          <p id="chapter-number" class="eyebrow"></p>
+          <h1 id="chapter-title"></h1>
+          <p id="chapter-intro" class="intro"></p>
+          <div id="topics" class="row wrap"></div>
+          <div id="chapter-stats" class="stats"></div>
+        </section>
+        <div class="tabs" role="tablist" aria-label="章节视图">
+          <button id="tab-reader" role="tab" aria-controls="reader" data-action="tab" data-value="reader">① <span>课件原题与示例</span></button>
+          <button id="tab-practice" role="tab" aria-controls="practice" data-action="tab" data-value="practice">② <span>分题型专项刷题</span></button>
+          <button id="tab-review" role="tab" aria-controls="review" data-action="tab" data-value="review">③ <span>本章错题与纠错本</span></button>
+        </div>
+        <section id="reader" role="tabpanel" aria-labelledby="tab-reader"></section>
+        <section id="practice" role="tabpanel" aria-labelledby="tab-practice" hidden></section>
+        <section id="review" role="tabpanel" aria-labelledby="tab-review" hidden></section>
+      </main>
+    </div>
+  </div>
+  <dialog id="overlay"></dialog>
+  <dialog id="preview" class="preview"></dialog>
+  <dialog id="lightbox" class="lightbox"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <div id="print-output"></div>
+  <script src="ml_assets/data.js"></script>
+<script src="ml_assets/app.js"></script>
+</body>
+</html>
