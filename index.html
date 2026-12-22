@@ -17,10 +17,8 @@
       --shadow-hover: 0 14px 32px rgba(15, 23, 42, 0.10);
       --ml: #2563eb;
       --ml-soft: rgba(37, 99, 235, 0.10);
-      --dl: #7c3aed;
-      --dl-soft: rgba(124, 58, 237, 0.10);
-      --en: #059669;
-      --en-soft: rgba(5, 150, 105, 0.10);
+      --math: #d97706;
+      --math-soft: rgba(217, 119, 6, 0.10);
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -34,10 +32,8 @@
         --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.45);
         --ml: #60a5fa;
         --ml-soft: rgba(96, 165, 250, 0.14);
-        --dl: #a78bfa;
-        --dl-soft: rgba(167, 139, 250, 0.14);
-        --en: #34d399;
-        --en-soft: rgba(52, 211, 153, 0.14);
+        --math: #fbbf24;
+        --math-soft: rgba(251, 191, 36, 0.14);
       }
     }
     * { box-sizing: border-box; }
@@ -51,7 +47,7 @@
       -webkit-font-smoothing: antialiased;
     }
     .wrap {
-      max-width: 960px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 48px 20px 64px;
     }
@@ -83,7 +79,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 20px;
     }
     .card {
@@ -118,8 +114,7 @@
       flex-shrink: 0;
     }
     .ml .icon { background: var(--ml-soft); color: var(--ml); }
-    .dl .icon { background: var(--dl-soft); color: var(--dl); }
-    .en .icon { background: var(--en-soft); color: var(--en); }
+    .math .icon { background: var(--math-soft); color: var(--math); }
     .card h2 {
       margin: 0;
       font-size: 19px;
@@ -151,8 +146,7 @@
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
     .ml .btn:hover { border-color: var(--ml); background: var(--ml-soft); }
-    .dl .btn:hover { border-color: var(--dl); background: var(--dl-soft); }
-    .en .btn:hover { border-color: var(--en); background: var(--en-soft); }
+    .math .btn:hover { border-color: var(--math); background: var(--math-soft); }
     .arrow {
       color: var(--muted);
       font-size: 16px;
@@ -177,10 +171,26 @@
     <header>
       <span class="badge">Final Exam Review</span>
       <h1>备战期末考 · 自学复习导航</h1>
-      <p class="subtitle">涵盖机器学习、深度学习与应用实践、实用英语写作三门课程的交互式复习页面。</p>
+      <p class="subtitle">涵盖工程数学、机器学习两门待考课程的交互式复习页面。</p>
     </header>
 
     <main class="grid">
+      <section class="card math">
+        <div class="card-head">
+          <div class="icon">MATH</div>
+          <div>
+            <h2>工程数学</h2>
+          </div>
+        </div>
+        <p>矩阵论、数值分析、数理统计 7 天零基础速通路线、50 题验算题库与 A4 单页速查表。</p>
+        <div class="links">
+          <a class="btn" href="./eng-math/">
+            <span>工程数学 · 7天零基础期末速通指南</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </section>
+
       <section class="card ml">
         <div class="card-head">
           <div class="icon">ML</div>
@@ -192,42 +202,6 @@
         <div class="links">
           <a class="btn" href="./ml/">
             <span>机器学习期末 · 分章练习</span>
-            <span class="arrow">→</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="card dl">
-        <div class="card-head">
-          <div class="icon">DL</div>
-          <div>
-            <h2>深度学习与应用实践</h2>
-          </div>
-        </div>
-        <p>完整课程测验复习题库与期末简答题高分复习指南。</p>
-        <div class="links">
-          <a class="btn" href="./dl/quiz.html">
-            <span>全部测验复习题库</span>
-            <span class="arrow">→</span>
-          </a>
-          <a class="btn" href="./dl/short-answers.html">
-            <span>简答题期末复习指南</span>
-            <span class="arrow">→</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="card en">
-        <div class="card-head">
-          <div class="icon">EN</div>
-          <div>
-            <h2>实用英语写作</h2>
-          </div>
-        </div>
-        <p>题型考点梳理、模板范文与互动自测复习全攻略。</p>
-        <div class="links">
-          <a class="btn" href="./english-writing/">
-            <span>实用英语写作 · 期末复习全攻略</span>
             <span class="arrow">→</span>
           </a>
         </div>
