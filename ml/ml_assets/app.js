@@ -2,7 +2,7 @@
   'use strict';
 
   const data = window.ML_DATA;
-  const {chapters, sections, pageCounts, notes, errata, noteLinks, pageToQuestions, groupToQuestions} = data;
+  const {chapters, sections, pageCounts, notes, errata, noteLinks, pageToQuestions, groupToQuestions, explanations = {}} = data;
   const STORAGE = 'ml210.practice.v1';
   const TYPE = {选: '选择题', 填: '填空题', 算: '计算题', 补: '代码补全', 简: '简答题', 编: '完整编程'};
   const SOURCE = {'!': '依课件改编', '~': '换数据变式', '': '考点巩固'};
@@ -352,10 +352,29 @@
       prose(lines.slice(end).join('\n'));
   }
 
-  function questionAnswer(q) {
+  function inline(text) {
+    return esc(text).replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  }
+
+  function questionAnswer(q, chapter = ch) {
+    const exp = explanations[`${chapter}-${q.n}`];
+    if (exp) {
+      let answerHtml;
+      if (q.k === '选') {
+        answerHtml = `<p class="ref-choice"><strong>正确选项 ${q.correct} · ${inline(q.opts[q.correct.charCodeAt(0) - 65])}</strong></p>`;
+      } else if (q.k === '编') {
+        answerHtml = `${codeBlock(q.ans)}<p class="ref-summary">${inline(exp.answer)}</p>`;
+      } else {
+        answerHtml = `<div class="ref-value">${inline(exp.answer)}</div>`;
+      }
+      const stepsHtml = (exp.steps || []).map(step => `<li>${inline(step)}</li>`).join('');
+      const tipHtml = exp.tip ? `<p class="explain-tip"><strong>易错提醒：</strong>${inline(exp.tip)}</p>` : '';
+      return `<div class="ref-answer"><div class="ref-label">参考答案</div>${answerHtml}</div>
+        <div class="ref-explain"><div class="ref-label">详细解析</div><ol class="explain-steps">${stepsHtml}</ol>${tipHtml}</div>`;
+    }
     const answer = q.k === '编' ? codeBlock(q.ans) : prose(q.ans);
     const correct = q.k === '选' ? `<p><strong>正确选项 ${q.correct} · ${esc(q.opts[q.correct.charCodeAt(0) - 65])}</strong></p>` : '';
-    return correct + answer + prose(q.note);
+    return `<h4>参考答案与解析</h4>${correct}${answer}${prose(q.note)}`;
   }
 
   function questionCard(q, viewName) {
@@ -388,9 +407,9 @@
         ${!practice && needsReview(state) ? button('移出待复习', 'remove', q.n, 'ghost') : ''}
         ${status ? pill(status, state.g === 1 ? 'green' : 'red') : ''}
       </div>
-      <section class="reference" ${open ? '' : 'hidden'} aria-label="参考答案">
-        <h4>参考答案与解析</h4>${questionAnswer(q)}
-        <div class="row wrap">${button('✓ 已掌握', 'rate-known', q.n, 'secondary')}
+      <section class="reference" ${open ? '' : 'hidden'} aria-label="参考答案与详细解析">
+        ${questionAnswer(q, ch)}
+        <div class="row wrap ref-grade">${button('✓ 已掌握', 'rate-known', q.n, 'secondary')}
           ${button('需复习', 'rate-review', q.n)}</div>
       </section></article>`;
   }
@@ -715,7 +734,7 @@
         return questions.length ? `<section><h2>${label}</h2>${questions.map(q => `<article class="print-question">
           <h3>${pad(q.n)} · ${esc(q.title)} <small>参考课件 P.${esc(q.r)}</small></h3>${questionBody(q)}
           ${q.opts ? `<ol type="A">${q.opts.map(opt => `<li>${esc(opt)}</li>`).join('')}</ol>` : ''}
-          ${answers ? `<section class="reference"><h4>参考答案与解析</h4>${questionAnswer(q)}</section>` :
+          ${answers ? `<section class="reference">${questionAnswer(q, chapter)}</section>` :
             `<div class="answer-lines">${range(1, kind === '编' ? 6 : kind === '选' || kind === '填' ? 1 : 3).map(() => '<div></div>').join('')}</div>`}
           </article>`).join('')}</section>` : '';
       }).join('')}`;
@@ -984,7 +1003,7 @@
         return questions.length ? `<section><h2>${label}</h2>${questions.map(q => `<article class="print-question">
           <h3>${pad(q.n)} · ${esc(q.title)} <small>参考课件 P.${esc(q.r)}</small></h3>${questionBody(q)}
           ${q.opts ? `<ol type="A">${q.opts.map(opt => `<li>${esc(opt)}</li>`).join('')}</ol>` : ''}
-          ${answers ? `<section class="reference"><h4>参考答案与解析</h4>${questionAnswer(q)}</section>` :
+          ${answers ? `<section class="reference">${questionAnswer(q, chapter)}</section>` :
             `<div class="answer-lines">${range(1, kind === '编' ? 6 : kind === '选' || kind === '填' ? 1 : 3).map(() => '<div></div>').join('')}</div>`}
           </article>`).join('')}</section>` : '';
       }).join('')}`;
