@@ -135,30 +135,67 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 22px;
+      padding: 8px 12px;
+      margin-bottom: 18px;
       position: sticky;
-      top: 10px;
+      top: 8px;
       z-index: 30;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
-    .top-left { display: flex; align-items: center; gap: 8px; }
-    .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    body.topbar-collapsed .topbar { display: none; }
+    body.topbar-collapsed .q-card { scroll-margin-top: 16px; }
+    .fab-bar {
+      display: none;
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 45;
+      gap: 6px;
+      align-items: center;
+    }
+    body.topbar-collapsed .fab-bar { display: flex; }
+    .fab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+      opacity: 0.92;
+    }
+    .fab-btn:hover { border-color: var(--blue); color: var(--blue); opacity: 1; }
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.36);
+      z-index: 55;
+    }
+    body.menu-open .backdrop { display: block; }
+    .top-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .top-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .top-tip { font-weight: 700; font-size: 14px; white-space: nowrap; }
     .menu-btn { display: none; }
     .btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .btn:hover { border-color: var(--blue); color: var(--blue); }
     .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
@@ -418,12 +455,13 @@
         box-shadow: 6px 0 24px rgba(0, 0, 0, 0.2);
       }
       body.menu-open .sidebar { transform: translateX(0); }
-      .menu-btn { display: inline-block; }
-      .main { padding: 14px 12px 64px; }
+      .menu-btn { display: inline-flex; align-items: center; }
+      .top-tip { display: none; }
+      .main { padding: 12px 12px 64px; }
       .q-card { padding: 16px 14px; }
     }
     @media print {
-      .sidebar, .topbar { display: none !important; }
+      .sidebar, .topbar, .fab-bar, .backdrop { display: none !important; }
       .main { max-width: 100%; padding: 0; }
       .q-card { box-shadow: none; break-inside: avoid; }
     }
@@ -454,16 +492,23 @@
       <a class="nav-link" href="#cheat-sheet">log₂ 速查 + sklearn 6 步口诀</a>
     </aside>
 
+    <div class="backdrop" id="backdrop"></div>
+    <div class="fab-bar" id="fab-bar">
+      <button class="fab-btn menu-btn" id="fab-menu-btn">☰ 目录</button>
+      <button class="fab-btn" id="expand-bar-btn">▾ 展开顶栏</button>
+    </div>
+
     <div class="main">
-      <div class="topbar">
+      <div class="topbar" id="topbar">
         <div class="top-left">
           <button class="btn menu-btn" id="menu-btn">☰ 目录</button>
-          <span style="font-weight:700;font-size:14.5px">原题下面直接看详细解答 · 零基础照步骤套用</span>
+          <span class="top-tip">原题下面直接看详细解答 · 零基础套用</span>
         </div>
         <div class="top-right">
-          <button class="btn primary" id="code-mode-btn">代码模式：直接背答案（点此切默写）</button>
+          <button class="btn primary" id="code-mode-btn">代码：背答案（切默写）</button>
           <button class="btn" id="theme-btn">☾ 深色</button>
           <button class="btn" onclick="window.print()">打印</button>
+          <button class="btn" id="collapse-bar-btn" title="收起顶栏，扩大视野">▴ 收起</button>
         </div>
       </div>
 
@@ -1111,6 +1156,7 @@
     (() => {
       const CODE_SETS = JSON.parse(document.getElementById('code-data').textContent);
       const THEME_KEY = 'ml_bigq_v2.theme';
+      const BAR_KEY = 'ml_bigq_v2.bar';
       let quizMode = false; // false = 直接背诵攻略模式, true = 挖空默写自测模式
       const userAns = {};
       const graded = {};
@@ -1119,8 +1165,27 @@
       const norm = s => String(s || '').trim().replace(/\s+/g, '');
       const isOk = (setObj, bi, val) => setObj.blanks[bi].ans.some(a => norm(a) === norm(val));
 
-      // Mobile sidebar
-      document.getElementById('menu-btn').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+      // Collapsible topbar (defaults to collapsed on mobile so it never blocks reading)
+      const setBarCollapsed = (collapsed, persist = true) => {
+        document.body.classList.toggle('topbar-collapsed', Boolean(collapsed));
+        if (persist) {
+          try { localStorage.setItem(BAR_KEY, collapsed ? '1' : '0'); } catch {}
+        }
+      };
+      let savedBar = null;
+      try { savedBar = localStorage.getItem(BAR_KEY); } catch {}
+      if (savedBar === '1') setBarCollapsed(true, false);
+      else if (savedBar === '0') setBarCollapsed(false, false);
+      else if (typeof window !== 'undefined' && window.innerWidth <= 860) setBarCollapsed(true, false);
+
+      document.getElementById('collapse-bar-btn').addEventListener('click', () => setBarCollapsed(true, true));
+      document.getElementById('expand-bar-btn').addEventListener('click', () => setBarCollapsed(false, true));
+
+      // Mobile sidebar + backdrop
+      const toggleMenu = () => document.body.classList.toggle('menu-open');
+      document.getElementById('menu-btn').addEventListener('click', toggleMenu);
+      document.getElementById('fab-menu-btn').addEventListener('click', toggleMenu);
+      document.getElementById('backdrop').addEventListener('click', () => document.body.classList.remove('menu-open'));
       document.querySelectorAll('.nav-link').forEach(a => {
         a.addEventListener('click', () => document.body.classList.remove('menu-open'));
       });
@@ -1141,8 +1206,8 @@
       modeBtn.addEventListener('click', () => {
         quizMode = !quizMode;
         modeBtn.textContent = quizMode
-          ? '代码模式：挖空默写中（点此切直接背）'
-          : '代码模式：直接背答案（点此切默写）';
+          ? '代码：默写中（切背答案）'
+          : '代码：背答案（切默写）';
         renderCode();
       });
 
