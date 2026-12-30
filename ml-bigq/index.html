@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>机器学习期末 · 计算题与代码补全专项冲刺</title>
+  <title>机器学习期末 · 计算题与代码补全零基础攻略</title>
   <style>
     :root {
-      --bg: #f6f8fb;
+      --bg: #f5f7fb;
       --surface: #ffffff;
-      --surface-2: #f1f5f9;
+      --surface-2: #f8fafc;
       --text: #0f172a;
-      --text-2: #475569;
+      --text-2: #334155;
       --muted: #64748b;
       --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-soft: rgba(37, 99, 235, 0.10);
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --blue-bd: #bfdbfe;
       --green: #059669;
-      --green-soft: rgba(5, 150, 105, 0.12);
+      --green-bg: #ecfdf5;
+      --green-bd: #a7f3d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
       --red: #dc2626;
-      --red-soft: rgba(220, 38, 38, 0.10);
-      --amber: #d97706;
-      --amber-soft: rgba(217, 119, 6, 0.12);
-      --purple: #7c3aed;
-      --purple-soft: rgba(124, 58, 237, 0.10);
+      --red-bg: #fef2f2;
       --code-bg: #0f172a;
       --code-fg: #e2e8f0;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-      --radius: 14px;
+      --sidebar-w: 268px;
     }
     [data-theme="dark"] {
       --bg: #0b1120;
@@ -35,959 +35,1094 @@
       --text: #f1f5f9;
       --text-2: #cbd5e1;
       --muted: #94a3b8;
-      --border: #1f2937;
-      --primary: #60a5fa;
-      --primary-soft: rgba(96, 165, 250, 0.16);
+      --border: #243044;
+      --blue: #60a5fa;
+      --blue-bg: rgba(37, 99, 235, 0.14);
+      --blue-bd: rgba(96, 165, 250, 0.35);
       --green: #34d399;
-      --green-soft: rgba(52, 211, 153, 0.16);
-      --red: #f87171;
-      --red-soft: rgba(248, 113, 113, 0.16);
+      --green-bg: rgba(5, 150, 105, 0.14);
+      --green-bd: rgba(52, 211, 153, 0.35);
       --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.16);
-      --purple: #a78bfa;
-      --purple-soft: rgba(167, 139, 250, 0.16);
+      --amber-bg: rgba(217, 119, 6, 0.14);
+      --amber-bd: rgba(251, 191, 36, 0.35);
+      --red: #f87171;
+      --red-bg: rgba(220, 38, 38, 0.16);
       --code-bg: #020617;
       --code-fg: #e2e8f0;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      font-size: 15px;
+      line-height: 1.75;
     }
     code {
-      font-family: Consolas, "JetBrains Mono", "Fira Code", Menlo, monospace;
+      font-family: Consolas, "JetBrains Mono", Menlo, monospace;
       font-size: 0.9em;
       background: var(--surface-2);
+      border: 1px solid var(--border);
       padding: 1px 6px;
       border-radius: 5px;
     }
-    .topbar {
+    /* Layout */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(8px);
+      height: 100vh;
+      overflow-y: auto;
+      padding: 16px 12px 32px;
     }
-    .topbar-in {
-      max-width: 1080px;
+    .side-title {
+      font-size: 16px;
+      font-weight: 700;
+      padding: 4px 8px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .side-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+      display: block;
+      margin-top: 2px;
+    }
+    .nav-group {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 12px 8px 4px;
+      letter-spacing: 0.03em;
+    }
+    .nav-link {
+      display: block;
+      text-decoration: none;
+      color: var(--text-2);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+      transition: background 0.12s, color 0.12s;
+    }
+    .nav-link:hover {
+      background: var(--blue-bg);
+      color: var(--blue);
+    }
+    .nav-link.active {
+      background: var(--blue);
+      color: #fff;
+      font-weight: 600;
+    }
+    .main {
+      flex: 1;
+      min-width: 0;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 20px 24px 80px;
+    }
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: 16px;
-    }
-    .brand-tag {
-      background: var(--primary);
-      color: #fff;
-      font-size: 12px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .tabs {
-      display: flex;
-      gap: 6px;
       flex-wrap: wrap;
-    }
-    .tab-btn {
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text-2);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 22px;
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
-    .tab-btn[aria-selected="true"] {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-    .top-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .top-left { display: flex; align-items: center; gap: 8px; }
+    .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .menu-btn { display: none; }
     .btn {
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--text);
       padding: 6px 12px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s;
     }
-    .btn:hover { border-color: var(--primary); color: var(--primary); }
-    .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn:hover { border-color: var(--blue); color: var(--blue); }
+    .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
     .btn.primary:hover { opacity: 0.92; color: #fff; }
-    .btn.green { background: var(--green-soft); border-color: var(--green); color: var(--green); }
-    .btn.star { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
-    .btn.sm { padding: 4px 10px; font-size: 12.5px; }
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 20px 16px 72px;
-    }
-    .intel-banner {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
-    }
-    .intel-banner h2 { margin: 0 0 8px; font-size: 16px; }
-    .intel-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    .part-heading {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 28px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--blue);
+      display: flex;
+      align-items: center;
       gap: 10px;
-      font-size: 13.5px;
-      color: var(--text-2);
     }
-    .intel-item {
-      background: var(--surface-2);
-      padding: 10px 12px;
-      border-radius: 10px;
-    }
-    .intel-item b { color: var(--text); display: block; margin-bottom: 2px; }
-    .subnav {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .chip {
-      text-decoration: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-2);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .chip:hover, .chip.active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .section { display: none; }
-    .section.active { display: block; }
-    .card {
+    .part-heading:first-of-type { margin-top: 4px; }
+    .q-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      scroll-margin-top: 72px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
-    .card-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .card h3 { margin: 4px 0 0; font-size: 18px; }
-    .pill {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .pill.amber { background: var(--amber-soft); color: var(--amber); }
-    .pill.green { background: var(--green-soft); color: var(--green); }
-    .pill.purple { background: var(--purple-soft); color: var(--purple); }
-    .pill.red { background: var(--red-soft); color: var(--red); }
-    .formula-box {
-      background: var(--surface-2);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin: 12px 0;
-      font-size: 14px;
-    }
-    .formula-box .f-title { font-weight: 700; color: var(--primary); margin-bottom: 4px; }
-    .warn-box {
-      background: var(--amber-soft);
-      border-left: 4px solid var(--amber);
-      border-radius: 8px;
-      padding: 10px 14px;
-      margin: 12px 0;
-      font-size: 13.5px;
-    }
-    .warn-box b { color: var(--amber); }
-    .ok-box {
-      background: var(--green-soft);
-      border-left: 4px solid var(--green);
-      border-radius: 8px;
-      padding: 10px 14px;
-      margin: 12px 0;
-      font-size: 13.5px;
-    }
-    .tbl-wrap {
-      overflow-x: auto;
-      margin: 10px 0;
-    }
-    table.dt-tbl {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-      min-width: 440px;
-    }
-    table.dt-tbl th, table.dt-tbl td {
-      border: 1px solid var(--border);
-      padding: 7px 10px;
-      text-align: center;
-      white-space: nowrap;
-    }
-    table.dt-tbl th {
-      background: var(--surface-2);
-      font-weight: 600;
-    }
-    table.dt-tbl tr.hl-row {
-      background: var(--green-soft);
-      font-weight: 700;
-    }
-    .step-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 12px;
-    }
-    details.step {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface-2);
-      overflow: hidden;
-    }
-    details.step summary {
-      padding: 10px 14px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      list-style: none;
+    .q-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
-    details.step summary::after { content: '展开 ▾'; font-size: 12px; color: var(--muted); font-weight: 500; }
-    details.step[open] summary::after { content: '收起 ▴'; }
-    details.step .step-body {
-      padding: 12px 14px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      font-size: 14px;
+    .q-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid var(--blue-bd);
+    }
+    /* 3 clean stacked blocks inside every problem */
+    .orig-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .box-label {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .orig-box .box-label { color: var(--blue); }
+    .guide-box {
+      background: var(--green-bg);
+      border: 1px solid var(--green-bd);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .guide-box .box-label { color: var(--green); }
+    .guide-box ol, .guide-box ul { margin: 6px 0 0; padding-left: 20px; }
+    .guide-box li { margin-bottom: 4px; }
+    .sol-box {
+      padding: 4px 2px 0;
+    }
+    .sol-box .box-label {
+      color: var(--text);
+      font-size: 15px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 12px;
+    }
+    .step-item {
+      margin-bottom: 14px;
+    }
+    .step-head {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .math-block {
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 6px 0;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 16px;
+      line-height: 1.9;
+      overflow-x: auto;
     }
     .frac {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       vertical-align: middle;
-      margin: 0 2px;
-      font-size: 0.9em;
-      line-height: 1.1;
+      margin: 0 3px;
+      font-size: 0.88em;
+      line-height: 1.15;
     }
-    .frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px; }
-    .frac > span:last-child { padding: 0 3px; }
-    .math-line {
-      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
-      font-size: 15px;
-      margin: 6px 0;
+    .frac > span:first-child { border-bottom: 1.2px solid currentColor; padding: 0 4px; }
+    .frac > span:last-child { padding: 0 4px; }
+    .result-box {
+      background: var(--green-bg);
+      border-left: 4px solid var(--green);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      font-weight: 500;
     }
-    .calc-grid {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin: 10px 0;
-    }
-    .calc-grid label { font-size: 13px; color: var(--text-2); display: flex; align-items: center; gap: 4px; }
-    .calc-grid input, .calc-grid select {
-      width: 72px;
-      padding: 5px 8px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+    .warn-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 12px 0;
       font-size: 14px;
     }
-    .svg-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-      margin-top: 12px;
+    .warn-box b { color: var(--amber); }
+    .tbl-wrap {
+      overflow-x: auto;
+      margin: 10px 0;
     }
-    .svg-box {
+    table.std-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    table.std-tbl th, table.std-tbl td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    table.std-tbl th {
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+    table.std-tbl tr.hl {
+      background: var(--green-bg);
+      font-weight: 700;
+    }
+    .tag-yes { color: var(--green); font-weight: 700; }
+    .tag-no { color: var(--red); font-weight: 700; }
+    .svg-wrap {
+      margin: 12px 0;
+      padding: 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
       background: var(--surface-2);
       text-align: center;
     }
-    .svg-box h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--text-2); }
-    /* Code completion styles */
-    .code-wrap {
+    /* Code completion */
+    .code-box {
       background: var(--code-bg);
       color: var(--code-fg);
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 10px;
+      padding: 14px 16px;
       overflow-x: auto;
       font-family: Consolas, "JetBrains Mono", Menlo, monospace;
       font-size: 13.5px;
       line-height: 1.9;
       margin: 12px 0;
     }
-    .code-line { white-space: pre; display: flex; }
-    .ln {
-      display: inline-block;
-      width: 28px;
-      color: #64748b;
-      user-select: none;
+    .c-line { white-space: pre; display: flex; }
+    .c-ln {
+      width: 26px;
       text-align: right;
       margin-right: 12px;
+      color: #64748b;
+      user-select: none;
       flex-shrink: 0;
     }
-    .cm { color: #94a3b8; }
+    .c-cm { color: #94a3b8; }
+    .ans-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1.5px solid #34d399;
+      color: #a7f3d0;
+      padding: 0 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      margin: 0 2px;
+    }
+    .ans-pill sub { font-size: 10px; opacity: 0.85; margin-right: 3px; }
     .blank-in {
       font-family: Consolas, "JetBrains Mono", Menlo, monospace;
       font-size: 13.5px;
       background: #1e293b;
       color: #f8fafc;
-      border: 1.5px solid #3b82f6;
+      border: 1.5px solid #60a5fa;
       border-radius: 6px;
       padding: 1px 7px;
-      min-width: 128px;
+      min-width: 132px;
       outline: none;
       margin: 0 2px;
     }
-    .blank-in:focus { border-color: #93c5fd; box-shadow: 0 0 0 2px rgba(59,130,246,0.3); }
-    .blank-in.ok { border-color: #10b981; background: rgba(16, 185, 129, 0.2); color: #a7f3d0; }
-    .blank-in.bad { border-color: #ef4444; background: rgba(239, 68, 68, 0.2); color: #fecaca; }
-    .wordbank {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin: 8px 0 4px;
+    .blank-in.ok { border-color: #10b981; background: rgba(16, 185, 129, 0.22); color: #a7f3d0; }
+    .blank-in.bad { border-color: #ef4444; background: rgba(239, 68, 68, 0.22); color: #fecaca; }
+    .explain-list {
+      margin: 10px 0 0;
+      padding-left: 0;
+      list-style: none;
     }
-    .wb-chip {
-      font-family: Consolas, monospace;
-      font-size: 12.5px;
-      padding: 3px 9px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
+    .explain-list li {
       background: var(--surface-2);
-      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .explain-list li.ok { border-left: 4px solid var(--green); }
+    .explain-list li.bad { border-left: 4px solid var(--red); }
+    .mini-details {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-2);
+    }
+    .mini-details summary {
+      padding: 8px 12px;
       cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--blue);
     }
-    .wb-chip:hover { border-color: var(--primary); color: var(--primary); }
-    .fb-list {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .mini-details > div {
+      padding: 10px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
     }
-    .fb-item {
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 12px;
-      font-size: 13.5px;
-      background: var(--surface-2);
+    @media (max-width: 860px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 60;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        box-shadow: 6px 0 24px rgba(0, 0, 0, 0.2);
+      }
+      body.menu-open .sidebar { transform: translateX(0); }
+      .menu-btn { display: inline-block; }
+      .main { padding: 14px 12px 64px; }
+      .q-card { padding: 16px 14px; }
     }
-    .fb-item.ok { border-left: 4px solid var(--green); }
-    .fb-item.bad { border-left: 4px solid var(--red); }
-    .cheat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 14px;
-    }
-    .progress-bar {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      color: var(--text-2);
-      align-items: center;
-    }
-    .progress-bar b { color: var(--primary); }
     @media print {
-      .topbar, .subnav, .top-actions, .no-print { display: none !important; }
-      .section { display: block !important; }
-      details.step { break-inside: avoid; }
-      .card { box-shadow: none; break-inside: avoid; }
+      .sidebar, .topbar { display: none !important; }
+      .main { max-width: 100%; padding: 0; }
+      .q-card { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-in">
-      <div class="brand">
-        <span class="brand-tag">大题冲刺</span>
-        <span>机器学习期末 · 计算题与代码补全专项</span>
-      </div>
-      <nav class="tabs" role="tablist">
-        <button class="tab-btn" role="tab" data-tab="calc" aria-selected="true">一、必考计算题（4 大块）</button>
-        <button class="tab-btn" role="tab" data-tab="code" aria-selected="false">二、代码补全（8 套×5 空）</button>
-        <button class="tab-btn" role="tab" data-tab="cheat" aria-selected="false">三、考前 10 分钟速记卡</button>
-      </nav>
-      <div class="top-actions">
-        <span class="progress-bar" id="prog-summary"></span>
-        <button class="btn sm" id="theme-btn" title="切换深浅色">☾ 深色</button>
-        <button class="btn sm" onclick="window.print()">打印</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <div class="intel-banner">
-      <h2>考情情报锁定（结合学长回忆 + 学习通 5 次作业）</h2>
-      <div class="intel-grid">
-        <div class="intel-item">
-          <b>计算题 4 大核心（闭卷手算）</b>
-          ① 闵氏距离（p=1,2,3,∞） · ② 朴素贝叶斯（MLE/拉普拉斯） · ③ 感知机（原始 & 对偶 Gram 矩阵） · ④ 决策树（ID3/C4.5/CART）
-        </div>
-        <div class="intel-item">
-          <b>代码填空真题形式</b>
-          给<strong>一整段完整 sklearn 代码挖 5 个空</strong>，高频必考：<code>train_test_split</code> 数据集划分、<code>StandardScaler</code> 标准化（<code>fit_transform</code> vs <code>transform</code>）、模型实例化、<code>fit</code>、<code>predict</code>/评估。
-        </div>
-        <div class="intel-item">
-          <b>2 处作业手写防坑已标出</b>
-          ① 感知机对偶算法<strong>必须先写 Gram 矩阵与 α 迭代表</strong>；② CART 决策树必须画<strong>二叉树</strong>（是/否两分支），不要画成三叉树！
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== TAB 1: CALCULATION ==================== -->
-    <section id="tab-calc" class="section active">
-      <div class="subnav no-print">
-        <a class="chip active" href="#mod-minkowski">1. 闵氏距离</a>
-        <a class="chip" href="#mod-nb">2. 朴素贝叶斯（作业二）</a>
-        <a class="chip" href="#mod-perc">3. 感知机原始/对偶（作业三）</a>
-        <a class="chip" href="#mod-dt">4. 决策树 ID3/C4.5/CART（作业 5-1）</a>
-        <button class="btn sm" id="expand-all-calc">展开全部解析</button>
-        <button class="btn sm" id="collapse-all-calc">全部折叠自测</button>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-title">
+        机器学习大题攻略
+        <span class="side-sub">原题直出 · 零基础手把手</span>
       </div>
 
-      <!-- MODULE 1: MINKOWSKI -->
-      <article class="card" id="mod-minkowski">
-        <div class="card-head">
-          <div>
-            <span class="pill">计算模块 1 · 老师课上重点点名</span>
-            <h3>闵可夫斯基距离（Minkowski Distance）</h3>
-          </div>
-          <button class="btn sm" data-master="calc-1">☆ 标记已掌握</button>
+      <div class="nav-group">一、计算题（8 道原题逐题拆解）</div>
+      <a class="nav-link" href="#q1">题 1 · 闵氏距离（两点公式）</a>
+      <a class="nav-link" href="#q2">题 2 · 闵氏距离（例 3.1 最近邻）</a>
+      <a class="nav-link" href="#q3">题 3 · 朴素贝叶斯（作业二原题）</a>
+      <a class="nav-link" href="#q4">题 4 · 感知机原始算法（作业三·1）</a>
+      <a class="nav-link" href="#q5">题 5 · 感知机对偶算法（作业三·2）</a>
+      <a class="nav-link" href="#q6">题 6 · 决策树 ID3（作业 5-1·1）</a>
+      <a class="nav-link" href="#q7">题 7 · 决策树 C4.5（作业 5-1·2）</a>
+      <a class="nav-link" href="#q8">题 8 · 决策树 CART（作业 5-1·3）</a>
+
+      <div class="nav-group">二、代码补全（8 套 × 5 空）</div>
+      <a class="nav-link" href="#code-1">代码 1 · KNN 全流程（必考）</a><a class="nav-link" href="#code-2">代码 2 · 分层抽样 + 归一化</a><a class="nav-link" href="#code-3">代码 3 · 朴素贝叶斯（作业 2）</a><a class="nav-link" href="#code-4">代码 4 · 感知机（作业四）</a><a class="nav-link" href="#code-5">代码 5 · 决策树（作业 5-2）</a><a class="nav-link" href="#code-6">代码 6 · 岭回归与 MSE</a><a class="nav-link" href="#code-7">代码 7 · 逻辑回归 & SVM</a><a class="nav-link" href="#code-8">代码 8 · 网格搜索 + PCA/KMeans</a>
+
+      <div class="nav-group">三、考前速背卡</div>
+      <a class="nav-link" href="#cheat-sheet">log₂ 速查 + sklearn 6 步口诀</a>
+    </aside>
+
+    <div class="main">
+      <div class="topbar">
+        <div class="top-left">
+          <button class="btn menu-btn" id="menu-btn">☰ 目录</button>
+          <span style="font-weight:700;font-size:14.5px">原题下面直接看详细解答 · 零基础照步骤套用</span>
+        </div>
+        <div class="top-right">
+          <button class="btn primary" id="code-mode-btn">代码模式：直接背答案（点此切默写）</button>
+          <button class="btn" id="theme-btn">☾ 深色</button>
+          <button class="btn" onclick="window.print()">打印</button>
+        </div>
+      </div>
+
+      <!-- ==================== PART 1: CALCULATION ==================== -->
+      <h1 class="part-heading">一、必考计算题（原题直出 + 零基础通关攻略）</h1>
+
+      <!-- Q1 -->
+      <section class="q-card" id="q1">
+        <div class="q-header">
+          <h2 class="q-title">题 1 · 闵可夫斯基距离（基础计算）</h2>
+          <span class="badge">第 2 讲课件原例 · 老师点名</span>
         </div>
 
-        <div class="formula-box">
-          <div class="f-title">必背公式与 4 个特例</div>
-          <div class="math-line">
-            L<sub>p</sub>(x<sub>i</sub>, x<sub>j</sub>) = ( ∑<sub>l=1..n</sub> |x<sub>i</sub><sup>(l)</sup> − x<sub>j</sub><sup>(l)</sup>|<sup>p</sup> )<sup>1/p</sup> &nbsp;&nbsp;(p ≥ 1)
-          </div>
-          <ul style="margin:6px 0 0;padding-left:20px;font-size:13.5px">
-            <li><b>p = 1（曼哈顿距离 / L₁）</b>：|x₁ − y₁| + |x₂ − y₂| + …（各维差值绝对值之和）</li>
-            <li><b>p = 2（欧氏距离 / L₂）</b>：√( (x₁ − y₁)² + (x₂ − y₂)² + … )</li>
-            <li><b>p = 3</b>：∛( |x₁ − y₁|³ + |x₂ − y₂|³ + … )</li>
-            <li><b>p = ∞（切比雪夫距离 / L<sub>∞</sub>）</b>：max<sub>l</sub> |x<sub>i</sub><sup>(l)</sup> − x<sub>j</sub><sup>(l)</sup>|（各维差值绝对值的<strong>最大值</strong>）</li>
-          </ul>
+        <div class="orig-box">
+          <div class="box-label">原题</div>
+          已知二维空间中的两个点 x<sub>i</sub> = (2, 3) 和 x<sub>j</sub> = (5, 7)，分别计算它们在 p = 1、p = 2、p = 3 和 p = ∞ 下的闵可夫斯基距离。
         </div>
 
-        <div class="step-list">
-          <details class="step">
-            <summary>例题 1-1（第 2 讲原例）：求点 (2, 3) 与 (5, 7) 在 p = 1, 2, 3, ∞ 下的闵氏距离</summary>
-            <div class="step-body">
-              <p>先算各维差值绝对值：|2 − 5| = <b>3</b>，|3 − 7| = <b>4</b>。</p>
+        <div class="guide-box">
+          <div class="box-label">零基础通关攻略（3 步套用）</div>
+          <ol>
+            <li><b>第 1 步（先算坐标差的绝对值）</b>：把两个点对应的横坐标相减取正数、纵坐标相减取正数。这一步算完，后面 4 问全都直接套这俩数！</li>
+            <li><b>第 2 步（按 p 值选口诀）</b>：
               <ul>
-                <li><b>p = 1（曼哈顿）</b>：3 + 4 = <b>7</b></li>
-                <li><b>p = 2（欧氏）</b>：√(3² + 4²) = √25 = <b>5</b></li>
-                <li><b>p = 3</b>：∛(3³ + 4³) = ∛(27 + 64) = <b>∛91 ≈ 4.4979（≈ 4.50）</b></li>
-                <li><b>p = ∞（切比雪夫）</b>：max(3, 4) = <b>4</b></li>
+                <li><code>p = 1</code>（曼哈顿距离）：直接<b>相加</b>；</li>
+                <li><code>p = 2</code>（欧氏距离）：<b>平方和再开根号</b>（初中两点距离公式）；</li>
+                <li><code>p = 3</code>：<b>立方和再开三次根号</b>；</li>
+                <li><code>p = ∞</code>（切比雪夫距离）：什么都不用算，直接<b>挑最大的那个差值</b>！</li>
               </ul>
-              <div class="ok-box"><b>考场速记规律：</b>对同一对点，随着 p 增大，闵氏距离<strong>单调不增</strong>（7 ≥ 5 ≥ 4.50 ≥ 4），可用此规律 1 秒检查有没有算错！</div>
-            </div>
-          </details>
-
-          <details class="step">
-            <summary>例题 1-2（第 2 讲例 3.1 · 换距离会换最近邻）：x₁=(1,1), x₂=(5,1), x₃=(4,4)，判断 p=1,2,3,4,∞ 时 x₁ 的最近邻</summary>
-            <div class="step-body">
-              <p>先算坐标差：x₁ 与 x₂ 差值为 <b>(4, 0)</b>；x₁ 与 x₃ 差值为 <b>(3, 3)</b>。</p>
-              <div class="tbl-wrap">
-                <table class="dt-tbl">
-                  <thead><tr><th>p 值</th><th>L<sub>p</sub>(x₁, x₂)</th><th>L<sub>p</sub>(x₁, x₃)</th><th>x₁ 的最近邻</th></tr></thead>
-                  <tbody>
-                    <tr><td>p = 1</td><td>|4| + |0| = <b>4</b></td><td>3 + 3 = <b>6</b></td><td><b>x₂</b></td></tr>
-                    <tr><td>p = 2</td><td>√(4² + 0²) = <b>4</b></td><td>√(3² + 3²) = 3√2 ≈ <b>4.24</b></td><td><b>x₂</b></td></tr>
-                    <tr class="hl-row"><td>p = 3</td><td>∛(4³ + 0³) = <b>4</b></td><td>∛(27 + 27) = 3∛2 ≈ <b>3.78</b></td><td><b>x₃（翻转！）</b></td></tr>
-                    <tr><td>p = 4</td><td>4</td><td>3·2<sup>1/4</sup> ≈ <b>3.57</b></td><td><b>x₃</b></td></tr>
-                    <tr><td>p = ∞</td><td>max(4, 0) = <b>4</b></td><td>max(3, 3) = <b>3</b></td><td><b>x₃</b></td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p style="margin:6px 0 0;color:var(--text-2);font-size:13.5px"><b>结论：</b>因为 x₁ 到 x₂ 只有一维有差（4,0），所以任意 p 下距离恒为 4；而 x₃ 距离从 6 降到 3，因此 <b>p=1, 2 选 x₂，p ≥ 3 选 x₃</b>。</p>
-            </div>
-          </details>
-
-          <details class="step no-print">
-            <summary>交互小工具：自定义两点坐标，立刻验算 p=1,2,3,∞ 闵氏距离</summary>
-            <div class="step-body">
-              <div class="calc-grid">
-                <label>x₁: <input id="mk-x1" type="number" value="1"></label>
-                <label>x₂: <input id="mk-x2" type="number" value="1"></label>
-                <label>y₁: <input id="mk-y1" type="number" value="4"></label>
-                <label>y₂: <input id="mk-y2" type="number" value="4"></label>
-                <button class="btn primary sm" id="mk-run">计算</button>
-              </div>
-              <div id="mk-out" style="font-size:13.5px"></div>
-            </div>
-          </details>
-        </div>
-      </article>
-
-      <!-- MODULE 2: NAIVE BAYES -->
-      <article class="card" id="mod-nb">
-        <div class="card-head">
-          <div>
-            <span class="pill green">计算模块 2 · 学习通作业二原题</span>
-            <h3>朴素贝叶斯分类器（极大似然估计 + 拉普拉斯平滑）</h3>
-          </div>
-          <button class="btn sm" data-master="calc-2">☆ 标记已掌握</button>
-        </div>
-
-        <p style="margin:0 0 8px"><b>作业二原题：</b>根据下表训练数据学习朴素贝叶斯分类器，确定新样本 <b>X = (1, M)</b> 的类标记。其中 X<sup>(1)</sup> ∈ {1, 2}，X<sup>(2)</sup> ∈ {S, M}，Y ∈ {1, −1}。</p>
-        <div class="tbl-wrap">
-          <table class="dt-tbl">
-            <thead><tr><th>样本编号</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
-            <tbody>
-              <tr><th>X<sup>(1)</sup></th><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
-              <tr><th>X<sup>(2)</sup></th><td>S</td><td>M</td><td>M</td><td>S</td><td>S</td><td>S</td><td>M</td><td>M</td><td>S</td><td>M</td></tr>
-              <tr><th>Y</th><td>-1</td><td>-1</td><td><b>1</b></td><td><b>1</b></td><td>-1</td><td><b>1</b></td><td>-1</td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="formula-box">
-          <div class="f-title">考场 4 步拿分模板</div>
-          <ol style="margin:4px 0 0;padding-left:20px;font-size:13.5px">
-            <li><b>统计两类总数</b>：先数清 Y=1 有几条（6 条）、Y=−1 有几条（4 条），检查 6+4=10 防止数漏。</li>
-            <li><b>算先验概率</b>：P(Y=1)、P(Y=−1)。</li>
-            <li><b>分别算条件概率</b>：只算待测样本 X=(1, M) 用到的 4 个条件概率 P(X<sup>(1)</sup>=1|Y)、P(X<sup>(2)</sup>=M|Y)（考场省时间！）。</li>
-            <li><b>算联合概率并比较大小</b>：计算 P(Y=c)·P(X<sup>(1)</sup>=1|Y=c)·P(X<sup>(2)</sup>=M|Y=c)，取较大者作为预测类标记。</li>
+            </li>
+            <li><b>第 3 步（1 秒验算）</b>：p 越大，算出来的距离一定<b>越来越小（或不变）</b>，即 L<sub>1</sub> ≥ L<sub>2</sub> ≥ L<sub>3</sub> ≥ L<sub>∞</sub>。</li>
           </ol>
         </div>
 
-        <div class="step-list">
-          <details class="step">
-            <summary>解法一：极大似然估计（MLE，题目未提 λ 时默认写法）</summary>
-            <div class="step-body">
-              <p><b>① 统计各类样本数（N = 10）：</b></p>
-              <ul>
-                <li>Y = 1 的样本编号：3, 4, 6, 8, 9, 10，共 <b>6</b> 个。其中 X<sup>(1)</sup>=1 有 <b>2</b> 个（#3,#4），X<sup>(2)</sup>=M 有 <b>3</b> 个（#3,#8,#10）。</li>
-                <li>Y = −1 的样本编号：1, 2, 5, 7，共 <b>4</b> 个。其中 X<sup>(1)</sup>=1 有 <b>3</b> 个（#1,#2,#5），X<sup>(2)</sup>=M 有 <b>2</b> 个（#2,#7）。</li>
-              </ul>
-              <p><b>② 计算先验概率与条件概率：</b></p>
-              <div class="math-line">
-                P(Y=1) = 6/10 = 3/5，&nbsp; P(X<sup>(1)</sup>=1 | Y=1) = 2/6 = 1/3，&nbsp; P(X<sup>(2)</sup>=M | Y=1) = 3/6 = 1/2
-              </div>
-              <div class="math-line">
-                P(Y=−1) = 4/10 = 2/5，&nbsp; P(X<sup>(1)</sup>=1 | Y=−1) = 3/4，&nbsp; P(X<sup>(2)</sup>=M | Y=−1) = 2/4 = 1/2
-              </div>
-              <p><b>③ 对新样本 X = (1, M) 计算未归一化后验（分子）：</b></p>
-              <div class="math-line">
-                Y = 1：&nbsp; P(Y=1)·P(X<sup>(1)</sup>=1|Y=1)·P(X<sup>(2)</sup>=M|Y=1) = (3/5) × (1/3) × (1/2) = <b>1/10 = 0.10</b>
-              </div>
-              <div class="math-line">
-                Y = −1： P(Y=−1)·P(X<sup>(1)</sup>=1|Y=−1)·P(X<sup>(2)</sup>=M|Y=−1) = (2/5) × (3/4) × (1/2) = <b>3/20 = 0.15</b>
-              </div>
-              <div class="ok-box"><b>结论：</b>因为 0.15 &gt; 0.10，所以新样本 X = (1, M) 的预测类标记为 <b>Y = −1</b>。</div>
-            </div>
-          </details>
-
-          <details class="step">
-            <summary>解法二：贝叶斯估计 / 拉普拉斯平滑（若题目要求取 λ = 1）</summary>
-            <div class="step-body">
-              <p>类别数 <b>K = 2</b>（1, −1），特征取值数 <b>S₁ = |{1,2}| = 2</b>，<b>S₂ = |{S,M}| = 2</b>。</p>
-              <div class="math-line">
-                P<sub>λ</sub>(Y=1) = (6+1)/(10+2) = <b>7/12</b>，&nbsp; P<sub>λ</sub>(X<sup>(1)</sup>=1|Y=1) = (2+1)/(6+2) = <b>3/8</b>，&nbsp; P<sub>λ</sub>(X<sup>(2)</sup>=M|Y=1) = (3+1)/(6+2) = <b>4/8 = 1/2</b>
-              </div>
-              <div class="math-line">
-                P<sub>λ</sub>(Y=−1) = (4+1)/(10+2) = <b>5/12</b>，&nbsp; P<sub>λ</sub>(X<sup>(1)</sup>=1|Y=−1) = (3+1)/(4+2) = <b>4/6 = 2/3</b>，&nbsp; P<sub>λ</sub>(X<sup>(2)</sup>=M|Y=−1) = (2+1)/(4+2) = <b>3/6 = 1/2</b>
-              </div>
-              <div class="math-line">
-                Y = 1 得分：(7/12) × (3/8) × (1/2) = <b>7/64 ≈ 0.1094</b><br>
-                Y = −1 得分：(5/12) × (2/3) × (1/2) = <b>5/36 ≈ 0.1389</b>
-              </div>
-              <div class="ok-box"><b>结论：</b>因为 5/36 (0.1389) &gt; 7/64 (0.1094)，拉普拉斯平滑下仍判为 <b>Y = −1</b>。</div>
-              <div class="warn-box"><b>防坑提醒：</b>如果考题换成课件里的 15 条数据（特征取值数为 3，如 {1,2,3} 和 {S,M,L}），注意条件概率分母要加 <b>S<sub>j</sub>λ = 3×1 = 3</b>，而先验概率分母加 <b>Kλ = 2×1 = 2</b>！</div>
-            </div>
-          </details>
-        </div>
-      </article>
-
-      <!-- MODULE 3: PERCEPTRON -->
-      <article class="card" id="mod-perc">
-        <div class="card-head">
-          <div>
-            <span class="pill purple">计算模块 3 · 学习通作业三原题 + 课件原例</span>
-            <h3>感知机学习算法（原始形式 & 对偶形式）</h3>
+        <div class="sol-box">
+          <div class="box-label">详细解答（手把手不跳步）</div>
+          <div class="step-item">
+            <div class="step-head">步骤 1：写出通式并算各维坐标差</div>
+            <div class="math-block">L<sub>p</sub>(x<sub>i</sub>, x<sub>j</sub>) = ( |x<sub>i</sub><sup>(1)</sup> − x<sub>j</sub><sup>(1)</sup>|<sup>p</sup> + |x<sub>i</sub><sup>(2)</sup> − x<sub>j</sub><sup>(2)</sup>|<sup>p</sup> )<sup>1/p</sup></div>
+            横坐标之差：|2 − 5| = <b>3</b>；&nbsp;&nbsp;纵坐标之差：|3 − 7| = <b>4</b>。
           </div>
-          <button class="btn sm" data-master="calc-3">☆ 标记已掌握</button>
+
+          <div class="step-item">
+            <div class="step-head">步骤 2：把 3 和 4 分别代入 4 个 p 值</div>
+            <div class="math-block">
+              ① p = 1（曼哈顿距离）：L<sub>1</sub> = 3 + 4 = <b>7</b><br>
+              ② p = 2（欧氏距离）：L<sub>2</sub> = √(3² + 4²) = √(9 + 16) = √25 = <b>5</b><br>
+              ③ p = 3：L<sub>3</sub> = ∛(3³ + 4³) = ∛(27 + 64) = <b>∛91 ≈ 4.50</b><br>
+              ④ p = ∞（切比雪夫距离）：L<sub>∞</sub> = max(3, 4) = <b>4</b>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <b>最终结论：</b>L<sub>1</sub> = 7，L<sub>2</sub> = 5，L<sub>3</sub> = ∛91 ≈ 4.50，L<sub>∞</sub> = 4（满足 7 ≥ 5 ≥ 4.50 ≥ 4，验算无误）。
+          </div>
+        </div>
+      </section>
+
+      <!-- Q2 -->
+      <section class="q-card" id="q2">
+        <div class="q-header">
+          <h2 class="q-title">题 2 · 闵氏距离与最近邻判断（例 3.1）</h2>
+          <span class="badge">第 2 讲例 3.1 原题</span>
         </div>
 
-        <div class="formula-box">
-          <div class="f-title">原始算法 vs 对偶算法 核心公式对照（默认学习率 η = 1）</div>
+        <div class="orig-box">
+          <div class="box-label">原题</div>
+          已知二维空间的 3 个点 x<sub>1</sub> = (1, 1)<sup>T</sup>，x<sub>2</sub> = (5, 1)<sup>T</sup>，x<sub>3</sub> = (4, 4)<sup>T</sup>，试求在 p 取不同值（p = 1, 2, 3, 4, ∞）时，L<sub>p</sub> 距离下 x<sub>1</sub> 的最近邻点。
+        </div>
+
+        <div class="guide-box">
+          <div class="box-label">零基础通关攻略（换数据照着做）</div>
+          <ol>
+            <li>题目问「谁离 x<sub>1</sub> 最近」，就是分别算 <b>x<sub>1</sub> 到 x<sub>2</sub> 的距离</b> 和 <b>x<sub>1</sub> 到 x<sub>3</sub> 的距离</b>，谁小谁就是最近邻。</li>
+            <li>先算两组坐标差：x<sub>1</sub> 与 x<sub>2</sub> 差 (4, 0)；x<sub>1</sub> 与 x<sub>3</sub> 差 (3, 3)。</li>
+            <li><b>偷懒技巧</b>：因为 (4, 0) 里有个 0，所以不管 p 等于几，(4<sup>p</sup> + 0<sup>p</sup>)<sup>1/p</sup> 永远等于 <b>4</b>！你只需要算 (3, 3) 的距离和 4 比大小就行了！</li>
+          </ol>
+        </div>
+
+        <div class="sol-box">
+          <div class="box-label">详细解答（手把手不跳步）</div>
+          <div class="step-item">
+            <div class="step-head">步骤 1：算坐标差的绝对值</div>
+            • x<sub>1</sub>(1,1) 到 x<sub>2</sub>(5,1)：|1−5| = <b>4</b>，|1−1| = <b>0</b> → 对任意 p ≥ 1，恒有 <b>L<sub>p</sub>(x<sub>1</sub>, x<sub>2</sub>) = (4<sup>p</sup> + 0<sup>p</sup>)<sup>1/p</sup> = 4</b>。<br>
+            • x<sub>1</sub>(1,1) 到 x<sub>3</sub>(4,4)：|1−4| = <b>3</b>，|1−4| = <b>3</b> → 套用公式 <b>L<sub>p</sub>(x<sub>1</sub>, x<sub>3</sub>) = (3<sup>p</sup> + 3<sup>p</sup>)<sup>1/p</sup> = 3 · 2<sup>1/p</sup></b>。
+          </div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 2：逐个 p 值比较 L<sub>p</sub>(x<sub>1</sub>, x<sub>2</sub>) 与 L<sub>p</sub>(x<sub>1</sub>, x<sub>3</sub>)</div>
+            <div class="tbl-wrap">
+              <table class="std-tbl">
+                <thead><tr><th>p 值</th><th>L<sub>p</sub>(x<sub>1</sub>, x<sub>2</sub>)</th><th>L<sub>p</sub>(x<sub>1</sub>, x<sub>3</sub>) 详细算式</th><th>比较结果</th><th>x<sub>1</sub> 的最近邻</th></tr></thead>
+                <tbody>
+                  <tr><td>p = 1</td><td>4</td><td>3 + 3 = <b>6</b></td><td>4 &lt; 6</td><td><b>x<sub>2</sub></b></td></tr>
+                  <tr><td>p = 2</td><td>4</td><td>√(3² + 3²) = √18 = 3√2 ≈ <b>4.24</b></td><td>4 &lt; 4.24</td><td><b>x<sub>2</sub></b></td></tr>
+                  <tr class="hl"><td>p = 3</td><td>4</td><td>∛(3³ + 3³) = ∛54 = 3∛2 ≈ <b>3.78</b></td><td>3.78 &lt; 4</td><td><b>x<sub>3</sub>（翻转！）</b></td></tr>
+                  <tr><td>p = 4</td><td>4</td><td>(3⁴ + 3⁴)<sup>1/4</sup> = 3·2<sup>1/4</sup> ≈ <b>3.57</b></td><td>3.57 &lt; 4</td><td><b>x<sub>3</sub></b></td></tr>
+                  <tr><td>p = ∞</td><td>4</td><td>max(3, 3) = <b>3</b></td><td>3 &lt; 4</td><td><b>x<sub>3</sub></b></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <b>最终结论：</b>当 p = 1 或 p = 2 时，x<sub>1</sub> 的最近邻点是 <b>x<sub>2</sub></b>；当 p ≥ 3（如 p = 3, 4, ∞）时，x<sub>1</sub> 的最近邻点变为 <b>x<sub>3</sub></b>。（说明不同距离度量会改变最近邻结果！）
+          </div>
+        </div>
+      </section>
+
+      <!-- Q3 -->
+      <section class="q-card" id="q3">
+        <div class="q-header">
+          <h2 class="q-title">题 3 · 朴素贝叶斯分类器（作业二原题）</h2>
+          <span class="badge">学习通作业二 · 原题一字不改</span>
+        </div>
+
+        <div class="orig-box">
+          <div class="box-label">原题</div>
+          2. 根据下方表格中的训练数据学习一个朴素贝叶斯分类器并确定新数据 X = (1, M) 的类标记。表中 X<sup>(1)</sup>, X<sup>(2)</sup> 为特征，取值的集合分别为 A<sub>1</sub> = {1, 2}，A<sub>2</sub> = {S, M}，Y 为类标记，Y ∈ C = {1, −1}。给出详细计算过程。
           <div class="tbl-wrap">
-            <table class="dt-tbl" style="text-align:left">
-              <thead><tr><th>对比项</th><th>原始形式（Primal）</th><th>对偶形式（Dual）</th></tr></thead>
+            <table class="std-tbl">
+              <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
               <tbody>
-                <tr><td><b>初始化</b></td><td>w₀ = (0, 0)<sup>T</sup>, b₀ = 0</td><td>先算 <b>Gram 矩阵 G<sub>ij</sub> = x<sub>i</sub>·x<sub>j</sub></b>；α = (0,…,0)<sup>T</sup>, b = 0</td></tr>
-                <tr><td><b>误分类条件</b></td><td>y<sub>i</sub>(w·x<sub>i</sub> + b) <b>≤ 0</b></td><td>y<sub>i</sub>( ∑<sub>j</sub> α<sub>j</sub> y<sub>j</sub> G<sub>ji</sub> + b ) <b>≤ 0</b></td></tr>
-                <tr><td><b>参数更新</b></td><td>w ← w + η y<sub>i</sub> x<sub>i</sub>，<br>b ← b + η y<sub>i</sub></td><td>α<sub>i</sub> ← α<sub>i</sub> + η，<br>b ← b + η y<sub>i</sub></td></tr>
-                <tr><td><b>最终超平面</b></td><td>直接得 w·x + b = 0</td><td>先还原 <b>w = ∑<sub>i</sub> α<sub>i</sub> y<sub>i</sub> x<sub>i</sub></b>，再写 w·x + b = 0</td></tr>
+                <tr><th>X<sup>(1)</sup></th><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+                <tr><th>X<sup>(2)</sup></th><td>S</td><td>M</td><td>M</td><td>S</td><td>S</td><td>S</td><td>M</td><td>M</td><td>S</td><td>M</td></tr>
+                <tr><th>Y</th><td>-1</td><td>-1</td><td class="tag-yes">1</td><td class="tag-yes">1</td><td>-1</td><td class="tag-yes">1</td><td>-1</td><td class="tag-yes">1</td><td class="tag-yes">1</td><td class="tag-yes">1</td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <div class="warn-box">
-          <b>作业三截图防坑提醒（极其重要！）：</b>
-          <br>1. 之前作业三第 2 题「对偶算法」截图中贴的是原始算法的迭代表；<b>考场如果考对偶算法，一定要先写出 Gram 矩阵 G，迭代表列头写 α₁, α₂, α₃, b，最后再由 w = ∑ α<sub>i</sub> y<sub>i</sub> x<sub>i</sub> 算出 w！</b>
-          <br>2. 误分类判别是 <b>≤ 0</b>（等于 0 必须更新！）。
-          <br>3. 迭代时选误分类点的顺序不同，收敛步数和最终超平面都可能不同，只要最终验证所有点均满足 y<sub>i</sub>(w·x<sub>i</sub> + b) &gt; 0 即为完全正确。
+        <div class="guide-box">
+          <div class="box-label">零基础通关攻略（就是“数格子 + 3 个分数相乘”）</div>
+          <ol>
+            <li><b>第 1 步（先分堆数总数）</b>：把整张表按最后一行 Y 分成两堆——「Y = 1 堆」有几列？「Y = −1 堆」有几列？写上列号核对，加起来必须等于总列数 10！</li>
+            <li><b>第 2 步（算两堆的占比 = 先验概率）</b>：每堆有几列 ÷ 总列数 10。</li>
+            <li><b>第 3 步（在每堆里数待测特征 = 条件概率）</b>：题目问 <code>X = (1, M)</code>，所以你只需要分别去两堆里数：
+              <ul>
+                <li>这堆里 <b>X<sup>(1)</sup> = 1</b> 有几个？÷ 这堆总数；</li>
+                <li>这堆里 <b>X<sup>(2)</sup> = M</b> 有几个？÷ 这堆总数。</li>
+              </ul>
+              （没问到的特征值如 X<sup>(1)</sup>=2、X<sup>(2)</sup>=S 考场不用算，省一半时间！）
+            </li>
+            <li><b>第 4 步（三数连乘比大小）</b>：把「占比 × 特征1概率 × 特征2概率」乘起来，Y=1 和 Y=−1 哪个算出来大，就判给哪个！</li>
+          </ol>
         </div>
 
-        <div class="step-list">
-          <details class="step">
-            <summary>例题 3-1（课件标准原例 · 7 步收敛，最像闭卷考场题量）：正例 x₁=(3,3), x₂=(4,3)，负例 x₃=(1,1)</summary>
-            <div class="step-body">
-              <p><b>① 原始形式（w₀=(0,0), b₀=0, η=1）：</b></p>
-              <div class='tbl-wrap'><table class='dt-tbl'><thead><tr><th>轮次 k</th><th>误分类点</th><th>yᵢ(w·xᵢ+b)</th><th>更新后 w</th><th>更新后 b</th><th>当前超平面</th></tr></thead><tbody><tr><td>0</td><td>初始</td><td>—</td><td>(0, 0)</td><td>0</td><td>0</td></tr><tr><td>1</td><td><b>x1</b></td><td>0 ≤ 0</td><td>(3, 3)</td><td>1</td><td><code>3x₁ + 3x₂ + 1</code></td></tr><tr><td>2</td><td><b>x3</b></td><td>-7 ≤ 0</td><td>(2, 2)</td><td>0</td><td><code>2x₁ + 2x₂</code></td></tr><tr><td>3</td><td><b>x3</b></td><td>-4 ≤ 0</td><td>(1, 1)</td><td>-1</td><td><code>x₁ + x₂ - 1</code></td></tr><tr><td>4</td><td><b>x3</b></td><td>-1 ≤ 0</td><td>(0, 0)</td><td>-2</td><td><code>-2</code></td></tr><tr><td>5</td><td><b>x1</b></td><td>-2 ≤ 0</td><td>(3, 3)</td><td>-1</td><td><code>3x₁ + 3x₂ - 1</code></td></tr><tr><td>6</td><td><b>x3</b></td><td>-5 ≤ 0</td><td>(2, 2)</td><td>-2</td><td><code>2x₁ + 2x₂ - 2</code></td></tr><tr><td>7</td><td><b>x3</b></td><td>-2 ≤ 0</td><td>(1, 1)</td><td>-3</td><td><code>x₁ + x₂ - 3</code></td></tr></tbody></table></div>
-              <p><b>② 对偶形式：先算 Gram 矩阵 G = [x<sub>i</sub>·x<sub>j</sub>]：</b></p>
-              <div class="math-line">
-                G = [[3·3+3·3, 3·4+3·3, 3·1+3·1], [21, 25, 7], [6, 7, 2]] = <b>[[18, 21, 6], [21, 25, 7], [6, 7, 2]]</b>
-              </div>
-              <div class='tbl-wrap'><table class='dt-tbl'><thead><tr><th>轮次 k</th><th>误分类点</th><th>判别值</th><th>α₁</th><th>α₂</th><th>α₃</th><th>b</th></tr></thead><tbody><tr><td>0</td><td>初始</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td><b>x1</b></td><td>0 ≤ 0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>2</td><td><b>x3</b></td><td>-7 ≤ 0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>3</td><td><b>x3</b></td><td>-4 ≤ 0</td><td>1</td><td>0</td><td>2</td><td>-1</td></tr><tr><td>4</td><td><b>x3</b></td><td>-1 ≤ 0</td><td>1</td><td>0</td><td>3</td><td>-2</td></tr><tr><td>5</td><td><b>x1</b></td><td>-2 ≤ 0</td><td>2</td><td>0</td><td>3</td><td>-1</td></tr><tr><td>6</td><td><b>x3</b></td><td>-5 ≤ 0</td><td>2</td><td>0</td><td>4</td><td>-2</td></tr><tr><td>7</td><td><b>x3</b></td><td>-2 ≤ 0</td><td>2</td><td>0</td><td>5</td><td>-3</td></tr></tbody></table></div>
-              <p><b>③ 对偶还原权重：</b>w = α₁y₁x₁ + α₂y₂x₂ + α₃y₃x₃ = 2(1)(3,3) + 0 + 5(−1)(1,1) = <b>(1, 1)<sup>T</sup></b>，b = <b>−3</b>。</p>
-              <div class="ok-box"><b>分离超平面：</b>x₁ + x₂ − 3 = 0，分类决策函数 f(x) = sign(x₁ + x₂ − 3)。验算余量：x₁:+3&gt;0, x₂:+4&gt;0, x₃:+1&gt;0。</div>
-            </div>
-          </details>
+        <div class="sol-box">
+          <div class="box-label">详细解答 A：极大似然估计（默认做法，题目没提 λ 就写这个）</div>
 
-          <details class="step">
-            <summary>例题 3-2（学习通作业三原题）：正例 x₁=(4,4), x₂=(4,6)，负例 x₃=(2,3) — Gram 矩阵与完整原始/对偶双解</summary>
-            <div class="step-body">
-              <p><b>① 先算 Gram 矩阵（对偶算法第一步必写！）：</b></p>
-              <div class="tbl-wrap">
-                <table class="dt-tbl" style="max-width:360px">
-                  <thead><tr><th>G = x<sub>i</sub>·x<sub>j</sub></th><th>x₁=(4,4)</th><th>x₂=(4,6)</th><th>x₃=(2,3)</th></tr></thead>
-                  <tbody>
-                    <tr><th>x₁=(4,4)</th><td>4×4+4×4 = <b>32</b></td><td>4×4+4×6 = <b>40</b></td><td>4×2+4×3 = <b>20</b></td></tr>
-                    <tr><th>x₂=(4,6)</th><td><b>40</b></td><td>4×4+6×6 = <b>52</b></td><td>4×2+6×3 = <b>26</b></td></tr>
-                    <tr><th>x₃=(2,3)</th><td><b>20</b></td><td><b>26</b></td><td>2×2+3×3 = <b>13</b></td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p><b>② 最终收敛结果（按 x₁ → x₂ → x₃ 固定顺序扫描，共 34 步收敛）：</b></p>
-              <div class="ok-box">
-                对偶参数：<b>α = (10, 3, 21)<sup>T</sup></b>，<b>b = −8</b><br>
-                还原权重：w = 10·(+1)·(4,4) + 3·(+1)·(4,6) + 21·(−1)·(2,3) = (40+12−42, 40+18−63) = <b>(10, −5)<sup>T</sup></b><br>
-                分离超平面：<b>10x₁ − 5x₂ − 8 = 0</b><br>
-                逐点验算：x₁: (+1)(40−20−8)=<b>+12&gt;0</b>；x₂: (+1)(40−30−8)=<b>+2&gt;0</b>；x₃: (−1)(20−15−8)=<b>+3&gt;0</b>（全部正确分类！）
-              </div>
-              <details class="step" style="margin-top:10px">
-                <summary>查看作业三【计算题 1：原始算法】完整 34 步迭代表</summary>
-                <div class="step-body"><div class='tbl-wrap'><table class='dt-tbl'><thead><tr><th>轮次 k</th><th>误分类点</th><th>yᵢ(w·xᵢ+b)</th><th>更新后 w</th><th>更新后 b</th><th>当前超平面</th></tr></thead><tbody><tr><td>0</td><td>初始</td><td>—</td><td>(0, 0)</td><td>0</td><td>0</td></tr><tr><td>1</td><td><b>x1</b></td><td>0 ≤ 0</td><td>(4, 4)</td><td>1</td><td><code>4x₁ + 4x₂ + 1</code></td></tr><tr><td>2</td><td><b>x3</b></td><td>-21 ≤ 0</td><td>(2, 1)</td><td>0</td><td><code>2x₁ + x₂</code></td></tr><tr><td>3</td><td><b>x3</b></td><td>-7 ≤ 0</td><td>(0, -2)</td><td>-1</td><td><code>-2x₂ - 1</code></td></tr><tr><td>4</td><td><b>x1</b></td><td>-9 ≤ 0</td><td>(4, 2)</td><td>0</td><td><code>4x₁ + 2x₂</code></td></tr><tr><td>5</td><td><b>x3</b></td><td>-14 ≤ 0</td><td>(2, -1)</td><td>-1</td><td><code>2x₁ - x₂ - 1</code></td></tr><tr><td>6</td><td><b>x3</b></td><td>0 ≤ 0</td><td>(0, -4)</td><td>-2</td><td><code>-4x₂ - 2</code></td></tr><tr><td>7</td><td><b>x1</b></td><td>-18 ≤ 0</td><td>(4, 0)</td><td>-1</td><td><code>4x₁ - 1</code></td></tr><tr><td>8</td><td><b>x3</b></td><td>-7 ≤ 0</td><td>(2, -3)</td><td>-2</td><td><code>2x₁ - 3x₂ - 2</code></td></tr><tr><td>9</td><td><b>x1</b></td><td>-6 ≤ 0</td><td>(6, 1)</td><td>-1</td><td><code>6x₁ + x₂ - 1</code></td></tr><tr><td>10</td><td><b>x3</b></td><td>-14 ≤ 0</td><td>(4, -2)</td><td>-2</td><td><code>4x₁ - 2x₂ - 2</code></td></tr><tr><td>11</td><td><b>x3</b></td><td>0 ≤ 0</td><td>(2, -5)</td><td>-3</td><td><code>2x₁ - 5x₂ - 3</code></td></tr><tr><td>12</td><td><b>x1</b></td><td>-15 ≤ 0</td><td>(6, -1)</td><td>-2</td><td><code>6x₁ - x₂ - 2</code></td></tr><tr><td>13</td><td><b>x3</b></td><td>-7 ≤ 0</td><td>(4, -4)</td><td>-3</td><td><code>4x₁ - 4x₂ - 3</code></td></tr><tr><td>14</td><td><b>x1</b></td><td>-3 ≤ 0</td><td>(8, 0)</td><td>-2</td><td><code>8x₁ - 2</code></td></tr><tr><td>15</td><td><b>x3</b></td><td>-14 ≤ 0</td><td>(6, -3)</td><td>-3</td><td><code>6x₁ - 3x₂ - 3</code></td></tr><tr><td>16</td><td><b>x3</b></td><td>0 ≤ 0</td><td>(4, -6)</td><td>-4</td><td><code>4x₁ - 6x₂ - 4</code></td></tr><tr><td>17</td><td><b>x1</b></td><td>-12 ≤ 0</td><td>(8, -2)</td><td>-3</td><td><code>8x₁ - 2x₂ - 3</code></td></tr><tr><td>18</td><td><b>x3</b></td><td>-7 ≤ 0</td><td>(6, -5)</td><td>-4</td><td><code>6x₁ - 5x₂ - 4</code></td></tr><tr><td>19</td><td><b>x1</b></td><td>0 ≤ 0</td><td>(10, -1)</td><td>-3</td><td><code>10x₁ - x₂ - 3</code></td></tr><tr><td>20</td><td><b>x3</b></td><td>-14 ≤ 0</td><td>(8, -4)</td><td>-4</td><td><code>8x₁ - 4x₂ - 4</code></td></tr><tr><td>21</td><td><b>x3</b></td><td>0 ≤ 0</td><td>(6, -7)</td><td>-5</td><td><code>6x₁ - 7x₂ - 5</code></td></tr><tr><td>22</td><td><b>x1</b></td><td>-9 ≤ 0</td><td>(10, -3)</td><td>-4</td><td><code>10x₁ - 3x₂ - 4</code></td></tr><tr><td>23</td><td><b>x3</b></td><td>-7 ≤ 0</td><td>(8, -6)</td><td>-5</td><td><code>8x₁ - 6x₂ - 5</code></td></tr><tr><td>24</td><td><b>x2</b></td><td>-9 ≤ 0</td><td>(12, 0)</td><td>-4</td><td><code>12x₁ - 4</code></td></tr><tr><td>25</td><td><b>x3</b></td><td>-20 ≤ 0</td><td>(10, -3)</td><td>-5</td><td><code>10x₁ - 3x₂ - 5</code></td></tr><tr><td>26</td><td><b>x3</b></td><td>-6 ≤ 0</td><td>(8, -6)</td><td>-6</td><td><code>8x₁ - 6x₂ - 6</code></td></tr><tr><td>27</td><td><b>x2</b></td><td>-10 ≤ 0</td><td>(12, 0)</td><td>-5</td><td><code>12x₁ - 5</code></td></tr><tr><td>28</td><td><b>x3</b></td><td>-19 ≤ 0</td><td>(10, -3)</td><td>-6</td><td><code>10x₁ - 3x₂ - 6</code></td></tr><tr><td>29</td><td><b>x3</b></td><td>-5 ≤ 0</td><td>(8, -6)</td><td>-7</td><td><code>8x₁ - 6x₂ - 7</code></td></tr><tr><td>30</td><td><b>x2</b></td><td>-11 ≤ 0</td><td>(12, 0)</td><td>-6</td><td><code>12x₁ - 6</code></td></tr><tr><td>31</td><td><b>x3</b></td><td>-18 ≤ 0</td><td>(10, -3)</td><td>-7</td><td><code>10x₁ - 3x₂ - 7</code></td></tr><tr><td>32</td><td><b>x3</b></td><td>-4 ≤ 0</td><td>(8, -6)</td><td>-8</td><td><code>8x₁ - 6x₂ - 8</code></td></tr><tr><td>33</td><td><b>x1</b></td><td>0 ≤ 0</td><td>(12, -2)</td><td>-7</td><td><code>12x₁ - 2x₂ - 7</code></td></tr><tr><td>34</td><td><b>x3</b></td><td>-11 ≤ 0</td><td>(10, -5)</td><td>-8</td><td><code>10x₁ - 5x₂ - 8</code></td></tr></tbody></table></div></div>
-              </details>
-              <details class="step" style="margin-top:8px">
-                <summary>查看作业三【计算题 2：对偶算法】完整 34 步 α 迭代表</summary>
-                <div class="step-body"><div class='tbl-wrap'><table class='dt-tbl'><thead><tr><th>轮次 k</th><th>误分类点</th><th>判别值</th><th>α₁</th><th>α₂</th><th>α₃</th><th>b</th></tr></thead><tbody><tr><td>0</td><td>初始</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td><b>x1</b></td><td>0 ≤ 0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>2</td><td><b>x3</b></td><td>-21 ≤ 0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>3</td><td><b>x3</b></td><td>-7 ≤ 0</td><td>1</td><td>0</td><td>2</td><td>-1</td></tr><tr><td>4</td><td><b>x1</b></td><td>-9 ≤ 0</td><td>2</td><td>0</td><td>2</td><td>0</td></tr><tr><td>5</td><td><b>x3</b></td><td>-14 ≤ 0</td><td>2</td><td>0</td><td>3</td><td>-1</td></tr><tr><td>6</td><td><b>x3</b></td><td>0 ≤ 0</td><td>2</td><td>0</td><td>4</td><td>-2</td></tr><tr><td>7</td><td><b>x1</b></td><td>-18 ≤ 0</td><td>3</td><td>0</td><td>4</td><td>-1</td></tr><tr><td>8</td><td><b>x3</b></td><td>-7 ≤ 0</td><td>3</td><td>0</td><td>5</td><td>-2</td></tr><tr><td>9</td><td><b>x1</b></td><td>-6 ≤ 0</td><td>4</td><td>0</td><td>5</td><td>-1</td></tr><tr><td>10</td><td><b>x3</b></td><td>-14 ≤ 0</td><td>4</td><td>0</td><td>6</td><td>-2</td></tr><tr><td>11</td><td><b>x3</b></td><td>0 ≤ 0</td><td>4</td><td>0</td><td>7</td><td>-3</td></tr><tr><td>12</td><td><b>x1</b></td><td>-15 ≤ 0</td><td>5</td><td>0</td><td>7</td><td>-2</td></tr><tr><td>13</td><td><b>x3</b></td><td>-7 ≤ 0</td><td>5</td><td>0</td><td>8</td><td>-3</td></tr><tr><td>14</td><td><b>x1</b></td><td>-3 ≤ 0</td><td>6</td><td>0</td><td>8</td><td>-2</td></tr><tr><td>15</td><td><b>x3</b></td><td>-14 ≤ 0</td><td>6</td><td>0</td><td>9</td><td>-3</td></tr><tr><td>16</td><td><b>x3</b></td><td>0 ≤ 0</td><td>6</td><td>0</td><td>10</td><td>-4</td></tr><tr><td>17</td><td><b>x1</b></td><td>-12 ≤ 0</td><td>7</td><td>0</td><td>10</td><td>-3</td></tr><tr><td>18</td><td><b>x3</b></td><td>-7 ≤ 0</td><td>7</td><td>0</td><td>11</td><td>-4</td></tr><tr><td>19</td><td><b>x1</b></td><td>0 ≤ 0</td><td>8</td><td>0</td><td>11</td><td>-3</td></tr><tr><td>20</td><td><b>x3</b></td><td>-14 ≤ 0</td><td>8</td><td>0</td><td>12</td><td>-4</td></tr><tr><td>21</td><td><b>x3</b></td><td>0 ≤ 0</td><td>8</td><td>0</td><td>13</td><td>-5</td></tr><tr><td>22</td><td><b>x1</b></td><td>-9 ≤ 0</td><td>9</td><td>0</td><td>13</td><td>-4</td></tr><tr><td>23</td><td><b>x3</b></td><td>-7 ≤ 0</td><td>9</td><td>0</td><td>14</td><td>-5</td></tr><tr><td>24</td><td><b>x2</b></td><td>-9 ≤ 0</td><td>9</td><td>1</td><td>14</td><td>-4</td></tr><tr><td>25</td><td><b>x3</b></td><td>-20 ≤ 0</td><td>9</td><td>1</td><td>15</td><td>-5</td></tr><tr><td>26</td><td><b>x3</b></td><td>-6 ≤ 0</td><td>9</td><td>1</td><td>16</td><td>-6</td></tr><tr><td>27</td><td><b>x2</b></td><td>-10 ≤ 0</td><td>9</td><td>2</td><td>16</td><td>-5</td></tr><tr><td>28</td><td><b>x3</b></td><td>-19 ≤ 0</td><td>9</td><td>2</td><td>17</td><td>-6</td></tr><tr><td>29</td><td><b>x3</b></td><td>-5 ≤ 0</td><td>9</td><td>2</td><td>18</td><td>-7</td></tr><tr><td>30</td><td><b>x2</b></td><td>-11 ≤ 0</td><td>9</td><td>3</td><td>18</td><td>-6</td></tr><tr><td>31</td><td><b>x3</b></td><td>-18 ≤ 0</td><td>9</td><td>3</td><td>19</td><td>-7</td></tr><tr><td>32</td><td><b>x3</b></td><td>-4 ≤ 0</td><td>9</td><td>3</td><td>20</td><td>-8</td></tr><tr><td>33</td><td><b>x1</b></td><td>0 ≤ 0</td><td>10</td><td>3</td><td>20</td><td>-7</td></tr><tr><td>34</td><td><b>x3</b></td><td>-11 ≤ 0</td><td>10</td><td>3</td><td>21</td><td>-8</td></tr></tbody></table></div></div>
-              </details>
-            </div>
-          </details>
-        </div>
-      </article>
-
-      <!-- MODULE 4: DECISION TREE -->
-      <article class="card" id="mod-dt">
-        <div class="card-head">
-          <div>
-            <span class="pill amber">计算模块 4 · 学习通作业 5-1 原题</span>
-            <h3>决策树生成（ID3 信息增益 · C4.5 信息增益比 · CART 基尼指数）</h3>
+          <div class="step-item">
+            <div class="step-head">步骤 1：把 10 列数据按 Y 分成两堆（写列号防数错）</div>
+            • <b>Y = 1 这一堆</b>：第 3, 4, 6, 8, 9, 10 列，共 <b>6 条</b>。<br>
+            • <b>Y = −1 这一堆</b>：第 1, 2, 5, 7 列，共 <b>4 条</b>。（核对：6 + 4 = 10 ✓）
           </div>
-          <button class="btn sm" data-master="calc-4">☆ 标记已掌握</button>
+
+          <div class="step-item">
+            <div class="step-head">步骤 2：算先验概率 P(Y)</div>
+            <div class="math-block">
+              P(Y = 1) = <span class='frac'><span>6</span><span>10</span></span> = <span class='frac'><span>3</span><span>5</span></span>，&nbsp;&nbsp;&nbsp;&nbsp;
+              P(Y = −1) = <span class='frac'><span>4</span><span>10</span></span> = <span class='frac'><span>2</span><span>5</span></span>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 3：算新数据 X = (1, M) 用到的 4 个条件概率</div>
+            • 在 <b>Y = 1 的 6 列</b>（3, 4, 6, 8, 9, 10）里数：<br>
+            &nbsp;&nbsp;– X<sup>(1)</sup> = 1 的有第 3, 4 列，共 <b>2</b> 个 → P(X<sup>(1)</sup>=1 | Y=1) = <span class='frac'><span>2</span><span>6</span></span> = <span class='frac'><span>1</span><span>3</span></span><br>
+            &nbsp;&nbsp;– X<sup>(2)</sup> = M 的有第 3, 8, 10 列，共 <b>3</b> 个 → P(X<sup>(2)</sup>=M | Y=1) = <span class='frac'><span>3</span><span>6</span></span> = <span class='frac'><span>1</span><span>2</span></span><br>
+            • 在 <b>Y = −1 的 4 列</b>（1, 2, 5, 7）里数：<br>
+            &nbsp;&nbsp;– X<sup>(1)</sup> = 1 的有第 1, 2, 5 列，共 <b>3</b> 个 → P(X<sup>(1)</sup>=1 | Y=−1) = <span class='frac'><span>3</span><span>4</span></span><br>
+            &nbsp;&nbsp;– X<sup>(2)</sup> = M 的有第 2, 7 列，共 <b>2</b> 个 → P(X<sup>(2)</sup>=M | Y=−1) = <span class='frac'><span>2</span><span>4</span></span> = <span class='frac'><span>1</span><span>2</span></span>
+          </div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 4：对 X = (1, M) 分别把 3 个概率乘起来比大小</div>
+            <div class="math-block">
+              • 当 Y = 1 时：P(Y=1)·P(X<sup>(1)</sup>=1|Y=1)·P(X<sup>(2)</sup>=M|Y=1) = <span class='frac'><span>3</span><span>5</span></span> × <span class='frac'><span>1</span><span>3</span></span> × <span class='frac'><span>1</span><span>2</span></span> = <span class='frac'><span>1</span><span>10</span></span> = <b>0.10</b><br>
+              • 当 Y = −1 时：P(Y=−1)·P(X<sup>(1)</sup>=1|Y=−1)·P(X<sup>(2)</sup>=M|Y=−1) = <span class='frac'><span>2</span><span>5</span></span> × <span class='frac'><span>3</span><span>4</span></span> × <span class='frac'><span>1</span><span>2</span></span> = <span class='frac'><span>3</span><span>20</span></span> = <b>0.15</b>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <b>最终结论：</b>因为 0.15 &gt; 0.10，所以新数据 X = (1, M) 的类标记为 <b>Y = −1</b>。
+          </div>
+
+          <div class="warn-box" style="margin-top:16px">
+            <b>附：如果考题要求「用拉普拉斯平滑 / 贝叶斯估计（λ = 1）」怎么改？</b><br>
+            口诀：<b>分子一律 +1</b>；先验概率分母加<b>类别种数 K = 2</b>；条件概率分母加<b>该特征的可能取值种数 S<sub>j</sub></b>（本题 A<sub>1</sub>={1,2} 所以 S<sub>1</sub>=2，A<sub>2</sub>={S,M} 所以 S<sub>2</sub>=2；如果考题是 3 种取值就加 3！）。
+            <div class="math-block" style="margin-top:8px">
+              • Y = 1：<span class='frac'><span>6+1</span><span>10+2</span></span> × <span class='frac'><span>2+1</span><span>6+2</span></span> × <span class='frac'><span>3+1</span><span>6+2</span></span> = <span class='frac'><span>7</span><span>12</span></span> × <span class='frac'><span>3</span><span>8</span></span> × <span class='frac'><span>4</span><span>8</span></span> = <span class='frac'><span>7</span><span>64</span></span> ≈ <b>0.1094</b><br>
+              • Y = −1：<span class='frac'><span>4+1</span><span>10+2</span></span> × <span class='frac'><span>3+1</span><span>4+2</span></span> × <span class='frac'><span>2+1</span><span>4+2</span></span> = <span class='frac'><span>5</span><span>12</span></span> × <span class='frac'><span>4</span><span>6</span></span> × <span class='frac'><span>3</span><span>6</span></span> = <span class='frac'><span>5</span><span>36</span></span> ≈ <b>0.1389</b>
+            </div>
+            因为 0.1389 &gt; 0.1094，拉普拉斯平滑下结论仍为 <b>Y = −1</b>。
+          </div>
+        </div>
+      </section>
+
+      <!-- Q4 -->
+      <section class="q-card" id="q4">
+        <div class="q-header">
+          <h2 class="q-title">题 4 · 感知机学习原始算法（作业三 · 计算题 1）</h2>
+          <span class="badge">学习通作业三 · 原题一字不改</span>
         </div>
 
-        <p style="margin:0 0 8px"><b>作业 5-1 原题（7 条西瓜数据）：</b>分别使用 <b>ID3</b>、<b>C4.5</b>、<b>CART</b> 算法生成决策树。</p>
+        <div class="orig-box">
+          <div class="box-label">原题</div>
+          <b>【计算题1】</b><br>
+          正例：x<sub>1</sub> = (4, 4)；x<sub>2</sub> = (4, 6)<br>
+          负例：x<sub>3</sub> = (2, 3)<br>
+          仿照感知机实例，应用感知机学习原始算法，计算分离超平面。并给出求解迭代过程。
+        </div>
+
+        <div class="guide-box">
+          <div class="box-label">零基础通关攻略（背下 3 句大白话就会做）</div>
+          <ol>
+            <li><b>开局写死</b>：设学习率 <code>η = 1</code>，初始权重 <code>w<sub>0</sub> = (0, 0)</code>，初始偏置 <code>b<sub>0</sub> = 0</code>；正例标签 y = +1，负例标签 y = −1。</li>
+            <li><b>逐点检查是否“判错了”</b>：按顺序拿 x<sub>1</sub>、x<sub>2</sub>、x<sub>3</sub> 算 <code>y<sub>i</sub>(w·x<sub>i</sub> + b)</code>。只要结果 <b>≤ 0（小于或等于 0！）</b>，就是判错了，立刻更新！</li>
+            <li><b>怎么更新（超简单！）</b>：
+              <ul>
+                <li>如果是<b>正例</b>（y = +1）判错了：<code>w = 旧w + x<sub>i</sub></code>，<code>b = 旧b + 1</code>；</li>
+                <li>如果是<b>负例</b>（y = −1）判错了：<code>w = 旧w − x<sub>i</sub></code>，<code>b = 旧b − 1</code>。</li>
+              </ul>
+              一直循环，直到把 x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub> 全代进去都 <b>&gt; 0</b> 就大功告成！
+            </li>
+          </ol>
+        </div>
+
+        <div class="sol-box">
+          <div class="box-label">详细解答（先看前 5 步手把手演练，再看完整迭代表）</div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 1：手把手带你走一遍前 5 轮（看懂规则后面全是重复加减）</div>
+            <p style="margin:4px 0">设 η = 1，初始 w = (0, 0)，b = 0；y<sub>1</sub> = +1, y<sub>2</sub> = +1, y<sub>3</sub> = −1。</p>
+            <ul style="padding-left:20px;margin:6px 0">
+              <li><b>第 1 步</b>（当前 w=(0,0), b=0）：检查 <b>x<sub>1</sub>=(4, 4)</b>（y=+1）：y(w·x+b) = (+1)×(0×4 + 0×4 + (0)) = <b>0 ≤ 0（判错了！）</b><br>马上更新：w = (0,0) + (4,4) = <b>(4, 4)</b>，b = 0 + 1 = <b>1</b>。</li><li><b>第 2 步</b>（当前 w=(4,4), b=1）：检查 <b>x<sub>3</sub>=(2, 3)</b>（y=−1）：y(w·x+b) = (−1)×(4×2 + 4×3 + (1)) = <b>-21 ≤ 0（判错了！）</b><br>马上更新：w = (4,4) − (2,3) = <b>(2, 1)</b>，b = 1 − 1 = <b>0</b>。</li><li><b>第 3 步</b>（当前 w=(2,1), b=0）：检查 <b>x<sub>3</sub>=(2, 3)</b>（y=−1）：y(w·x+b) = (−1)×(2×2 + 1×3 + (0)) = <b>-7 ≤ 0（判错了！）</b><br>马上更新：w = (2,1) − (2,3) = <b>(0, -2)</b>，b = 0 − 1 = <b>-1</b>。</li><li><b>第 4 步</b>（当前 w=(0,-2), b=-1）：检查 <b>x<sub>1</sub>=(4, 4)</b>（y=+1）：y(w·x+b) = (+1)×(0×4 + -2×4 + (-1)) = <b>-9 ≤ 0（判错了！）</b><br>马上更新：w = (0,-2) + (4,4) = <b>(4, 2)</b>，b = -1 + 1 = <b>0</b>。</li><li><b>第 5 步</b>（当前 w=(4,2), b=0）：检查 <b>x<sub>3</sub>=(2, 3)</b>（y=−1）：y(w·x+b) = (−1)×(4×2 + 2×3 + (0)) = <b>-14 ≤ 0（判错了！）</b><br>马上更新：w = (4,2) − (2,3) = <b>(2, -1)</b>，b = 0 − 1 = <b>-1</b>。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 2：完整迭代过程表（按 x<sub>1</sub> → x<sub>2</sub> → x<sub>3</sub> 顺序扫描，第 34 轮收敛）</div>
+            <div class='tbl-wrap'><table class='std-tbl'><thead><tr><th>轮次</th><th>误分类点</th><th>判别值 y<sub>i</sub>(w·x<sub>i</sub>+b)</th><th>更新后 w</th><th>更新后 b</th><th>当前超平面 w·x+b</th></tr></thead><tbody><tr><td>0（初始）</td><td>—</td><td>—</td><td>(0, 0)</td><td>0</td><td>0</td></tr><tr><td>1</td><td><b>x<sub>1</sub></b> = (4, 4)</td><td>0 ≤ 0</td><td>(4, 4)</td><td>1</td><td>4x<sub>1</sub> + 4x<sub>2</sub> + 1</td></tr><tr><td>2</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-21 ≤ 0</td><td>(2, 1)</td><td>0</td><td>2x<sub>1</sub> + x<sub>2</sub></td></tr><tr><td>3</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-7 ≤ 0</td><td>(0, -2)</td><td>-1</td><td>−2x<sub>2</sub> − 1</td></tr><tr><td>4</td><td><b>x<sub>1</sub></b> = (4, 4)</td><td>-9 ≤ 0</td><td>(4, 2)</td><td>0</td><td>4x<sub>1</sub> + 2x<sub>2</sub></td></tr><tr><td>5</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-14 ≤ 0</td><td>(2, -1)</td><td>-1</td><td>2x<sub>1</sub> − x<sub>2</sub> − 1</td></tr><tr><td>6</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>0 ≤ 0</td><td>(0, -4)</td><td>-2</td><td>−4x<sub>2</sub> − 2</td></tr><tr><td>7</td><td><b>x<sub>1</sub></b> = (4, 4)</td><td>-18 ≤ 0</td><td>(4, 0)</td><td>-1</td><td>4x<sub>1</sub> − 1</td></tr><tr><td>8</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-7 ≤ 0</td><td>(2, -3)</td><td>-2</td><td>2x<sub>1</sub> − 3x<sub>2</sub> − 2</td></tr><tr><td>9</td><td><b>x<sub>1</sub></b> = (4, 4)</td><td>-6 ≤ 0</td><td>(6, 1)</td><td>-1</td><td>6x<sub>1</sub> + x<sub>2</sub> − 1</td></tr><tr><td>10</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-14 ≤ 0</td><td>(4, -2)</td><td>-2</td><td>4x<sub>1</sub> − 2x<sub>2</sub> − 2</td></tr><tr><td>11</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>0 ≤ 0</td><td>(2, -5)</td><td>-3</td><td>2x<sub>1</sub> − 5x<sub>2</sub> − 3</td></tr><tr><td>12</td><td><b>x<sub>1</sub></b> = (4, 4)</td><td>-15 ≤ 0</td><td>(6, -1)</td><td>-2</td><td>6x<sub>1</sub> − x<sub>2</sub> − 2</td></tr><tr><td>13</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-7 ≤ 0</td><td>(4, -4)</td><td>-3</td><td>4x<sub>1</sub> − 4x<sub>2</sub> − 3</td></tr><tr><td>14</td><td><b>x<sub>1</sub></b> = (4, 4)</td><td>-3 ≤ 0</td><td>(8, 0)</td><td>-2</td><td>8x<sub>1</sub> − 2</td></tr><tr><td>15</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-14 ≤ 0</td><td>(6, -3)</td><td>-3</td><td>6x<sub>1</sub> − 3x<sub>2</sub> − 3</td></tr><tr><td>16</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>0 ≤ 0</td><td>(4, -6)</td><td>-4</td><td>4x<sub>1</sub> − 6x<sub>2</sub> − 4</td></tr><tr><td>17</td><td><b>x<sub>1</sub></b> = (4, 4)</td><td>-12 ≤ 0</td><td>(8, -2)</td><td>-3</td><td>8x<sub>1</sub> − 2x<sub>2</sub> − 3</td></tr><tr><td>18</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-7 ≤ 0</td><td>(6, -5)</td><td>-4</td><td>6x<sub>1</sub> − 5x<sub>2</sub> − 4</td></tr><tr><td>19</td><td><b>x<sub>1</sub></b> = (4, 4)</td><td>0 ≤ 0</td><td>(10, -1)</td><td>-3</td><td>10x<sub>1</sub> − x<sub>2</sub> − 3</td></tr><tr><td>20</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-14 ≤ 0</td><td>(8, -4)</td><td>-4</td><td>8x<sub>1</sub> − 4x<sub>2</sub> − 4</td></tr><tr><td>21</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>0 ≤ 0</td><td>(6, -7)</td><td>-5</td><td>6x<sub>1</sub> − 7x<sub>2</sub> − 5</td></tr><tr><td>22</td><td><b>x<sub>1</sub></b> = (4, 4)</td><td>-9 ≤ 0</td><td>(10, -3)</td><td>-4</td><td>10x<sub>1</sub> − 3x<sub>2</sub> − 4</td></tr><tr><td>23</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-7 ≤ 0</td><td>(8, -6)</td><td>-5</td><td>8x<sub>1</sub> − 6x<sub>2</sub> − 5</td></tr><tr><td>24</td><td><b>x<sub>2</sub></b> = (4, 6)</td><td>-9 ≤ 0</td><td>(12, 0)</td><td>-4</td><td>12x<sub>1</sub> − 4</td></tr><tr><td>25</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-20 ≤ 0</td><td>(10, -3)</td><td>-5</td><td>10x<sub>1</sub> − 3x<sub>2</sub> − 5</td></tr><tr><td>26</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-6 ≤ 0</td><td>(8, -6)</td><td>-6</td><td>8x<sub>1</sub> − 6x<sub>2</sub> − 6</td></tr><tr><td>27</td><td><b>x<sub>2</sub></b> = (4, 6)</td><td>-10 ≤ 0</td><td>(12, 0)</td><td>-5</td><td>12x<sub>1</sub> − 5</td></tr><tr><td>28</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-19 ≤ 0</td><td>(10, -3)</td><td>-6</td><td>10x<sub>1</sub> − 3x<sub>2</sub> − 6</td></tr><tr><td>29</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-5 ≤ 0</td><td>(8, -6)</td><td>-7</td><td>8x<sub>1</sub> − 6x<sub>2</sub> − 7</td></tr><tr><td>30</td><td><b>x<sub>2</sub></b> = (4, 6)</td><td>-11 ≤ 0</td><td>(12, 0)</td><td>-6</td><td>12x<sub>1</sub> − 6</td></tr><tr><td>31</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-18 ≤ 0</td><td>(10, -3)</td><td>-7</td><td>10x<sub>1</sub> − 3x<sub>2</sub> − 7</td></tr><tr><td>32</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-4 ≤ 0</td><td>(8, -6)</td><td>-8</td><td>8x<sub>1</sub> − 6x<sub>2</sub> − 8</td></tr><tr><td>33</td><td><b>x<sub>1</sub></b> = (4, 4)</td><td>0 ≤ 0</td><td>(12, -2)</td><td>-7</td><td>12x<sub>1</sub> − 2x<sub>2</sub> − 7</td></tr><tr><td>34</td><td><b>x<sub>3</sub></b> = (2, 3)</td><td>-11 ≤ 0</td><td>(10, -5)</td><td>-8</td><td>10x<sub>1</sub> − 5x<sub>2</sub> − 8</td></tr></tbody></table></div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 3：最终验算（考场一定要写这一行拿满分！）</div>
+            当 w = (10, −5)<sup>T</sup>，b = −8 时，逐一检查 3 个点：<br>
+            • x<sub>1</sub>=(4,4)：(+1)×(10×4 − 5×4 − 8) = <b>+12 &gt; 0 ✓</b><br>
+            • x<sub>2</sub>=(4,6)：(+1)×(10×4 − 5×6 − 8) = <b>+2 &gt; 0 ✓</b><br>
+            • x<sub>3</sub>=(2,3)：(−1)×(10×2 − 5×3 − 8) = (−1)×(−3) = <b>+3 &gt; 0 ✓</b><br>
+            全部正确分类，迭代停止！
+          </div>
+
+          <div class="result-box">
+            <b>最终结论：</b>分离超平面为 <b>10x<sub>1</sub> − 5x<sub>2</sub> − 8 = 0</b>，感知机模型为 <b>f(x) = sign(10x<sub>1</sub> − 5x<sub>2</sub> − 8)</b>。<br>
+            <span style="font-size:13px;color:var(--text-2)">（提示：感知机解不唯一，如果迭代中选误分类点的顺序不同，会得到另一条合法超平面，只要最后 3 个点验算都 &gt; 0 即满分。）</span>
+          </div>
+
+          <details class="mini-details">
+            <summary>顺便看一眼课件 7 步标准原例（闭卷手算最常考的短步数版）：x₁=(3,3), x₂=(4,3), x₃=(1,1)</summary>
+            <div>
+              <p style="margin:0 0 8px">正例 x<sub>1</sub>=(3,3), x<sub>2</sub>=(4,3)，负例 x<sub>3</sub>=(1,1)，η=1，仅 7 步收敛到 <b>w=(1,1), b=−3</b>（超平面 x<sub>1</sub> + x<sub>2</sub> − 3 = 0）：</p>
+              <div class='tbl-wrap'><table class='std-tbl'><thead><tr><th>轮次</th><th>误分类点</th><th>判别值 y<sub>i</sub>(w·x<sub>i</sub>+b)</th><th>更新后 w</th><th>更新后 b</th><th>当前超平面 w·x+b</th></tr></thead><tbody><tr><td>0（初始）</td><td>—</td><td>—</td><td>(0, 0)</td><td>0</td><td>0</td></tr><tr><td>1</td><td><b>x<sub>1</sub></b> = (3, 3)</td><td>0 ≤ 0</td><td>(3, 3)</td><td>1</td><td>3x<sub>1</sub> + 3x<sub>2</sub> + 1</td></tr><tr><td>2</td><td><b>x<sub>3</sub></b> = (1, 1)</td><td>-7 ≤ 0</td><td>(2, 2)</td><td>0</td><td>2x<sub>1</sub> + 2x<sub>2</sub></td></tr><tr><td>3</td><td><b>x<sub>3</sub></b> = (1, 1)</td><td>-4 ≤ 0</td><td>(1, 1)</td><td>-1</td><td>x<sub>1</sub> + x<sub>2</sub> − 1</td></tr><tr><td>4</td><td><b>x<sub>3</sub></b> = (1, 1)</td><td>-1 ≤ 0</td><td>(0, 0)</td><td>-2</td><td>-2</td></tr><tr><td>5</td><td><b>x<sub>1</sub></b> = (3, 3)</td><td>-2 ≤ 0</td><td>(3, 3)</td><td>-1</td><td>3x<sub>1</sub> + 3x<sub>2</sub> − 1</td></tr><tr><td>6</td><td><b>x<sub>3</sub></b> = (1, 1)</td><td>-5 ≤ 0</td><td>(2, 2)</td><td>-2</td><td>2x<sub>1</sub> + 2x<sub>2</sub> − 2</td></tr><tr><td>7</td><td><b>x<sub>3</sub></b> = (1, 1)</td><td>-2 ≤ 0</td><td>(1, 1)</td><td>-3</td><td>x<sub>1</sub> + x<sub>2</sub> − 3</td></tr></tbody></table></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Q5 -->
+      <section class="q-card" id="q5">
+        <div class="q-header">
+          <h2 class="q-title">题 5 · 感知机学习对偶算法（作业三 · 计算题 2）</h2>
+          <span class="badge">学习通作业三 · 原题一字不改</span>
+        </div>
+
+        <div class="orig-box">
+          <div class="box-label">原题</div>
+          <b>【计算题2】</b><br>
+          正例：x<sub>1</sub> = (4, 4)；x<sub>2</sub> = (4, 6)<br>
+          负例：x<sub>3</sub> = (2, 3)<br>
+          仿照感知机实例，应用感知机学习对偶算法，计算分离超平面。并给出求解迭代过程。
+        </div>
+
+        <div class="guide-box">
+          <div class="box-label">零基础通关攻略（对偶算法 = “先算一张点积表 + 记 3 个计数器”）</div>
+          <ol>
+            <li><b>为什么叫对偶？</b>原始算法里，每错一次就给 w 加上 y<sub>i</sub>x<sub>i</sub>。对偶算法干脆不直接算 w，而是给每个点发一个<b>计数器 α<sub>1</sub>, α<sub>2</sub>, α<sub>3</sub></b>（记录这个点被用来更新过几次），最后再统一还原 <code>w = α<sub>1</sub>y<sub>1</sub>x<sub>1</sub> + α<sub>2</sub>y<sub>2</sub>x<sub>2</sub> + α<sub>3</sub>y<sub>3</sub>x<sub>3</sub></code>！</li>
+            <li><b>第 1 步（必写得分点！先算 Gram 矩阵 G）</b>：把每两个样本做内积 <code>G<sub>ij</sub> = x<sub>i</sub>·x<sub>j</sub></code>（横乘横 + 纵乘纵），填成 3×3 对称方阵。</li>
+            <li><b>第 2 步（初始化）</b>：令 η = 1，<code>α = (0, 0, 0)</code>，<code>b = 0</code>。</li>
+            <li><b>第 3 步（查表判错并更新）</b>：检查点 x<sub>i</sub> 时，取 Gram 矩阵的<b>第 i 列</b>，算 <code>y<sub>i</sub>(α<sub>1</sub>y<sub>1</sub>G<sub>1i</sub> + α<sub>2</sub>y<sub>2</sub>G<sub>2i</sub> + α<sub>3</sub>y<sub>3</sub>G<sub>3i</sub> + b)</code>。若 <b>≤ 0</b>，就把对应的 <b>α<sub>i</sub> 加 1</b>、<b>b 加 y<sub>i</sub></b>！</li>
+            <li><b>第 4 步（还原超平面）</b>：全对后，套 <code>w = ∑ α<sub>i</sub> y<sub>i</sub> x<sub>i</sub></code> 算出 w，写出 w·x + b = 0！</li>
+          </ol>
+        </div>
+
+        <div class="warn-box">
+          <b>特别注意：</b>你之前提交的作业三截图里，第 2 题下面贴的是原始算法的表（列头是 w, b）。<b>考场考「对偶算法」一定要按下面这样：先写 Gram 矩阵 G，迭代表列头写 α<sub>1</sub>, α<sub>2</sub>, α<sub>3</sub>, b，最后再还原 w！</b>
+        </div>
+
+        <div class="sol-box">
+          <div class="box-label">详细解答（手把手不跳步）</div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 1：计算 Gram 矩阵 G = [x<sub>i</sub> · x<sub>j</sub>]<sub>3×3</sub>（逐项展开）</div>
+            <div class="math-block">
+              G<sub>11</sub> = 4×4 + 4×4 = <b>32</b>，&nbsp; G<sub>12</sub> = G<sub>21</sub> = 4×4 + 4×6 = <b>40</b>，&nbsp; G<sub>13</sub> = G<sub>31</sub> = 4×2 + 4×3 = <b>20</b><br>
+              G<sub>22</sub> = 4×4 + 6×6 = <b>52</b>，&nbsp; G<sub>23</sub> = G<sub>32</sub> = 4×2 + 6×3 = <b>26</b>，&nbsp; G<sub>33</sub> = 2×2 + 3×3 = <b>13</b>
+            </div>
+            <div class="tbl-wrap">
+              <table class="std-tbl" style="max-width:380px">
+                <thead><tr><th>G</th><th>第 1 列 (x<sub>1</sub>)</th><th>第 2 列 (x<sub>2</sub>)</th><th>第 3 列 (x<sub>3</sub>)</th></tr></thead>
+                <tbody>
+                  <tr><th>x<sub>1</sub> = (4,4)</th><td><b>32</b></td><td>40</td><td>20</td></tr>
+                  <tr><th>x<sub>2</sub> = (4,6)</th><td>40</td><td><b>52</b></td><td>26</td></tr>
+                  <tr><th>x<sub>3</sub> = (2,3)</th><td>20</td><td>26</td><td><b>13</b></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 2：手把手演练前 4 轮查表迭代（设 η = 1，α = (0,0,0)，b = 0）</div>
+            <ul style="padding-left:20px;margin:6px 0">
+              <li><b>第 1 步</b>（当前 α=(0, 0, 0), b=0）：拿 <b>x<sub>1</sub></b> 查 Gram 矩阵第 1 列 <code>[32, 40, 20]</code>：<br>判别值 = (+1) × [0×(+1)×32 + 0×(+1)×40 + 0×(−1)×20 + (0)] = <b>0 ≤ 0（判错了！）</b><br>马上更新：给对应计数器 <b>α<sub>1</sub> 加 1</b>，b 加 y<sub>1</sub>(+1) → 新 <b>α = (1, 0, 0)</b>，新 <b>b = 1</b>。</li><li><b>第 2 步</b>（当前 α=(1, 0, 0), b=1）：拿 <b>x<sub>3</sub></b> 查 Gram 矩阵第 3 列 <code>[20, 26, 13]</code>：<br>判别值 = (−1) × [1×(+1)×20 + 0×(+1)×26 + 0×(−1)×13 + (1)] = <b>-21 ≤ 0（判错了！）</b><br>马上更新：给对应计数器 <b>α<sub>3</sub> 加 1</b>，b 加 y<sub>3</sub>(−1) → 新 <b>α = (1, 0, 1)</b>，新 <b>b = 0</b>。</li><li><b>第 3 步</b>（当前 α=(1, 0, 1), b=0）：拿 <b>x<sub>3</sub></b> 查 Gram 矩阵第 3 列 <code>[20, 26, 13]</code>：<br>判别值 = (−1) × [1×(+1)×20 + 0×(+1)×26 + 1×(−1)×13 + (0)] = <b>-7 ≤ 0（判错了！）</b><br>马上更新：给对应计数器 <b>α<sub>3</sub> 加 1</b>，b 加 y<sub>3</sub>(−1) → 新 <b>α = (1, 0, 2)</b>，新 <b>b = -1</b>。</li><li><b>第 4 步</b>（当前 α=(1, 0, 2), b=-1）：拿 <b>x<sub>1</sub></b> 查 Gram 矩阵第 1 列 <code>[32, 40, 20]</code>：<br>判别值 = (+1) × [1×(+1)×32 + 0×(+1)×40 + 2×(−1)×20 + (-1)] = <b>-9 ≤ 0（判错了！）</b><br>马上更新：给对应计数器 <b>α<sub>1</sub> 加 1</b>，b 加 y<sub>1</sub>(+1) → 新 <b>α = (2, 0, 2)</b>，新 <b>b = 0</b>。</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 3：完整对偶迭代过程表（第 34 轮全部满足 &gt; 0，停止迭代）</div>
+            <div class='tbl-wrap'><table class='std-tbl'><thead><tr><th>轮次</th><th>误分类点</th><th>判别值 y<sub>i</sub>(∑α<sub>j</sub>y<sub>j</sub>G<sub>ji</sub>+b)</th><th>α<sub>1</sub></th><th>α<sub>2</sub></th><th>α<sub>3</sub></th><th>b</th></tr></thead><tbody><tr><td>0（初始）</td><td>—</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td><b>x<sub>1</sub></b></td><td>0 ≤ 0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>2</td><td><b>x<sub>3</sub></b></td><td>-21 ≤ 0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>3</td><td><b>x<sub>3</sub></b></td><td>-7 ≤ 0</td><td>1</td><td>0</td><td>2</td><td>-1</td></tr><tr><td>4</td><td><b>x<sub>1</sub></b></td><td>-9 ≤ 0</td><td>2</td><td>0</td><td>2</td><td>0</td></tr><tr><td>5</td><td><b>x<sub>3</sub></b></td><td>-14 ≤ 0</td><td>2</td><td>0</td><td>3</td><td>-1</td></tr><tr><td>6</td><td><b>x<sub>3</sub></b></td><td>0 ≤ 0</td><td>2</td><td>0</td><td>4</td><td>-2</td></tr><tr><td>7</td><td><b>x<sub>1</sub></b></td><td>-18 ≤ 0</td><td>3</td><td>0</td><td>4</td><td>-1</td></tr><tr><td>8</td><td><b>x<sub>3</sub></b></td><td>-7 ≤ 0</td><td>3</td><td>0</td><td>5</td><td>-2</td></tr><tr><td>9</td><td><b>x<sub>1</sub></b></td><td>-6 ≤ 0</td><td>4</td><td>0</td><td>5</td><td>-1</td></tr><tr><td>10</td><td><b>x<sub>3</sub></b></td><td>-14 ≤ 0</td><td>4</td><td>0</td><td>6</td><td>-2</td></tr><tr><td>11</td><td><b>x<sub>3</sub></b></td><td>0 ≤ 0</td><td>4</td><td>0</td><td>7</td><td>-3</td></tr><tr><td>12</td><td><b>x<sub>1</sub></b></td><td>-15 ≤ 0</td><td>5</td><td>0</td><td>7</td><td>-2</td></tr><tr><td>13</td><td><b>x<sub>3</sub></b></td><td>-7 ≤ 0</td><td>5</td><td>0</td><td>8</td><td>-3</td></tr><tr><td>14</td><td><b>x<sub>1</sub></b></td><td>-3 ≤ 0</td><td>6</td><td>0</td><td>8</td><td>-2</td></tr><tr><td>15</td><td><b>x<sub>3</sub></b></td><td>-14 ≤ 0</td><td>6</td><td>0</td><td>9</td><td>-3</td></tr><tr><td>16</td><td><b>x<sub>3</sub></b></td><td>0 ≤ 0</td><td>6</td><td>0</td><td>10</td><td>-4</td></tr><tr><td>17</td><td><b>x<sub>1</sub></b></td><td>-12 ≤ 0</td><td>7</td><td>0</td><td>10</td><td>-3</td></tr><tr><td>18</td><td><b>x<sub>3</sub></b></td><td>-7 ≤ 0</td><td>7</td><td>0</td><td>11</td><td>-4</td></tr><tr><td>19</td><td><b>x<sub>1</sub></b></td><td>0 ≤ 0</td><td>8</td><td>0</td><td>11</td><td>-3</td></tr><tr><td>20</td><td><b>x<sub>3</sub></b></td><td>-14 ≤ 0</td><td>8</td><td>0</td><td>12</td><td>-4</td></tr><tr><td>21</td><td><b>x<sub>3</sub></b></td><td>0 ≤ 0</td><td>8</td><td>0</td><td>13</td><td>-5</td></tr><tr><td>22</td><td><b>x<sub>1</sub></b></td><td>-9 ≤ 0</td><td>9</td><td>0</td><td>13</td><td>-4</td></tr><tr><td>23</td><td><b>x<sub>3</sub></b></td><td>-7 ≤ 0</td><td>9</td><td>0</td><td>14</td><td>-5</td></tr><tr><td>24</td><td><b>x<sub>2</sub></b></td><td>-9 ≤ 0</td><td>9</td><td>1</td><td>14</td><td>-4</td></tr><tr><td>25</td><td><b>x<sub>3</sub></b></td><td>-20 ≤ 0</td><td>9</td><td>1</td><td>15</td><td>-5</td></tr><tr><td>26</td><td><b>x<sub>3</sub></b></td><td>-6 ≤ 0</td><td>9</td><td>1</td><td>16</td><td>-6</td></tr><tr><td>27</td><td><b>x<sub>2</sub></b></td><td>-10 ≤ 0</td><td>9</td><td>2</td><td>16</td><td>-5</td></tr><tr><td>28</td><td><b>x<sub>3</sub></b></td><td>-19 ≤ 0</td><td>9</td><td>2</td><td>17</td><td>-6</td></tr><tr><td>29</td><td><b>x<sub>3</sub></b></td><td>-5 ≤ 0</td><td>9</td><td>2</td><td>18</td><td>-7</td></tr><tr><td>30</td><td><b>x<sub>2</sub></b></td><td>-11 ≤ 0</td><td>9</td><td>3</td><td>18</td><td>-6</td></tr><tr><td>31</td><td><b>x<sub>3</sub></b></td><td>-18 ≤ 0</td><td>9</td><td>3</td><td>19</td><td>-7</td></tr><tr><td>32</td><td><b>x<sub>3</sub></b></td><td>-4 ≤ 0</td><td>9</td><td>3</td><td>20</td><td>-8</td></tr><tr><td>33</td><td><b>x<sub>1</sub></b></td><td>0 ≤ 0</td><td>10</td><td>3</td><td>20</td><td>-7</td></tr><tr><td>34</td><td><b>x<sub>3</sub></b></td><td>-11 ≤ 0</td><td>10</td><td>3</td><td>21</td><td>-8</td></tr></tbody></table></div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 4：由最终 α = (10, 3, 21)<sup>T</sup>，b = −8 还原权重 w 与超平面</div>
+            <div class="math-block">
+              w = α<sub>1</sub>y<sub>1</sub>x<sub>1</sub> + α<sub>2</sub>y<sub>2</sub>x<sub>2</sub> + α<sub>3</sub>y<sub>3</sub>x<sub>3</sub><br>
+              &nbsp;&nbsp;= 10 × (+1) × (4, 4) + 3 × (+1) × (4, 6) + 21 × (−1) × (2, 3)<br>
+              &nbsp;&nbsp;= (40, 40) + (12, 18) − (42, 63)<br>
+              &nbsp;&nbsp;= (40 + 12 − 42, 40 + 18 − 63) = <b>(10, −5)<sup>T</sup></b>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <b>最终结论：</b>分离超平面为 <b>10x<sub>1</sub> − 5x<sub>2</sub> − 8 = 0</b>，模型为 <b>f(x) = sign(10x<sub>1</sub> − 5x<sub>2</sub> − 8)</b>（和原始算法结果完全一致！）。
+          </div>
+
+          <details class="mini-details">
+            <summary>顺便看一眼课件 7 步对偶原例（闭卷手算最典型）：x₁=(3,3), x₂=(4,3), x₃=(1,1)</summary>
+            <div>
+              <p style="margin:0 0 8px">Gram 矩阵 G = [[18, 21, 6], [21, 25, 7], [6, 7, 2]]，7 步收敛得 <b>α = (2, 0, 5), b = −3</b> → 还原 w = 2(3,3) − 5(1,1) = <b>(1, 1)</b>：</p>
+              <div class='tbl-wrap'><table class='std-tbl'><thead><tr><th>轮次</th><th>误分类点</th><th>判别值 y<sub>i</sub>(∑α<sub>j</sub>y<sub>j</sub>G<sub>ji</sub>+b)</th><th>α<sub>1</sub></th><th>α<sub>2</sub></th><th>α<sub>3</sub></th><th>b</th></tr></thead><tbody><tr><td>0（初始）</td><td>—</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td><b>x<sub>1</sub></b></td><td>0 ≤ 0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>2</td><td><b>x<sub>3</sub></b></td><td>-7 ≤ 0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>3</td><td><b>x<sub>3</sub></b></td><td>-4 ≤ 0</td><td>1</td><td>0</td><td>2</td><td>-1</td></tr><tr><td>4</td><td><b>x<sub>3</sub></b></td><td>-1 ≤ 0</td><td>1</td><td>0</td><td>3</td><td>-2</td></tr><tr><td>5</td><td><b>x<sub>1</sub></b></td><td>-2 ≤ 0</td><td>2</td><td>0</td><td>3</td><td>-1</td></tr><tr><td>6</td><td><b>x<sub>3</sub></b></td><td>-5 ≤ 0</td><td>2</td><td>0</td><td>4</td><td>-2</td></tr><tr><td>7</td><td><b>x<sub>3</sub></b></td><td>-2 ≤ 0</td><td>2</td><td>0</td><td>5</td><td>-3</td></tr></tbody></table></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Q6 -->
+      <section class="q-card" id="q6">
+        <div class="q-header">
+          <h2 class="q-title">题 6 · 使用 ID3 算法生成决策树（作业 5-1 · 第 1 题）</h2>
+          <span class="badge">学习通作业 5-1 · 原题一字不改</span>
+        </div>
+
+        <div class="orig-box">
+          <div class="box-label">原题</div>
+          1. 仿照例题，使用 ID3 算法生成决策树
+          <div class='tbl-wrap'><table class='std-tbl'><thead><tr><th>编号</th><th>色泽 (A<sub>1</sub>)</th><th>根蒂 (A<sub>2</sub>)</th><th>敲声 (A<sub>3</sub>)</th><th>纹理 (A<sub>4</sub>)</th><th>脐部 (A<sub>5</sub>)</th><th>触感 (A<sub>6</sub>)</th><th>好瓜</th></tr></thead><tbody><tr><td>4</td><td>青绿</td><td>蜷缩</td><td>沉闷</td><td>清晰</td><td>凹陷</td><td>硬滑</td><td class='tag-yes'>是</td></tr><tr><td>5</td><td>浅白</td><td>蜷缩</td><td>浊响</td><td>清晰</td><td>凹陷</td><td>硬滑</td><td class='tag-yes'>是</td></tr><tr><td>8</td><td>乌黑</td><td>稍蜷</td><td>浊响</td><td>清晰</td><td>稍凹</td><td>硬滑</td><td class='tag-yes'>是</td></tr><tr><td>9</td><td>乌黑</td><td>稍蜷</td><td>沉闷</td><td>稍糊</td><td>稍凹</td><td>硬滑</td><td class='tag-no'>否</td></tr><tr><td>11</td><td>浅白</td><td>硬挺</td><td>清脆</td><td>模糊</td><td>平坦</td><td>硬滑</td><td class='tag-no'>否</td></tr><tr><td>12</td><td>浅白</td><td>蜷缩</td><td>浊响</td><td>模糊</td><td>平坦</td><td>软粘</td><td class='tag-no'>否</td></tr><tr><td>13</td><td>青绿</td><td>稍蜷</td><td>浊响</td><td>稍糊</td><td>凹陷</td><td>硬滑</td><td class='tag-no'>否</td></tr></tbody></table></div>
+        </div>
+
+        <div class="guide-box">
+          <div class="box-label">零基础通关攻略（ID3 = 算总混乱度 − 按特征分组后的平均混乱度，选减得最多的！）</div>
+          <ol>
+            <li><b>先背 3 个“混乱度（熵）”速算值，考场少按一半计算器</b>：
+              <ul>
+                <li>全一样（纯的，如 3好0坏、0好2坏）：<b>H = 0</b>；</li>
+                <li>一半一半（如 1好1坏、2好2坏、3好3坏）：<b>H = 1</b>；</li>
+                <li>1 比 2（如 1好2坏 或 2好1坏）：<b>H = −(1/3)log₂(1/3) − (2/3)log₂(2/3) ≈ 0.9183</b>！</li>
+              </ul>
+            </li>
+            <li><b>第 1 步</b>：算整张表的经验熵 H(D)（7 条里 3 好 4 坏）。</li>
+            <li><b>第 2 步</b>：逐个特征计算<b>信息增益 g(D, A<sub>i</sub>) = H(D) − H(D | A<sub>i</sub>)</b>（把每组的熵按“该组条数 ÷ 7”加权求和，再用 H(D) 去减）。</li>
+            <li><b>第 3 步</b>：挑 <b>g(D, A<sub>i</sub>) 最大</b>的特征当根节点画树！分完后检查每个叶子是不是纯的（全好或全坏），全纯就结束；不纯就对那个不纯的小组重复第 1~3 步！</li>
+          </ol>
+        </div>
+
+        <div class="sol-box">
+          <div class="box-label">详细解答（6 个特征逐条展开，不跳步）</div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 1：计算总数据集 D 的经验熵 H(D)</div>
+            共 7 条样本：好瓜 3 条（#4, #5, #8），坏瓜 4 条（#9, #11, #12, #13）。
+            <div class="math-block">
+              H(D) = −<span class='frac'><span>3</span><span>7</span></span>log<sub>2</sub><span class='frac'><span>3</span><span>7</span></span> − <span class='frac'><span>4</span><span>7</span></span>log<sub>2</sub><span class='frac'><span>4</span><span>7</span></span> ≈ <b>0.9852</b>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 2：逐一计算 6 个特征的信息增益 g(D, A<sub>i</sub>)</div>
+
+            <p><b>① A<sub>1</sub>（色泽）</b>：青绿 2 条(1好1坏→H=1)、浅白 3 条(1好2坏→H≈0.9183)、乌黑 2 条(1好1坏→H=1)</p>
+            <div class="math-block">
+              H(D|A<sub>1</sub>) = <span class='frac'><span>2</span><span>7</span></span>×1 + <span class='frac'><span>3</span><span>7</span></span>×0.9183 + <span class='frac'><span>2</span><span>7</span></span>×1 ≈ 0.9650<br>
+              g(D, A<sub>1</sub>) = 0.9852 − 0.9650 = <b>0.0202</b>
+            </div>
+
+            <p><b>② A<sub>2</sub>（根蒂）</b>：蜷缩 3 条(2好1坏→H≈0.9183)、稍蜷 3 条(1好2坏→H≈0.9183)、硬挺 1 条(0好1坏→纯, H=0)</p>
+            <div class="math-block">
+              H(D|A<sub>2</sub>) = <span class='frac'><span>3</span><span>7</span></span>×0.9183 + <span class='frac'><span>3</span><span>7</span></span>×0.9183 + <span class='frac'><span>1</span><span>7</span></span>×0 ≈ 0.7871<br>
+              g(D, A<sub>2</sub>) = 0.9852 − 0.7871 = <b>0.1981</b>
+            </div>
+
+            <p><b>③ A<sub>3</sub>（敲声）</b>：沉闷 2 条(1好1坏→H=1)、浊响 4 条(2好2坏→H=1)、清脆 1 条(0好1坏→纯, H=0)</p>
+            <div class="math-block">
+              H(D|A<sub>3</sub>) = <span class='frac'><span>2</span><span>7</span></span>×1 + <span class='frac'><span>4</span><span>7</span></span>×1 + <span class='frac'><span>1</span><span>7</span></span>×0 = <span class='frac'><span>6</span><span>7</span></span> ≈ 0.8571<br>
+              g(D, A<sub>3</sub>) = 0.9852 − 0.8571 = <b>0.1281</b>
+            </div>
+
+            <p><b>④ A<sub>4</sub>（纹理）★</b>：清晰 3 条(3好0坏→纯, H=0)、稍糊 2 条(0好2坏→纯, H=0)、模糊 2 条(0好2坏→纯, H=0)</p>
+            <div class="math-block">
+              H(D|A<sub>4</sub>) = <span class='frac'><span>3</span><span>7</span></span>×0 + <span class='frac'><span>2</span><span>7</span></span>×0 + <span class='frac'><span>2</span><span>7</span></span>×0 = <b>0</b><br>
+              g(D, A<sub>4</sub>) = 0.9852 − 0 = <b>0.9852（最大！）</b>
+            </div>
+
+            <p><b>⑤ A<sub>5</sub>（脐部）</b>：凹陷 3 条(2好1坏→H≈0.9183)、稍凹 2 条(1好1坏→H=1)、平坦 2 条(0好2坏→纯, H=0)</p>
+            <div class="math-block">
+              H(D|A<sub>5</sub>) = <span class='frac'><span>3</span><span>7</span></span>×0.9183 + <span class='frac'><span>2</span><span>7</span></span>×1 + <span class='frac'><span>2</span><span>7</span></span>×0 ≈ 0.6793<br>
+              g(D, A<sub>5</sub>) = 0.9852 − 0.6793 = <b>0.3060</b>
+            </div>
+
+            <p><b>⑥ A<sub>6</sub>（触感）</b>：硬滑 6 条(3好3坏→H=1)、软粘 1 条(0好1坏→纯, H=0)</p>
+            <div class="math-block">
+              H(D|A<sub>6</sub>) = <span class='frac'><span>6</span><span>7</span></span>×1 + <span class='frac'><span>1</span><span>7</span></span>×0 = <span class='frac'><span>6</span><span>7</span></span> ≈ 0.8571<br>
+              g(D, A<sub>6</sub>) = 0.9852 − 0.8571 = <b>0.1281</b>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 3：选最大增益并画出最终 ID3 决策树</div>
+            比较 6 个特征：g(D, A<sub>4</sub>) = <b>0.9852</b> 最大，选择 <b>纹理</b> 为根节点。分出的 3 个分支样本全部纯净，直接生成叶节点，建树结束！
+            <div class="svg-wrap">
+              <svg viewBox="0 0 320 150" width="100%" style="max-width:320px">
+                <rect x="115" y="10" width="90" height="34" rx="8" fill="#2563eb"/>
+                <text x="160" y="32" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">纹理</text>
+                <line x1="135" y1="44" x2="55" y2="100" stroke="#64748b" stroke-width="2"/>
+                <line x1="160" y1="44" x2="160" y2="100" stroke="#64748b" stroke-width="2"/>
+                <line x1="185" y1="44" x2="265" y2="100" stroke="#64748b" stroke-width="2"/>
+                <text x="78" y="72" font-size="12.5" fill="currentColor">清晰</text>
+                <text x="166" y="75" font-size="12.5" fill="currentColor">稍糊</text>
+                <text x="234" y="72" font-size="12.5" fill="currentColor">模糊</text>
+                <rect x="20" y="100" width="70" height="32" rx="16" fill="#059669"/>
+                <text x="55" y="121" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="bold">好瓜</text>
+                <rect x="125" y="100" width="70" height="32" rx="16" fill="#dc2626"/>
+                <text x="160" y="121" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="bold">坏瓜</text>
+                <rect x="230" y="100" width="70" height="32" rx="16" fill="#dc2626"/>
+                <text x="265" y="121" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="bold">坏瓜</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Q7 -->
+      <section class="q-card" id="q7">
+        <div class="q-header">
+          <h2 class="q-title">题 7 · 使用 C4.5 算法生成决策树（作业 5-1 · 第 2 题）</h2>
+          <span class="badge">学习通作业 5-1 · 原题一字不改</span>
+        </div>
+
+        <div class="orig-box">
+          <div class="box-label">原题</div>
+          2. 仿照例题，使用 C4.5 算法生成决策树（数据表同题 6 的 7 条西瓜数据）
+        </div>
+
+        <div class="guide-box">
+          <div class="box-label">零基础通关攻略（C4.5 = ID3 算完再多做 1 步除法！）</div>
+          <ol>
+            <li><b>第 1 步</b>：先像 ID3 一样算出每个特征的信息增益 <b>g(D, A<sub>i</sub>)</b>（直接沿用题 6 的结果）。</li>
+            <li><b>第 2 步（算分母：特征自身的熵 H<sub>A</sub>(D)）</b>：<b>完全不看“好瓜/坏瓜”列！</b>只看这个特征把 7 条数据分成了几份、每份有几条。比如「色泽」分成 2条、3条、2条，那 H<sub>A1</sub>(D) 就是拿 (2/7, 3/7, 2/7) 算熵！</li>
+            <li><b>第 3 步（做除法）</b>：信息增益比 <b>g<sub>R</sub>(D, A<sub>i</sub>) = g(D, A<sub>i</sub>) ÷ H<sub>A<sub>i</sub></sub>(D)</b>，挑<b>最大</b>的当根节点画树！</li>
+          </ol>
+        </div>
+
+        <div class="sol-box">
+          <div class="box-label">详细解答（手把手不跳步）</div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 1：逐一计算 6 个特征的固有值（特征熵）H<sub>A<sub>i</sub></sub>(D)</div>
+            <div class="math-block">
+              ① 色泽 A<sub>1</sub>（分组条数 2, 3, 2）：H<sub>A1</sub>(D) = −<span class='frac'><span>2</span><span>7</span></span>log<sub>2</sub><span class='frac'><span>2</span><span>7</span></span> − <span class='frac'><span>3</span><span>7</span></span>log<sub>2</sub><span class='frac'><span>3</span><span>7</span></span> − <span class='frac'><span>2</span><span>7</span></span>log<sub>2</sub><span class='frac'><span>2</span><span>7</span></span> ≈ <b>1.5567</b><br>
+              ② 根蒂 A<sub>2</sub>（分组条数 3, 3, 1）：H<sub>A2</sub>(D) = −<span class='frac'><span>3</span><span>7</span></span>log<sub>2</sub><span class='frac'><span>3</span><span>7</span></span> − <span class='frac'><span>3</span><span>7</span></span>log<sub>2</sub><span class='frac'><span>3</span><span>7</span></span> − <span class='frac'><span>1</span><span>7</span></span>log<sub>2</sub><span class='frac'><span>1</span><span>7</span></span> ≈ <b>1.4488</b><br>
+              ③ 敲声 A<sub>3</sub>（分组条数 2, 4, 1）：H<sub>A3</sub>(D) = −<span class='frac'><span>2</span><span>7</span></span>log<sub>2</sub><span class='frac'><span>2</span><span>7</span></span> − <span class='frac'><span>4</span><span>7</span></span>log<sub>2</sub><span class='frac'><span>4</span><span>7</span></span> − <span class='frac'><span>1</span><span>7</span></span>log<sub>2</sub><span class='frac'><span>1</span><span>7</span></span> ≈ <b>1.3788</b><br>
+              ④ 纹理 A<sub>4</sub>（分组条数 3, 2, 2）：与 A<sub>1</sub> 分布完全一样 → H<sub>A4</sub>(D) ≈ <b>1.5567</b><br>
+              ⑤ 脐部 A<sub>5</sub>（分组条数 3, 2, 2）：与 A<sub>1</sub> 分布完全一样 → H<sub>A5</sub>(D) ≈ <b>1.5567</b><br>
+              ⑥ 触感 A<sub>6</sub>（分组条数 6, 1）：H<sub>A6</sub>(D) = −<span class='frac'><span>6</span><span>7</span></span>log<sub>2</sub><span class='frac'><span>6</span><span>7</span></span> − <span class='frac'><span>1</span><span>7</span></span>log<sub>2</sub><span class='frac'><span>1</span><span>7</span></span> ≈ <b>0.5917</b>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 2：做除法得信息增益比 g<sub>R</sub>(D, A<sub>i</sub>) = g(D, A<sub>i</sub>) / H<sub>A<sub>i</sub></sub>(D)</div>
+            <div class="math-block">
+              ① g<sub>R</sub>(D, A<sub>1</sub>) = <span class='frac'><span>0.0202</span><span>1.5567</span></span> ≈ <b>0.0130</b><br>
+              ② g<sub>R</sub>(D, A<sub>2</sub>) = <span class='frac'><span>0.1981</span><span>1.4488</span></span> ≈ <b>0.1367</b><br>
+              ③ g<sub>R</sub>(D, A<sub>3</sub>) = <span class='frac'><span>0.1281</span><span>1.3788</span></span> ≈ <b>0.0929</b><br>
+              ④ g<sub>R</sub>(D, A<sub>4</sub>) = <span class='frac'><span>0.9852</span><span>1.5567</span></span> ≈ <b>0.6329（最大！）</b><br>
+              ⑤ g<sub>R</sub>(D, A<sub>5</sub>) = <span class='frac'><span>0.3060</span><span>1.5567</span></span> ≈ <b>0.1965</b><br>
+              ⑥ g<sub>R</sub>(D, A<sub>6</sub>) = <span class='frac'><span>0.1281</span><span>0.5917</span></span> ≈ <b>0.2165</b>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <b>最终结论：</b>特征 A<sub>4</sub>（纹理）的信息增益比 <b>0.6329</b> 最大，选择 <b>纹理</b> 为根节点。划分后的 3 个分支（清晰→好瓜、稍糊→坏瓜、模糊→坏瓜）均已纯净，生成的 C4.5 决策树结构与题 6 的三叉树一致。
+          </div>
+        </div>
+      </section>
+
+      <!-- Q8 -->
+      <section class="q-card" id="q8">
+        <div class="q-header">
+          <h2 class="q-title">题 8 · 使用 CART 算法生成决策树（作业 5-1 · 第 3 题）</h2>
+          <span class="badge">学习通作业 5-1 · 原题一字不改</span>
+        </div>
+
+        <div class="orig-box">
+          <div class="box-label">原题</div>
+          3. 仿照例题，使用 CART 算法生成决策树（数据表同题 6 的 7 条西瓜数据）
+        </div>
+
+        <div class="guide-box">
+          <div class="box-label">零基础通关攻略（CART 最简单！不用算 log₂，只算 2p(1−p)，选最小的，画二叉树！）</div>
+          <ol>
+            <li><b>背一个超简单的二分类基尼公式</b>：如果一组里有 n 条数据，其中好瓜占 p，坏瓜占 (1−p)，那么 <b>Gini = 2 × p × (1 − p)</b>！（纯的组直接等于 <b>0</b>，一半一半直接等于 <b>0.5</b>！）</li>
+            <li><b>怎么切分？</b>对每个特征的每一个取值 a，把 7 条数据<b>一刀切两半</b>：
+              <ul>
+                <li>左边 D<sub>1</sub>：「等于 a」的样本；</li>
+                <li>右边 D<sub>2</sub>：「不等于 a」的其余样本。</li>
+              </ul>
+              然后按条数加权：<b>Gini(D, A=a) = (|D<sub>1</sub>|/7)·Gini(D<sub>1</sub>) + (|D<sub>2</sub>|/7)·Gini(D<sub>2</sub>)</b>。
+            </li>
+            <li><b>选哪个？</b>和 ID3/C4.5 相反！CART 要选基尼指数 <b>最小</b> 的切分点（0 最小，代表最纯！）。</li>
+            <li><b>画什么树？</b>CART 永远画 <b>二叉树</b>（节点写「特征 = 某值？」，左边「是」，右边「否」）。</li>
+          </ol>
+        </div>
+
+        <div class="warn-box">
+          <b>作业纠错提醒：</b>之前手写作业把 CART 画成了「纹理 → 清晰 / 稍糊 / 模糊」3 个分支，考场按 CART 标准必须画成下面的<b>二叉树（「纹理 = 清晰？」→ 是:好瓜 / 否:坏瓜）</b>，避免扣过程分！
+        </div>
+
+        <div class="sol-box">
+          <div class="box-label">详细解答（逐特征展开基尼指数算式）</div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 1：计算各特征每个切分点的基尼指数 Gini(D, A<sub>i</sub> = a)</div>
+
+            <p><b>① A<sub>1</sub>（色泽）</b>：</p>
+            <div class="math-block">
+              • 色泽=青绿：D<sub>1</sub>(2条:1好1坏), D<sub>2</sub>(5条:2好3坏) → <span class='frac'><span>2</span><span>7</span></span>×(2×<span class='frac'><span>1</span><span>2</span></span>×<span class='frac'><span>1</span><span>2</span></span>) + <span class='frac'><span>5</span><span>7</span></span>×(2×<span class='frac'><span>2</span><span>5</span></span>×<span class='frac'><span>3</span><span>5</span></span>) = <span class='frac'><span>17</span><span>35</span></span> ≈ <b>0.4857</b><br>
+              • 色泽=浅白：D<sub>1</sub>(3条:1好2坏), D<sub>2</sub>(4条:2好2坏) → <span class='frac'><span>3</span><span>7</span></span>×(2×<span class='frac'><span>1</span><span>3</span></span>×<span class='frac'><span>2</span><span>3</span></span>) + <span class='frac'><span>4</span><span>7</span></span>×(2×<span class='frac'><span>2</span><span>4</span></span>×<span class='frac'><span>2</span><span>4</span></span>) = <span class='frac'><span>10</span><span>21</span></span> ≈ <b>0.4762</b><br>
+              • 色泽=乌黑：D<sub>1</sub>(2条:1好1坏), D<sub>2</sub>(5条:2好3坏) → 同青绿 ≈ <b>0.4857</b>
+            </div>
+
+            <p><b>② A<sub>2</sub>（根蒂）</b>：</p>
+            <div class="math-block">
+              • 根蒂=蜷缩：D<sub>1</sub>(3条:2好1坏), D<sub>2</sub>(4条:1好3坏) → <span class='frac'><span>3</span><span>7</span></span>×(2×<span class='frac'><span>2</span><span>3</span></span>×<span class='frac'><span>1</span><span>3</span></span>) + <span class='frac'><span>4</span><span>7</span></span>×(2×<span class='frac'><span>1</span><span>4</span></span>×<span class='frac'><span>3</span><span>4</span></span>) ≈ <b>0.4048</b><br>
+              • 根蒂=稍蜷：D<sub>1</sub>(3条:1好2坏), D<sub>2</sub>(4条:2好2坏) → ≈ <b>0.4762</b><br>
+              • 根蒂=硬挺：D<sub>1</sub>(1条:0好1坏→0), D<sub>2</sub>(6条:3好3坏→0.5) → <span class='frac'><span>1</span><span>7</span></span>×0 + <span class='frac'><span>6</span><span>7</span></span>×0.5 = <span class='frac'><span>3</span><span>7</span></span> ≈ <b>0.4286</b>
+            </div>
+
+            <p><b>③ A<sub>3</sub>（敲声）</b>：</p>
+            <div class="math-block">
+              • 敲声=沉闷：D<sub>1</sub>(2条:1好1坏), D<sub>2</sub>(5条:2好3坏) → ≈ <b>0.4857</b><br>
+              • 敲声=浊响：D<sub>1</sub>(4条:2好2坏), D<sub>2</sub>(3条:1好2坏) → ≈ <b>0.4762</b><br>
+              • 敲声=清脆：D<sub>1</sub>(1条:0好1坏→0), D<sub>2</sub>(6条:3好3坏→0.5) → ≈ <b>0.4286</b>
+            </div>
+
+            <p><b>④ A<sub>4</sub>（纹理）★</b>：</p>
+            <div class="math-block">
+              • <b>纹理 = 清晰</b>：D<sub>1</sub>(3条: 3好0坏 → 纯, Gini=0)，D<sub>2</sub>(4条: 0好4坏 → 纯, Gini=0)<br>
+              &nbsp;&nbsp;Gini(D, 纹理=清晰) = <span class='frac'><span>3</span><span>7</span></span>×0 + <span class='frac'><span>4</span><span>7</span></span>×0 = <b>0（最小！）</b><br>
+              • 纹理=稍糊：D<sub>1</sub>(2条:0好2坏→0), D<sub>2</sub>(5条:3好2坏) → <span class='frac'><span>5</span><span>7</span></span>×(2×<span class='frac'><span>3</span><span>5</span></span>×<span class='frac'><span>2</span><span>5</span></span>) = <span class='frac'><span>12</span><span>35</span></span> ≈ <b>0.3429</b><br>
+              • 纹理=模糊：同稍糊 ≈ <b>0.3429</b>
+            </div>
+
+            <p><b>⑤ A<sub>5</sub>（脐部）</b>：凹陷 ≈ <b>0.4048</b>，稍凹 ≈ <b>0.4857</b>，平坦 ≈ <b>0.3429</b>。</p>
+            <p><b>⑥ A<sub>6</sub>（触感）</b>：只有 2 个取值（硬滑 / 软粘），二切结果一样 → <span class='frac'><span>6</span><span>7</span></span>×0.5 + <span class='frac'><span>1</span><span>7</span></span>×0 = <span class='frac'><span>3</span><span>7</span></span> ≈ <b>0.4286</b>。</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-head">步骤 2：选择最小基尼指数切分点，画出 CART 二叉树</div>
+            <b>Gini(D, 纹理 = 清晰) = 0</b> 最小！按「纹理 = 清晰？」二分后，左右两半全纯，直接结束！
+            <div class="svg-wrap">
+              <svg viewBox="0 0 320 150" width="100%" style="max-width:320px">
+                <rect x="95" y="10" width="130" height="34" rx="8" fill="#d97706"/>
+                <text x="160" y="32" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">纹理 = 清晰？</text>
+                <line x1="130" y1="44" x2="80" y2="100" stroke="#64748b" stroke-width="2"/>
+                <line x1="190" y1="44" x2="240" y2="100" stroke="#64748b" stroke-width="2"/>
+                <text x="86" y="75" font-size="13" fill="currentColor" font-weight="bold">是</text>
+                <text x="222" y="75" font-size="13" fill="currentColor" font-weight="bold">否</text>
+                <rect x="45" y="100" width="70" height="32" rx="16" fill="#059669"/>
+                <text x="80" y="121" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="bold">好瓜</text>
+                <rect x="205" y="100" width="70" height="32" rx="16" fill="#dc2626"/>
+                <text x="240" y="121" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="bold">坏瓜</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PART 2: CODE COMPLETION ==================== -->
+      <h1 class="part-heading">二、代码补全题（一整段 5 空 · 默认直接背，可切默写）</h1>
+      <div id="code-list"></div>
+
+      <!-- ==================== PART 3: CHEAT SHEET ==================== -->
+      <h1 class="part-heading" id="cheat-sheet">三、考前 5 分钟速背卡</h1>
+      <section class="q-card">
+        <h3 style="margin-top:0">1. 手算决策树高频 log₂ 与二元熵速查（背熟秒算）</h3>
         <div class="tbl-wrap">
-          <table class="dt-tbl">
-            <thead><tr><th>编号</th><th>A₁ 色泽</th><th>A₂ 根蒂</th><th>A₃ 敲声</th><th>A₄ 纹理</th><th>A₅ 脐部</th><th>A₆ 触感</th><th>好瓜 (Y)</th></tr></thead>
+          <table class="std-tbl">
+            <thead><tr><th>常用对数</th><th>近似值</th><th>常用二元熵 H(p, 1−p)</th><th>近似值</th></tr></thead>
             <tbody>
-              <tr><td>4</td><td>青绿</td><td>蜷缩</td><td>沉闷</td><td>清晰</td><td>凹陷</td><td>硬滑</td><td><b>是</b></td></tr>
-              <tr><td>5</td><td>浅白</td><td>蜷缩</td><td>浊响</td><td>清晰</td><td>凹陷</td><td>硬滑</td><td><b>是</b></td></tr>
-              <tr><td>8</td><td>乌黑</td><td>稍蜷</td><td>浊响</td><td>清晰</td><td>稍凹</td><td>硬滑</td><td><b>是</b></td></tr>
-              <tr><td>9</td><td>乌黑</td><td>稍蜷</td><td>沉闷</td><td>稍糊</td><td>稍凹</td><td>硬滑</td><td>否</td></tr>
-              <tr><td>11</td><td>浅白</td><td>硬挺</td><td>清脆</td><td>模糊</td><td>平坦</td><td>硬滑</td><td>否</td></tr>
-              <tr><td>12</td><td>浅白</td><td>蜷缩</td><td>浊响</td><td>模糊</td><td>平坦</td><td>软粘</td><td>否</td></tr>
-              <tr><td>13</td><td>青绿</td><td>稍蜷</td><td>浊响</td><td>稍糊</td><td>凹陷</td><td>硬滑</td><td>否</td></tr>
+              <tr><td>log<sub>2</sub> 2</td><td><b>1.000</b></td><td>H(0, 1)（全纯）</td><td><b>0.000</b></td></tr>
+              <tr><td>log<sub>2</sub> 3</td><td><b>1.585</b></td><td>H(1/2, 1/2)（一半一半）</td><td><b>1.000</b></td></tr>
+              <tr><td>log<sub>2</sub> 5</td><td><b>2.322</b></td><td>H(1/3, 2/3)</td><td><b>0.9183</b></td></tr>
+              <tr><td>log<sub>2</sub> 7</td><td><b>2.807</b></td><td>H(1/4, 3/4)</td><td><b>0.8113</b></td></tr>
+              <tr><td>换底公式</td><td><code>log₂x = ln(x)/ln(2)</code></td><td>H(3/7, 4/7)</td><td><b>0.9852</b></td></tr>
             </tbody>
           </table>
         </div>
 
-        <div class="formula-box">
-          <div class="f-title">三大算法判定准则一屏对照</div>
-          <ul style="margin:4px 0 0;padding-left:20px;font-size:13.5px">
-            <li><b>ID3（选信息增益最大）</b>：H(D) = −∑ p<sub>k</sub> log₂ p<sub>k</sub>，&nbsp; H(D|A) = ∑ (|D<sub>i</sub>|/|D|) H(D<sub>i</sub>)，&nbsp; <b>g(D, A) = H(D) − H(D|A)</b>。</li>
-            <li><b>C4.5（选信息增益比最大）</b>：特征熵 H<sub>A</sub>(D) = −∑ (|D<sub>i</sub>|/|D|) log₂(|D<sub>i</sub>|/|D|)，&nbsp; <b>g<sub>R</sub>(D, A) = g(D, A) / H<sub>A</sub>(D)</b>。</li>
-            <li><b>CART（选基尼指数最小）</b>：对二分类，Gini(D) = 1 − p² − (1−p)² = <b>2p(1−p)</b>；按特征取值二分为 D₁(A=a) 与 D₂(A≠a)：<b>Gini(D, A=a) = (|D₁|/|D|)Gini(D₁) + (|D₂|/|D|)Gini(D₂)</b>。</li>
-          </ul>
+        <h3 style="margin-top:20px">2. sklearn 万能 6 步口诀（代码填空 90% 从这出）</h3>
+        <div class="guide-box" style="margin-bottom:0">
+          <ol>
+            <li><b>划分数据集</b>：<code>X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)</code>（分层抽样加 <code>stratify=y</code>）</li>
+            <li><b>特征标准化</b>：<code>scaler = StandardScaler()</code> → 训练集 <code>scaler.fit_transform(X_train)</code> → 测试集<b>只用</b> <code>scaler.transform(X_test)</code></li>
+            <li><b>哪些模型要标准化？</b>算距离/内积/梯度/正则的都要（<b>KNN、SVM、线性/岭/逻辑回归、感知机、KMeans、PCA</b>）；<b>决策树、随机森林、朴素贝叶斯</b>不需要！</li>
+            <li><b>建模型</b>：<code>KNeighborsClassifier</code> / <code>GaussianNB</code> / <code>Perceptron</code> / <code>DecisionTreeClassifier</code> / <code>Ridge</code> / <code>LogisticRegression</code> / <code>SVC</code></li>
+            <li><b>训练 + 预测</b>：<code>model.fit(X_train, y_train)</code> → <code>y_pred = model.predict(X_test)</code></li>
+            <li><b>评估</b>：分类用 <code>accuracy_score(y_test, y_pred)</code> 或 <code>model.score(X_test, y_test)</code>；回归用 <code>mean_squared_error(y_test, y_pred)</code>！</li>
+          </ol>
         </div>
+      </section>
+    </div>
+  </div>
 
-        <div class="step-list">
-          <details class="step">
-            <summary>第 1 题（ID3）& 第 2 题（C4.5）：经验熵、信息增益与信息增益比全表</summary>
-            <div class="step-body">
-              <p><b>① 先算数据集经验熵 H(D)（3 个好瓜、4 个坏瓜）：</b></p>
-              <div class="math-line">H(D) = −(3/7)log₂(3/7) − (4/7)log₂(4/7) ≈ <b>0.9852</b></div>
-              <p><b>② 逐一计算 6 个特征的 ID3 信息增益与 C4.5 信息增益比：</b></p>
-              <div class="tbl-wrap">
-                <table class="dt-tbl">
-                  <thead><tr><th>特征</th><th>分组分布 (是/否)</th><th>条件熵 H(D|A)</th><th>ID3 信息增益 g(D,A)</th><th>特征熵 H<sub>A</sub>(D)</th><th>C4.5 增益比 g<sub>R</sub>(D,A)</th></tr></thead>
-                  <tbody>
-                    <tr><td>A₁ 色泽</td><td>青绿(1,1) 浅白(1,2) 乌黑(1,1)</td><td>0.9650</td><td>0.0202</td><td>1.5567</td><td>0.0130</td></tr>
-                    <tr><td>A₂ 根蒂</td><td>蜷缩(2,1) 稍蜷(1,2) 硬挺(0,1)</td><td>0.7871</td><td>0.1981</td><td>1.4488</td><td>0.1367</td></tr>
-                    <tr><td>A₃ 敲声</td><td>沉闷(1,1) 浊响(2,2) 清脆(0,1)</td><td>0.8571</td><td>0.1281</td><td>1.3788</td><td>0.0929</td></tr>
-                    <tr class="hl-row"><td>★ A₄ 纹理</td><td>清晰(3,0) 稍糊(0,2) 模糊(0,2)</td><td>0.0000</td><td>0.9852（最大）</td><td>1.5567</td><td>0.6329（最大）</td></tr>
-                    <tr><td>A₅ 脐部</td><td>凹陷(2,1) 稍凹(1,1) 平坦(0,2)</td><td>0.6793</td><td>0.3060</td><td>1.5567</td><td>0.1965</td></tr>
-                    <tr><td>A₆ 触感</td><td>硬滑(3,3) 软粘(0,1)</td><td>0.8571</td><td>0.1281</td><td>0.5917</td><td>0.2165</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="ok-box"><b>结论：</b>ID3 与 C4.5 均选择 <b>A₄（纹理）</b> 为根节点；划分后三个子集（清晰=3好0坏、稍糊=0好2坏、模糊=0好2坏）均已完全纯净，直接作为叶节点停止分裂！</div>
-            </div>
-          </details>
-
-          <details class="step">
-            <summary>第 3 题（CART）：全部 17 个切分点基尼指数 + 二叉树画法纠正</summary>
-            <div class="step-body">
-              <div class="tbl-wrap">
-                <table class="dt-tbl">
-                  <thead><tr><th>特征</th><th>切分条件 (A=a)</th><th>D₁ (是,否)</th><th>D₂ (是,否)</th><th>Gini(D, A=a)</th></tr></thead>
-                  <tbody>
-                    <tr><td>A₁ 色泽</td><td>青绿 / 浅白 / 乌黑</td><td>(1,1) / (1,2) / (1,1)</td><td>(2,3) / (2,2) / (2,3)</td><td>0.4857 / 0.4762 / 0.4857</td></tr>
-                    <tr><td>A₂ 根蒂</td><td>蜷缩 / 稍蜷 / 硬挺</td><td>(2,1) / (1,2) / (0,1)</td><td>(1,3) / (2,2) / (3,3)</td><td>0.4048 / 0.4762 / 0.4286</td></tr>
-                    <tr><td>A₃ 敲声</td><td>沉闷 / 浊响 / 清脆</td><td>(1,1) / (2,2) / (0,1)</td><td>(2,3) / (1,2) / (3,3)</td><td>0.4857 / 0.4762 / 0.4286</td></tr>
-                    <tr class="hl-row"><td>★ A₄ 纹理</td><td>纹理 = 清晰</td><td>(3, 0) 纯！</td><td>(0, 4) 纯！</td><td>0.0000（最小！）</td></tr>
-                    <tr><td>A₄ 纹理</td><td>稍糊 / 模糊</td><td>(0,2) / (0,2)</td><td>(3,2) / (3,2)</td><td>0.3429 / 0.3429</td></tr>
-                    <tr><td>A₅ 脐部</td><td>凹陷 / 稍凹 / 平坦</td><td>(2,1) / (1,1) / (0,2)</td><td>(1,3) / (2,3) / (3,2)</td><td>0.4048 / 0.4857 / 0.3429</td></tr>
-                    <tr><td>A₆ 触感</td><td>硬滑 / 软粘</td><td>(3,3) / (0,1)</td><td>(0,1) / (3,3)</td><td>0.4286 / 0.4286</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="warn-box">
-                <b>必看画图纠错：</b>作业手写把 CART 画成了 3 个分支，考场画 CART 务必画成<strong>严格二叉树</strong>（如下右图所示）：根节点写「纹理 = 清晰？」，「是」分支直接判为好瓜，「否」分支包含其余 4 个样本（全为坏瓜），直接判为坏瓜！
-              </div>
-              <div class="svg-row">
-                <div class="svg-box">
-                  <h4>ID3 / C4.5（多叉树）</h4>
-                  <svg viewBox="0 0 300 150" width="100%" style="max-width:300px">
-                    <rect x="110" y="10" width="80" height="32" rx="8" fill="#2563eb"/>
-                    <text x="150" y="31" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">纹理</text>
-                    <line x1="130" y1="42" x2="50" y2="100" stroke="#64748b" stroke-width="2"/>
-                    <line x1="150" y1="42" x2="150" y2="100" stroke="#64748b" stroke-width="2"/>
-                    <line x1="170" y1="42" x2="250" y2="100" stroke="#64748b" stroke-width="2"/>
-                    <text x="72" y="72" font-size="12" fill="currentColor">清晰</text>
-                    <text x="156" y="75" font-size="12" fill="currentColor">稍糊</text>
-                    <text x="220" y="72" font-size="12" fill="currentColor">模糊</text>
-                    <rect x="18" y="100" width="64" height="30" rx="15" fill="#059669"/>
-                    <text x="50" y="120" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">好瓜</text>
-                    <rect x="118" y="100" width="64" height="30" rx="15" fill="#dc2626"/>
-                    <text x="150" y="120" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">坏瓜</text>
-                    <rect x="218" y="100" width="64" height="30" rx="15" fill="#dc2626"/>
-                    <text x="250" y="120" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">坏瓜</text>
-                  </svg>
-                </div>
-                <div class="svg-box">
-                  <h4>CART（严格二叉树 ✓）</h4>
-                  <svg viewBox="0 0 300 150" width="100%" style="max-width:300px">
-                    <rect x="90" y="10" width="120" height="32" rx="8" fill="#d97706"/>
-                    <text x="150" y="31" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="bold">纹理 = 清晰？</text>
-                    <line x1="125" y1="42" x2="75" y2="100" stroke="#64748b" stroke-width="2"/>
-                    <line x1="175" y1="42" x2="225" y2="100" stroke="#64748b" stroke-width="2"/>
-                    <text x="82" y="74" font-size="12" fill="currentColor">是</text>
-                    <text x="208" y="74" font-size="12" fill="currentColor">否</text>
-                    <rect x="43" y="100" width="64" height="30" rx="15" fill="#059669"/>
-                    <text x="75" y="120" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">好瓜</text>
-                    <rect x="193" y="100" width="64" height="30" rx="15" fill="#dc2626"/>
-                    <text x="225" y="120" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">坏瓜</text>
-                  </svg>
-                </div>
-              </div>
-            </div>
-          </details>
-
-          <details class="step">
-            <summary>防考场加难：如果第一层切分后子集还不纯，怎么递归建第 2 层？（6 样本速通演示）</summary>
-            <div class="step-body">
-              <p>假设有 6 条样本：<code>(晴,高,否), (晴,高,否), (晴,正常,是), (阴,高,是), (阴,正常,是), (雨,正常,否)</code>（3 是 3 否，H(D)=1.0000）。</p>
-              <ol style="margin:6px 0;padding-left:20px;font-size:13.5px">
-                <li><b>第 1 层（在全集 D 上选特征）</b>：g(D, 天气) = <b>0.5409</b> &gt; g(D, 湿度) = 0.0817 → 选<b>「天气」</b>为根。</li>
-                <li><b>检查各分支纯度</b>：「阴」全是「是」（停）；「雨」全是「否」（停）；<b>「晴」含 1 是 2 否（不纯，继续递归！）</b>。</li>
-                <li><b>第 2 层（只在子集 D<sub>晴</sub> 上算！）</b>：令 D' = D<sub>晴</sub>（共 3 条，H(D')=0.9183），从<b>剩余未使用特征</b>中只剩「湿度」：高→2 否（纯），正常→1 是（纯），g(D', 湿度) = 0.9183 → 建第 2 层节点「湿度」，全部分裂完毕！</li>
-              </ol>
-              <div class="ok-box"><b>核心口诀：</b>算第 2 层时，<strong>分母一律换成当前子集样本数 |D'|</strong>，并且<strong>去掉父节点已经用过的特征</strong>（ID3/C4.5 离散特征不重复用）。</div>
-            </div>
-          </details>
-        </div>
-      </article>
-    </section>
-
-    <!-- ==================== TAB 2: CODE COMPLETION ==================== -->
-    <section id="tab-code" class="section">
-      <div class="card" style="padding:14px 18px;margin-bottom:16px">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-          <div style="font-size:14px">
-            <b>实战说明：</b>共 <b>8 套 × 5 空 = 40 空</b>，完全模拟考场「一整段 sklearn 流程 5 空填空」。填完点击「批改本题」即刻判分与看防坑解析。
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <label style="font-size:13px;display:flex;align-items:center;gap:5px;cursor:pointer">
-              <input type="checkbox" id="toggle-wb" checked> 显示词库提示（盲填可取消勾选）
-            </label>
-            <button class="btn sm" id="reset-all-code">清空全部代码填空</button>
-          </div>
-        </div>
-      </div>
-      <div id="code-container"></div>
-    </section>
-
-    <!-- ==================== TAB 3: CHEAT SHEET ==================== -->
-    <section id="tab-cheat" class="section">
-      <div class="cheat-grid">
-        <article class="card">
-          <span class="pill">考前速背 1</span>
-          <h3 style="margin-top:6px">sklearn 万能 6 步代码骨架</h3>
-          <div class="code-wrap" style="font-size:12.5px;line-height:1.7">
-            <div class="code-line"><span class="cm"># 1. 划分数据集（注意返回值顺序！）</span></div>
-            <div class="code-line">X_train, X_test, y_train, y_test = \</div>
-            <div class="code-line">  train_test_split(X, y, test_size=0.3,</div>
-            <div class="code-line">                   random_state=42, stratify=y)</div>
-            <div class="code-line"><span class="cm"># 2. 特征标准化（测试集绝不用 fit_transform！）</span></div>
-            <div class="code-line">scaler = StandardScaler()</div>
-            <div class="code-line">X_train = scaler.fit_transform(X_train)</div>
-            <div class="code-line">X_test  = scaler.transform(X_test)</div>
-            <div class="code-line"><span class="cm"># 3. 实例化模型</span></div>
-            <div class="code-line">model = KNeighborsClassifier(n_neighbors=5)</div>
-            <div class="code-line"><span class="cm"># 4. 训练</span></div>
-            <div class="code-line">model.fit(X_train, y_train)</div>
-            <div class="code-line"><span class="cm"># 5. 预测</span></div>
-            <div class="code-line">y_pred = model.predict(X_test)</div>
-            <div class="code-line"><span class="cm"># 6. 评估</span></div>
-            <div class="code-line">acc = accuracy_score(y_test, y_pred)</div>
-          </div>
-        </article>
-
-        <article class="card">
-          <span class="pill green">考前速背 2</span>
-          <h3 style="margin-top:6px">各章模型类名与模块速查</h3>
-          <div class="tbl-wrap">
-            <table class="dt-tbl" style="min-width:0;font-size:12.5px">
-              <thead><tr><th>算法</th><th>模块</th><th>类名（区分大小写）</th></tr></thead>
-              <tbody>
-                <tr><td>划分/调优</td><td><code>model_selection</code></td><td><code>train_test_split</code> / <code>GridSearchCV</code></td></tr>
-                <tr><td>缩放</td><td><code>preprocessing</code></td><td><code>StandardScaler</code> / <code>MinMaxScaler</code></td></tr>
-                <tr><td>KNN</td><td><code>neighbors</code></td><td><code>KNeighborsClassifier</code></td></tr>
-                <tr><td>朴素贝叶斯</td><td><code>naive_bayes</code></td><td><code>GaussianNB</code> / <code>MultinomialNB</code></td></tr>
-                <tr><td>线性/岭/感知机/LR</td><td><code>linear_model</code></td><td><code>LinearRegression</code> / <code>Ridge</code> / <code>Perceptron</code> / <code>LogisticRegression</code></td></tr>
-                <tr><td>决策树</td><td><code>tree</code></td><td><code>DecisionTreeClassifier</code></td></tr>
-                <tr><td>SVM</td><td><code>svm</code></td><td><code>SVC</code> / <code>LinearSVC</code></td></tr>
-                <tr><td>聚类/降维</td><td><code>cluster</code> / <code>decomposition</code></td><td><code>KMeans</code> / <code>PCA</code></td></tr>
-                <tr><td>评估</td><td><code>metrics</code></td><td><code>accuracy_score</code> / <code>mean_squared_error</code></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-
-        <article class="card">
-          <span class="pill amber">考前速背 3</span>
-          <h3 style="margin-top:6px">决策树手算常用 log₂ 与二元熵速查表</h3>
-          <p style="font-size:13px;color:var(--text-2);margin:6px 0">考场若允许带计算器可用 <code>ln(x)/ln(2)</code> 算 log₂x；记住下面几个高频值可秒算决策树：</p>
-          <div class="tbl-wrap">
-            <table class="dt-tbl" style="min-width:0;font-size:13px">
-              <thead><tr><th>常用对数</th><th>近似值</th><th>常用二元熵 H(p)</th><th>近似值</th></tr></thead>
-              <tbody>
-                <tr><td>log₂ 2</td><td><b>1.000</b></td><td>H(1/2, 1/2)</td><td><b>1.000</b></td></tr>
-                <tr><td>log₂ 3</td><td><b>1.585</b></td><td>H(1/3, 2/3)</td><td><b>0.918</b></td></tr>
-                <tr><td>log₂ 5</td><td><b>2.322</b></td><td>H(1/4, 3/4)</td><td><b>0.811</b></td></tr>
-                <tr><td>log₂ 6</td><td><b>2.585</b></td><td>H(2/5, 3/5)</td><td><b>0.971</b></td></tr>
-                <tr><td>log₂ 7</td><td><b>2.807</b></td><td>H(3/7, 4/7)</td><td><b>0.985</b></td></tr>
-                <tr><td>log₂ 10</td><td><b>3.322</b></td><td>H(0, 1)（纯）</td><td><b>0.000</b></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-
-        <article class="card">
-          <span class="pill purple">考前速背 4</span>
-          <h3 style="margin-top:6px">哪些模型必须特征标准化？（高频考点）</h3>
-          <ul style="font-size:13.5px;padding-left:20px;margin:8px 0">
-            <li><b>必须标准化</b>：<b>KNN</b>（算距离）、<b>SVM</b>（算内积与核距离）、<b>逻辑回归 / 线性回归 / 岭回归 / Lasso / 感知机</b>（梯度下降或正则项惩罚权重）、<b>K-means</b>（欧氏距离）、<b>PCA</b>（方差尺度敏感）。</li>
-            <li><b>不需要标准化</b>：<b>决策树（ID3/C4.5/CART）、随机森林、GBDT</b>（只看特征单调排序切分点）、<b>朴素贝叶斯</b>（按分布/频率统计）。</li>
-          </ul>
-          <div class="warn-box" style="margin-bottom:0"><b>一句话记死：</b>凡是「算距离、算内积、做梯度下降、加正则项」的都要 <code>StandardScaler</code>；树模型和朴素贝叶斯不需要！</div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <script id="code-data" type="application/json">[{"id": "code-01", "badge": "必考 TOP 1 · 第 1 讲 & 作业 1", "title": "端到端 KNN 分类全流程（数据集划分 + 标准化 + 训练评估）", "desc": "高度还原学长回忆的「一整段代码 5 空，含数据集划分和标准化」以及课件第 1 讲鸢尾花完整管线。", "lines": ["from sklearn.datasets import load_iris", "from sklearn.model_selection import train_test_split", "from sklearn.preprocessing import StandardScaler", "from sklearn.neighbors import KNeighborsClassifier", "from sklearn.metrics import accuracy_score", "", "# 1. 加载鸢尾花数据集 (150 样本, 4 特征, 3 类别)", "iris = load_iris()", "X, y = iris.data, iris.target", "", "# 2. 划分训练集与测试集（测试集占 30%，固定随机种子 42）", "X_train, X_test, y_train, y_test = {{0}}(X, y, test_size=0.3, random_state=42)", "", "# 3. 特征标准化（注意：测试集只能用训练集的均值和标准差）", "scaler = {{1}}()", "X_train_scaled = scaler.fit_transform(X_train)", "X_test_scaled = scaler.{{2}}(X_test)", "", "# 4. 创建 K=5 的 KNN 分类器并训练", "knn = KNeighborsClassifier(n_neighbors=5)", "knn.{{3}}(X_train_scaled, y_train)", "", "# 5. 在标准化后的测试集上预测并计算准确率", "y_pred = knn.predict(X_test_scaled)", "acc = {{4}}(y_test, y_pred)", "print(f'测试集准确率: {acc:.4f}')"], "blanks": [{"ans": ["train_test_split"], "hint": "数据集划分函数", "explain": "sklearn 划分数据集的核心函数为 <code>train_test_split</code>；返回值顺序固定为 <code>X_train, X_test, y_train, y_test</code>，千万别把 X_test 和 y_train 写反。"}, {"ans": ["StandardScaler"], "hint": "Z-score 标准化类", "explain": "<code>StandardScaler</code> 执行 Z-score 标准化（均值 0、标准差 1）；如果是 [0,1] 归一化则用 <code>MinMaxScaler</code>。KNN 基于距离，必须做特征缩放。"}, {"ans": ["transform"], "hint": "测试集缩放方法（防数据泄露）", "explain": "高频易错坑！训练集用 <code>fit_transform</code> 学习均值/方差并缩放，测试集<strong>只能用 <code>transform</code></strong>，否则会造成数据泄露（Data Leakage）。"}, {"ans": ["fit"], "hint": "模型训练方法", "explain": "sklearn 所有有监督模型统一调用 <code>.fit(X_train, y_train)</code> 完成训练。"}, {"ans": ["accuracy_score"], "hint": "分类准确率函数", "explain": "<code>accuracy_score(y_test, y_pred)</code> 计算分类准确率（也可以调用 <code>knn.score(X_test_scaled, y_test)</code>）。"}]}, {"id": "code-02", "badge": "必考 · 第 1 讲分层划分 + 归一化", "title": "分层抽样 + Min-Max 归一化 + 完整评估指标", "desc": "覆盖第 1 讲 P.31 分层抽样 stratify=y、P.35 归一化 MinMaxScaler 以及混淆矩阵/分类报告。", "lines": ["from sklearn.model_selection import train_test_split", "from sklearn.preprocessing import MinMaxScaler", "from sklearn.neighbors import KNeighborsClassifier", "from sklearn.metrics import confusion_matrix, classification_report", "", "# 1. 按标签 y 的类别比例进行分层划分（测试集 20%）", "X_train, X_test, y_train, y_test = train_test_split(", "    X, y, test_size=0.2, random_state=42, {{0}}=y", ")", "", "# 2. 将特征线性归一化到 [0, 1] 区间", "scaler = {{1}}()", "X_train_norm = scaler.{{2}}(X_train)", "X_test_norm = scaler.transform(X_test)", "", "# 3. 使用距离加权（distance）的 KNN 建模并预测", "model = KNeighborsClassifier(n_neighbors=3, weights='distance')", "model.fit(X_train_norm, y_train)", "y_pred = model.{{3}}(X_test_norm)", "", "# 4. 输出混淆矩阵与分类报告", "print({{4}}(y_test, y_pred))", "print(classification_report(y_test, y_pred))"], "blanks": [{"ans": ["stratify"], "hint": "分层抽样参数名", "explain": "<code>stratify=y</code> 保证训练集和测试集中各类别的样本比例与原始数据集一致（第 1 讲 P.31 专门强调）。"}, {"ans": ["MinMaxScaler"], "hint": "[0, 1] 归一化类", "explain": "Min-Max 缩放使用 <code>MinMaxScaler()</code>，公式为 (x - min)/(max - min)。"}, {"ans": ["fit_transform"], "hint": "训练集拟合+转换", "explain": "对训练集调用 <code>fit_transform(X_train)</code> 一次性计算 min/max 并完成缩放。"}, {"ans": ["predict"], "hint": "测试集预测方法", "explain": "训练完成后，用 <code>model.predict(X_test_norm)</code> 输出测试集的预测标签。"}, {"ans": ["confusion_matrix"], "hint": "混淆矩阵函数", "explain": "<code>confusion_matrix(y_test, y_pred)</code> 输出混淆矩阵（TP/FP/FN/TN）。"}]}, {"id": "code-03", "badge": "上机作业 2 · 第 3 讲 朴素贝叶斯", "title": "高斯朴素贝叶斯（GaussianNB）分类与概率预测", "desc": "对应学习通「上机作业 2：朴素贝叶斯」及第 3 讲 P.51 四类朴素贝叶斯 API。", "lines": ["from sklearn.datasets import load_iris", "from sklearn.model_selection import train_test_split", "from sklearn.naive_bayes import {{0}}", "from sklearn.metrics import accuracy_score", "", "X, y = load_iris(return_X_y=True)", "# 1. 划分训练集与测试集（测试集 30%）", "X_train, X_test, y_train, y_test = {{1}}(X, y, test_size=0.3, random_state=42)", "", "# 2. 实例化高斯朴素贝叶斯（适用于连续型特征）并训练", "nb = GaussianNB()", "nb.{{2}}(X_train, y_train)", "", "# 3. 预测类别与各类后验概率", "y_pred = nb.{{3}}(X_test)", "y_prob = nb.predict_proba(X_test)", "", "# 4. 使用模型自带方法计算测试集准确率", "score = nb.{{4}}(X_test, y_test)", "print('准确率:', score)"], "blanks": [{"ans": ["GaussianNB"], "hint": "连续特征朴素贝叶斯类", "explain": "记忆 4 个朴素贝叶斯类：连续特征 <code>GaussianNB</code>、词频计数 <code>MultinomialNB</code>、0/1 特征 <code>BernoulliNB</code>、离散类别 <code>CategoricalNB</code>。"}, {"ans": ["train_test_split"], "hint": "划分数据集函数", "explain": "使用 <code>train_test_split</code> 将数据切分为训练集和测试集。"}, {"ans": ["fit"], "hint": "训练模型", "explain": "朴素贝叶斯对特征尺度不敏感（不强制标准化），直接 <code>nb.fit(X_train, y_train)</code> 统计先验与均值/方差。"}, {"ans": ["predict"], "hint": "输出预测标签", "explain": "<code>predict</code> 返回预测类别，<code>predict_proba</code> 返回属于各类别的后验概率。"}, {"ans": ["score"], "hint": "模型自带评估方法", "explain": "sklearn 分类器的 <code>model.score(X_test, y_test)</code> 直接返回测试集准确率（注意参数是 X_test 和 y_test，不是 y_pred）。"}]}, {"id": "code-04", "badge": "作业四 · 第 5 讲 感知机", "title": "感知机（Perceptron）标准预处理与二分类", "desc": "对应学习通「作业四：感知机（代码题）」，感知机依赖梯度更新，务必先标准化！", "lines": ["from sklearn.model_selection import train_test_split", "from sklearn.preprocessing import StandardScaler", "from sklearn.linear_model import {{0}}", "from sklearn.metrics import accuracy_score", "", "# 1. 划分训练集与测试集", "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)", "", "# 2. 特征标准化（感知机对特征尺度敏感）", "scaler = StandardScaler()", "X_train = scaler.{{1}}(X_train)", "X_test = scaler.{{2}}(X_test)", "", "# 3. 创建感知机（学习率 eta0=0.1，最大迭代 1000 次）并训练", "clf = Perceptron(eta0=0.1, max_iter=1000, random_state=0)", "clf.{{3}}(X_train, y_train)", "", "# 4. 预测并输出权重 w 与准确率", "y_pred = clf.predict(X_test)", "print('权重 w:', clf.coef_, '偏置 b:', clf.intercept_)", "print('准确率:', {{4}}(y_test, y_pred))"], "blanks": [{"ans": ["Perceptron"], "hint": "感知机类名", "explain": "感知机位于 <code>sklearn.linear_model</code> 模块，类名为 <code>Perceptron</code>（学习率参数叫 <code>eta0</code>）。"}, {"ans": ["fit_transform"], "hint": "训练集标准化", "explain": "训练集调用 <code>scaler.fit_transform(X_train)</code>。"}, {"ans": ["transform"], "hint": "测试集标准化", "explain": "测试集必须调用 <code>scaler.transform(X_test)</code>，沿用训练集的均值与标准差。"}, {"ans": ["fit"], "hint": "训练感知机", "explain": "调用 <code>clf.fit(X_train, y_train)</code> 迭代更新权重 <code>coef_</code> 和偏置 <code>intercept_</code>。"}, {"ans": ["accuracy_score"], "hint": "计算准确率", "explain": "传入真实标签和预测标签：<code>accuracy_score(y_test, y_pred)</code>。"}]}, {"id": "code-05", "badge": "作业 5-2 · 第 7 讲 决策树", "title": "决策树分类器（DecisionTreeClassifier）与剪枝参数", "desc": "对应学习通「作业 5-2：决策树（代码题）」及第 7 讲 P.83–92（criterion、max_depth、plot_tree）。", "lines": ["from sklearn.model_selection import train_test_split", "from sklearn.tree import {{0}}, plot_tree", "from sklearn.metrics import accuracy_score", "", "# 1. 划分数据集（决策树不依赖距离/梯度，通常无需特征标准化）", "X_train, X_test, y_train, y_test = {{1}}(X, y, test_size=0.3, random_state=42)", "", "# 2. 创建基于信息熵的决策树，并限制最大深度为 3（预剪枝防过拟合）", "dt = DecisionTreeClassifier(criterion='{{2}}', max_depth=3, random_state=42)", "", "# 3. 训练与预测", "dt.{{3}}(X_train, y_train)", "y_pred = dt.{{4}}(X_test)", "", "# 4. 评估并绘制决策树", "print('测试集准确率:', accuracy_score(y_test, y_pred))", "plot_tree(dt, filled=True)"], "blanks": [{"ans": ["DecisionTreeClassifier"], "hint": "决策树分类器类名", "explain": "决策树分类器为 <code>sklearn.tree.DecisionTreeClassifier</code>（回归树为 <code>DecisionTreeRegressor</code>）。"}, {"ans": ["train_test_split"], "hint": "数据集划分函数", "explain": "标准数据集划分调用 <code>train_test_split</code>。"}, {"ans": ["entropy"], "hint": "信息熵划分准则字符串", "explain": "<code>criterion='entropy'</code> 使用信息增益（熵），默认值 <code>'gini'</code> 使用基尼指数（CART）。预剪枝常用 <code>max_depth</code>、<code>min_samples_split</code>。"}, {"ans": ["fit"], "hint": "训练模型", "explain": "调用 <code>dt.fit(X_train, y_train)</code> 递归建树。"}, {"ans": ["predict"], "hint": "预测测试集", "explain": "调用 <code>dt.predict(X_test)</code> 得到测试集类别预测。"}]}, {"id": "code-06", "badge": "高频 · 第 4 讲 线性回归 & 岭回归", "title": "岭回归（Ridge）标准化与回归误差评估（MSE / R²）", "desc": "对应第 4 讲 P.46 明确提醒：「执行岭回归之前，必须使用 StandardScaler 对数据进行缩放」。", "lines": ["from sklearn.model_selection import train_test_split", "from sklearn.preprocessing import {{0}}", "from sklearn.linear_model import {{1}}", "from sklearn.metrics import mean_squared_error, r2_score", "", "# 1. 划分训练集与测试集", "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)", "", "# 2. 正则化回归前必须标准化", "scaler = StandardScaler()", "X_train_s = scaler.fit_transform(X_train)", "X_test_s = scaler.{{2}}(X_test)", "", "# 3. 创建 L2 正则化岭回归模型（正则化强度 alpha=1.0）并训练", "reg = Ridge(alpha=1.0)", "reg.{{3}}(X_train_s, y_train)", "", "# 4. 预测并计算均方误差 MSE 与决定系数 R²", "y_pred = reg.predict(X_test_s)", "mse = {{4}}(y_test, y_pred)", "print('MSE:', mse, 'R2:', r2_score(y_test, y_pred))"], "blanks": [{"ans": ["StandardScaler"], "hint": "标准化类名", "explain": "正则化模型（Ridge / Lasso）对特征量纲敏感，必须先 <code>StandardScaler</code> 标准化。"}, {"ans": ["Ridge"], "hint": "岭回归类名（L2 正则）", "explain": "普通线性回归是 <code>LinearRegression</code>，L2 岭回归是 <code>Ridge</code>，L1 套索回归是 <code>Lasso</code>，都在 <code>sklearn.linear_model</code> 中。"}, {"ans": ["transform"], "hint": "测试集标准化方法", "explain": "测试集只能用 <code>scaler.transform(X_test)</code>。"}, {"ans": ["fit"], "hint": "拟合训练数据", "explain": "回归模型同样用 <code>reg.fit(X_train_s, y_train)</code> 训练。"}, {"ans": ["mean_squared_error"], "hint": "均方误差函数", "explain": "回归评估指标不能用 accuracy_score！常用 <code>mean_squared_error(y_test, y_pred)</code>（MSE）和 <code>r2_score(y_test, y_pred)</code>（R²）。"}]}, {"id": "code-07", "badge": "高频 · 第 6 & 8 讲 逻辑回归 / SVM", "title": "逻辑回归 & 支持向量机（SVC）分类全流程", "desc": "覆盖第 6 讲 LogisticRegression 与第 8 讲 SVC（两者均对特征缩放高度敏感，必配 StandardScaler）。", "lines": ["from sklearn.model_selection import train_test_split", "from sklearn.preprocessing import StandardScaler", "from sklearn.linear_model import {{0}}", "from sklearn.svm import {{1}}", "from sklearn.metrics import accuracy_score", "", "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)", "scaler = StandardScaler()", "X_train_s = scaler.{{2}}(X_train)", "X_test_s = scaler.transform(X_test)", "", "# 方案 A：逻辑回归（C 为正则化强度的倒数）", "lr = LogisticRegression(C=1.0, max_iter=500)", "lr.fit(X_train_s, y_train)", "probs = lr.{{3}}(X_test_s)   # 输出属于各类别的概率", "", "# 方案 B：高斯核（RBF）支持向量机", "svm = SVC(kernel='{{4}}', C=1.0)", "svm.fit(X_train_s, y_train)", "print('SVM 准确率:', accuracy_score(y_test, svm.predict(X_test_s)))"], "blanks": [{"ans": ["LogisticRegression"], "hint": "逻辑回归类名", "explain": "注意虽然名字带 Regression，但 <code>LogisticRegression</code> 是分类算法，位于 <code>sklearn.linear_model</code>。"}, {"ans": ["SVC"], "hint": "支持向量分类器类名", "explain": "支持向量分类器为 <code>sklearn.svm.SVC</code>（线性核快速版为 <code>LinearSVC</code>）。"}, {"ans": ["fit_transform"], "hint": "训练集缩放", "explain": "SVM 涉及内积和核距离、逻辑回归涉及正则化与梯度下降，均需先在训练集上 <code>fit_transform</code>。"}, {"ans": ["predict_proba"], "hint": "输出概率分布的方法", "explain": "<code>predict_proba(X_test_s)</code> 输出每个样本属于各个类别的预测概率（总和为 1）。"}, {"ans": ["rbf"], "hint": "高斯核函数字符串", "explain": "SVC 的常用核函数：<code>'rbf'</code>（高斯径向基核，默认）、<code>'linear'</code>（线性核）、<code>'poly'</code>（多项式核）。"}]}, {"id": "code-08", "badge": "进阶 · 第 1 讲网格搜索 & 第 10 讲 PCA/KMeans", "title": "GridSearchCV 调参 + 无监督 PCA 降维与 KMeans 聚类", "desc": "覆盖第 1 讲 P.44–49 网格搜索（GridSearchCV）和第 10 讲无监督聚类/降维核心 API。", "lines": ["from sklearn.model_selection import {{0}}", "from sklearn.neighbors import KNeighborsClassifier", "from sklearn.decomposition import {{1}}", "from sklearn.cluster import {{2}}", "", "# Part A：5 折交叉验证网格搜索最优 K 值", "param_grid = {'n_neighbors': [1, 3, 5, 7], 'weights': ['uniform', 'distance']}", "grid = GridSearchCV(KNeighborsClassifier(), param_grid, cv=5)", "grid.fit(X_train_scaled, y_train)", "best_model = grid.{{3}}   # 获取自动重训后的最佳模型", "print('最优超参数:', grid.best_params_)", "", "# Part B：PCA 降到 2 维 + K-means 聚为 3 类（无标签 y）", "pca = PCA(n_components=2)", "X_2d = pca.{{4}}(X_scaled)", "kmeans = KMeans(n_clusters=3, init='k-means++', random_state=42)", "labels = kmeans.fit_predict(X_2d)"], "blanks": [{"ans": ["GridSearchCV"], "hint": "网格搜索交叉验证类", "explain": "<code>sklearn.model_selection.GridSearchCV</code> 自动遍历 <code>param_grid</code> 并用 <code>cv</code> 折交叉验证找最优超参数。"}, {"ans": ["PCA"], "hint": "主成分分析类名", "explain": "主成分分析位于 <code>sklearn.decomposition.PCA</code>，通过 <code>n_components</code> 指定目标维度或保留方差比例。"}, {"ans": ["KMeans"], "hint": "K-均值聚类类名", "explain": "<code>sklearn.cluster.KMeans</code>，簇数为 <code>n_clusters</code>，质心初始化默认 <code>init='k-means++'</code>（第 10 讲 P.19 重点提及）。"}, {"ans": ["best_estimator_"], "hint": "最佳模型属性（带下划线）", "explain": "第 1 讲 P.49 原文强调：通过 <code>grid.best_estimator_</code> 获取最优超参数重训好的最终模型，<code>grid.best_params_</code> 获取最优参数字典（注意末尾下划线）。"}, {"ans": ["fit_transform"], "hint": "拟合并执行降维转换", "explain": "无监督降维不需要传 y，直接 <code>pca.fit_transform(X_scaled)</code> 返回降维后的矩阵。"}]}]</script>
+  <script id="code-data" type="application/json">[{"id": "code-1", "nav": "代码 1 · KNN 全流程（必考）", "badge": "必考 TOP 1 · 第 1 讲 & 作业 1", "title": "鸢尾花 KNN 分类完整代码（数据集划分 + 标准化 + 训练评估）", "strategy": "这是最经典的 5 步 sklearn 流水线：<b>① 划分数据集 → ② 标准化（训练集 fit_transform，测试集只能 transform！）→ ③ 建模型 → ④ fit 训练 → ⑤ predict 预测 + 算准确率</b>。考场遇到一整段代码 5 个空，80% 就是从这 5 步里挖空！", "lines": ["from sklearn.datasets import load_iris", "from sklearn.model_selection import train_test_split", "from sklearn.preprocessing import StandardScaler", "from sklearn.neighbors import KNeighborsClassifier", "from sklearn.metrics import accuracy_score", "", "# 1. 加载鸢尾花数据集（150 条样本，4 个特征）", "iris = load_iris()", "X, y = iris.data, iris.target", "", "# 2. 划分训练集和测试集（测试集占 30%，固定随机种子 42）", "X_train, X_test, y_train, y_test = {{0}}(X, y, test_size=0.3, random_state=42)", "", "# 3. 特征标准化（KNN 算距离，必须缩放特征）", "scaler = {{1}}()", "X_train_scaled = scaler.fit_transform(X_train)", "X_test_scaled = scaler.{{2}}(X_test)", "", "# 4. 实例化 K=5 的 KNN 分类器并训练", "knn = KNeighborsClassifier(n_neighbors=5)", "knn.{{3}}(X_train_scaled, y_train)", "", "# 5. 在测试集上预测并计算准确率", "y_pred = knn.predict(X_test_scaled)", "acc = {{4}}(y_test, y_pred)", "print(f'测试集准确率: {acc:.4f}')"], "blanks": [{"ans": ["train_test_split"], "hint": "划分数据集函数", "explain": "套用口诀：看到 <code>X_train, X_test, y_train, y_test = ...(X, y, test_size=...)</code>，无脑填 <code>train_test_split</code>。注意左边的 4 个变量顺序永远是「先 X 后 y、先 train 后 test」。"}, {"ans": ["StandardScaler"], "hint": "Z-score 标准化类", "explain": "看到「标准化 / 均值为 0、标准差为 1」填 <code>StandardScaler</code>；如果题干明确说「归一化到 [0,1]」才填 <code>MinMaxScaler</code>。"}, {"ans": ["transform"], "hint": "测试集缩放方法", "explain": "<b>全卷头号易错空！</b>训练集用 <code>fit_transform</code>，测试集<strong>绝对不能写 fit_transform，只能写 <code>transform</code></strong>（避免用测试集信息污染缩放规则）。"}, {"ans": ["fit"], "hint": "模型训练方法", "explain": "不管什么算法，sklearn 训练模型统一都是 <code>模型.fit(X_train, y_train)</code>。"}, {"ans": ["accuracy_score"], "hint": "计算准确率函数", "explain": "看到 <code>(y_test, y_pred)</code> 算分类准确率，填 <code>accuracy_score</code>。"}]}, {"id": "code-2", "nav": "代码 2 · 分层抽样 + 归一化", "badge": "第 1 讲高频细节", "title": "分层划分（stratify）+ MinMax 归一化 + 混淆矩阵", "strategy": "和代码 1 骨架完全一样，只是换了 3 个高频考点：<b>① 按类别比例分层抽样加 <code>stratify=y</code>；② [0,1] 归一化换 <code>MinMaxScaler</code>；③ 评估换混淆矩阵 <code>confusion_matrix</code></b>。", "lines": ["from sklearn.model_selection import train_test_split", "from sklearn.preprocessing import MinMaxScaler", "from sklearn.neighbors import KNeighborsClassifier", "from sklearn.metrics import confusion_matrix, classification_report", "", "# 1. 按标签 y 的类别比例分层划分数据集（测试集占 20%）", "X_train, X_test, y_train, y_test = train_test_split(", "    X, y, test_size=0.2, random_state=42, {{0}}=y", ")", "", "# 2. Min-Max 归一化到 [0, 1]", "scaler = {{1}}()", "X_train_norm = scaler.{{2}}(X_train)", "X_test_norm = scaler.transform(X_test)", "", "# 3. 距离加权 KNN 训练并预测", "model = KNeighborsClassifier(n_neighbors=3, weights='distance')", "model.fit(X_train_norm, y_train)", "y_pred = model.{{3}}(X_test_norm)", "", "# 4. 打印混淆矩阵与分类报告", "print({{4}}(y_test, y_pred))", "print(classification_report(y_test, y_pred))"], "blanks": [{"ans": ["stratify"], "hint": "分层抽样参数", "explain": "第 1 讲 P.31 专门讲了一页：防止小类别样本分不到测试集，传 <code>stratify=y</code>。"}, {"ans": ["MinMaxScaler"], "hint": "归一化类", "explain": "把特征线性压缩到 [0, 1] 区间用 <code>MinMaxScaler()</code>。"}, {"ans": ["fit_transform"], "hint": "训练集拟合+转换", "explain": "训练集要先统计 min/max 再变换，所以写 <code>fit_transform</code>。"}, {"ans": ["predict"], "hint": "预测测试集标签", "explain": "用训练好的模型对测试集做预测，统一写 <code>model.predict(X_test_norm)</code>。"}, {"ans": ["confusion_matrix"], "hint": "混淆矩阵函数", "explain": "第一行已经 <code>import confusion_matrix</code>，看到统计 TP/FP/FN/TN 填 <code>confusion_matrix</code>。"}]}, {"id": "code-3", "nav": "代码 3 · 朴素贝叶斯（作业 2）", "badge": "学习通上机作业 2 · 第 3 讲", "title": "高斯朴素贝叶斯（GaussianNB）分类与 score 评估", "strategy": "朴素贝叶斯<strong>不需要标准化</strong>！记住 4 个名字：连续特征 <code>GaussianNB</code>、词频计数 <code>MultinomialNB</code>、0/1 二值 <code>BernoulliNB</code>、离散类别 <code>CategoricalNB</code>。", "lines": ["from sklearn.datasets import load_iris", "from sklearn.model_selection import train_test_split", "from sklearn.naive_bayes import {{0}}", "", "X, y = load_iris(return_X_y=True)", "# 1. 划分训练集与测试集", "X_train, X_test, y_train, y_test = {{1}}(X, y, test_size=0.3, random_state=42)", "", "# 2. 创建高斯朴素贝叶斯模型并训练", "nb = GaussianNB()", "nb.{{2}}(X_train, y_train)", "", "# 3. 预测测试集类别与后验概率", "y_pred = nb.{{3}}(X_test)", "y_prob = nb.predict_proba(X_test)", "", "# 4. 直接调用模型自带的评估方法计算测试集准确率", "acc = nb.{{4}}(X_test, y_test)", "print('准确率:', acc)"], "blanks": [{"ans": ["GaussianNB"], "hint": "高斯朴素贝叶斯类名", "explain": "鸢尾花是连续小数特征，对应 <code>GaussianNB</code>。"}, {"ans": ["train_test_split"], "hint": "划分数据集", "explain": "固定模板 <code>train_test_split</code>。"}, {"ans": ["fit"], "hint": "训练模型", "explain": "<code>nb.fit(X_train, y_train)</code>。"}, {"ans": ["predict"], "hint": "预测类别", "explain": "<code>predict</code> 给最终类别，<code>predict_proba</code> 给概率。"}, {"ans": ["score"], "hint": "模型自带打分方法", "explain": "注意区别：<code>accuracy_score(y_test, y_pred)</code> 传预测值，而 <code>nb.score(X_test, y_test)</code> 直接传测试集特征和真实标签。"}]}, {"id": "code-4", "nav": "代码 4 · 感知机（作业四）", "badge": "学习通作业四 · 第 5 讲", "title": "感知机（Perceptron）标准化与二分类", "strategy": "感知机属于线性模型（<code>sklearn.linear_model.Perceptron</code>），靠梯度更新权重，所以<strong>必须先做 StandardScaler 标准化</strong>！", "lines": ["from sklearn.model_selection import train_test_split", "from sklearn.preprocessing import StandardScaler", "from sklearn.linear_model import {{0}}", "from sklearn.metrics import accuracy_score", "", "# 1. 划分数据集", "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)", "", "# 2. 标准化（感知机对特征量纲敏感）", "scaler = StandardScaler()", "X_train = scaler.{{1}}(X_train)", "X_test = scaler.{{2}}(X_test)", "", "# 3. 实例化感知机（学习率 eta0=0.1）并训练", "clf = Perceptron(eta0=0.1, max_iter=1000, random_state=0)", "clf.{{3}}(X_train, y_train)", "", "# 4. 预测并输出准确率", "y_pred = clf.predict(X_test)", "print('权重 w:', clf.coef_, '偏置 b:', clf.intercept_)", "print('准确率:', {{4}}(y_test, y_pred))"], "blanks": [{"ans": ["Perceptron"], "hint": "感知机类名", "explain": "感知机首字母大写 <code>Perceptron</code>，从 <code>sklearn.linear_model</code> 导入。"}, {"ans": ["fit_transform"], "hint": "训练集标准化", "explain": "训练集用 <code>fit_transform</code>。"}, {"ans": ["transform"], "hint": "测试集标准化", "explain": "测试集用 <code>transform</code>。"}, {"ans": ["fit"], "hint": "训练模型", "explain": "<code>clf.fit(X_train, y_train)</code>。"}, {"ans": ["accuracy_score"], "hint": "计算准确率", "explain": "<code>accuracy_score(y_test, y_pred)</code>。"}]}, {"id": "code-5", "nav": "代码 5 · 决策树（作业 5-2）", "badge": "学习通作业 5-2 · 第 7 讲", "title": "决策树（DecisionTreeClassifier）与剪枝参数", "strategy": "决策树<strong>不需要标准化</strong>！重点记 2 个参数：<code>criterion='entropy'</code>（信息熵/ID3）或 <code>'gini'</code>（基尼指数/CART），预剪枝用 <code>max_depth</code>。", "lines": ["from sklearn.model_selection import train_test_split", "from sklearn.tree import {{0}}, plot_tree", "from sklearn.metrics import accuracy_score", "", "# 1. 划分数据集（决策树不要求特征标准化）", "X_train, X_test, y_train, y_test = {{1}}(X, y, test_size=0.3, random_state=42)", "", "# 2. 创建基于信息熵的决策树，最大深度设为 3（预剪枝防过拟合）", "dt = DecisionTreeClassifier(criterion='{{2}}', max_depth=3, random_state=42)", "", "# 3. 训练并预测", "dt.{{3}}(X_train, y_train)", "y_pred = dt.{{4}}(X_test)", "", "# 4. 评估并画树", "print('测试集准确率:', accuracy_score(y_test, y_pred))", "plot_tree(dt, filled=True)"], "blanks": [{"ans": ["DecisionTreeClassifier"], "hint": "决策树分类器类名", "explain": "分类树叫 <code>DecisionTreeClassifier</code>，回归树叫 <code>DecisionTreeRegressor</code>。"}, {"ans": ["train_test_split"], "hint": "划分数据集", "explain": "老朋友 <code>train_test_split</code>。"}, {"ans": ["entropy"], "hint": "信息熵准则", "explain": "题干写「信息熵 / 信息增益」填 <code>entropy</code>；写「基尼指数 / CART」填 <code>gini</code>。"}, {"ans": ["fit"], "hint": "训练建树", "explain": "<code>dt.fit(X_train, y_train)</code>。"}, {"ans": ["predict"], "hint": "预测测试集", "explain": "<code>dt.predict(X_test)</code>。"}]}, {"id": "code-6", "nav": "代码 6 · 岭回归与 MSE", "badge": "第 4 讲 线性回归 & 正则化", "title": "岭回归（Ridge）标准化与回归评估（MSE / R²）", "strategy": "回归题和分类题最大区别在最后一步：评估指标不能写 <code>accuracy_score</code>，必须写 <b><code>mean_squared_error</code>（均方误差）</b> 或 <b><code>r2_score</code></b>！另外岭回归/Lasso 必须先标准化。", "lines": ["from sklearn.model_selection import train_test_split", "from sklearn.preprocessing import {{0}}", "from sklearn.linear_model import {{1}}", "from sklearn.metrics import mean_squared_error, r2_score", "", "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)", "", "# 正则化回归前必须标准化", "scaler = StandardScaler()", "X_train_s = scaler.fit_transform(X_train)", "X_test_s = scaler.{{2}}(X_test)", "", "# L2 正则化岭回归（alpha 为正则化系数）", "reg = Ridge(alpha=1.0)", "reg.{{3}}(X_train_s, y_train)", "", "# 预测并算 MSE 和 R²", "y_pred = reg.predict(X_test_s)", "mse = {{4}}(y_test, y_pred)", "print('MSE:', mse, 'R2:', r2_score(y_test, y_pred))"], "blanks": [{"ans": ["StandardScaler"], "hint": "标准化类", "explain": "第 4 讲 P.46 明确提醒：岭回归前必须用 <code>StandardScaler</code> 缩放数据。"}, {"ans": ["Ridge"], "hint": "岭回归类名", "explain": "普通线性回归 <code>LinearRegression</code>，L2 岭回归 <code>Ridge</code>，L1 套索回归 <code>Lasso</code>。"}, {"ans": ["transform"], "hint": "测试集缩放", "explain": "测试集永远只用 <code>transform</code>。"}, {"ans": ["fit"], "hint": "训练模型", "explain": "<code>reg.fit(X_train_s, y_train)</code>。"}, {"ans": ["mean_squared_error"], "hint": "均方误差函数", "explain": "均方误差 MSE 对应的函数名就是英文全拼 <code>mean_squared_error</code>。"}]}, {"id": "code-7", "nav": "代码 7 · 逻辑回归 & SVM", "badge": "第 6 讲 & 第 8 讲", "title": "逻辑回归（LogisticRegression）与支持向量机（SVC）", "strategy": "逻辑回归和 SVM 都<strong>必须标准化</strong>。逻辑回归看 <code>predict_proba</code> 输出概率，SVM 看 <code>SVC(kernel='rbf', C=1.0)</code> 核函数参数。", "lines": ["from sklearn.model_selection import train_test_split", "from sklearn.preprocessing import StandardScaler", "from sklearn.linear_model import {{0}}", "from sklearn.svm import {{1}}", "from sklearn.metrics import accuracy_score", "", "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)", "scaler = StandardScaler()", "X_train_s = scaler.{{2}}(X_train)", "X_test_s = scaler.transform(X_test)", "", "# 逻辑回归（分类模型）", "lr = LogisticRegression(C=1.0, max_iter=500)", "lr.fit(X_train_s, y_train)", "probs = lr.{{3}}(X_test_s)   # 输出各类别概率", "", "# 高斯核（RBF）支持向量机", "svm = SVC(kernel='{{4}}', C=1.0)", "svm.fit(X_train_s, y_train)", "print('SVM 准确率:', accuracy_score(y_test, svm.predict(X_test_s)))"], "blanks": [{"ans": ["LogisticRegression"], "hint": "逻辑回归类名", "explain": "<code>LogisticRegression</code> 位于 <code>sklearn.linear_model</code>，是分类算法。"}, {"ans": ["SVC"], "hint": "支持向量分类器", "explain": "支持向量分类器简写 <code>SVC</code>（Support Vector Classification）。"}, {"ans": ["fit_transform"], "hint": "训练集标准化", "explain": "训练集用 <code>fit_transform</code>。"}, {"ans": ["predict_proba"], "hint": "输出概率的方法", "explain": "输出属于每一类的概率用 <code>predict_proba</code>。"}, {"ans": ["rbf"], "hint": "高斯核字符串", "explain": "高斯核写 <code>'rbf'</code>，线性核写 <code>'linear'</code>，多项式核写 <code>'poly'</code>。"}]}, {"id": "code-8", "nav": "代码 8 · 网格搜索 + PCA/KMeans", "badge": "第 1 讲调优 & 第 10 讲无监督", "title": "GridSearchCV 调参 + 无监督 PCA 降维与 KMeans 聚类", "strategy": "记住 3 个关键词：网格搜索 <code>GridSearchCV</code>（最佳模型属性 <code>best_estimator_</code> 带末尾下划线！）；无监督降维 <code>PCA(n_components=2)</code>、聚类 <code>KMeans(n_clusters=3)</code> 都不需要传标签 <code>y</code>。", "lines": ["from sklearn.model_selection import {{0}}", "from sklearn.neighbors import KNeighborsClassifier", "from sklearn.decomposition import {{1}}", "from sklearn.cluster import {{2}}", "", "# Part A：5 折交叉验证网格搜索最优 KNN 超参数", "param_grid = {'n_neighbors': [1, 3, 5, 7], 'weights': ['uniform', 'distance']}", "grid = GridSearchCV(KNeighborsClassifier(), param_grid, cv=5)", "grid.fit(X_train_scaled, y_train)", "best_model = grid.{{3}}   # 获取自动重训后的最佳模型", "print('最优参数:', grid.best_params_)", "", "# Part B：PCA 降到 2 维 + K-means 聚为 3 类（无监督，不传 y）", "pca = PCA(n_components=2)", "X_2d = pca.{{4}}(X_scaled)", "kmeans = KMeans(n_clusters=3, init='k-means++', random_state=42)", "labels = kmeans.fit_predict(X_2d)"], "blanks": [{"ans": ["GridSearchCV"], "hint": "网格搜索类", "explain": "<code>GridSearchCV</code> = GridSearch + CV（交叉验证）。"}, {"ans": ["PCA"], "hint": "主成分分析类", "explain": "来自 <code>sklearn.decomposition.PCA</code>。"}, {"ans": ["KMeans"], "hint": "K-均值聚类类", "explain": "来自 <code>sklearn.cluster.KMeans</code>，默认 <code>init='k-means++'</code>。"}, {"ans": ["best_estimator_"], "hint": "最佳模型属性", "explain": "注意 sklearn 训练后才生成的属性都带末尾下划线：<code>best_estimator_</code>、<code>best_params_</code>。"}, {"ans": ["fit_transform"], "hint": "拟合并降维", "explain": "无监督降维直接 <code>pca.fit_transform(X_scaled)</code>。"}]}]</script>
   <script>
     (() => {
-      const STORE_KEY = 'ml_bigq.v1';
-      const THEME_KEY = 'ml_bigq.theme';
       const CODE_SETS = JSON.parse(document.getElementById('code-data').textContent);
-
-      let store = { mastered: {}, answers: {}, graded: {} };
-      try {
-        const raw = localStorage.getItem(STORE_KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          if (p && typeof p === 'object') store = { mastered: p.mastered || {}, answers: p.answers || {}, graded: p.graded || {} };
-        }
-      } catch { /* ignore */ }
-      const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch {} };
+      const THEME_KEY = 'ml_bigq_v2.theme';
+      let quizMode = false; // false = 直接背诵攻略模式, true = 挖空默写自测模式
+      const userAns = {};
+      const graded = {};
 
       const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
       const norm = s => String(s || '').trim().replace(/\s+/g, '');
+      const isOk = (setObj, bi, val) => setObj.blanks[bi].ans.some(a => norm(a) === norm(val));
 
-      // Tabs
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const t = btn.dataset.tab;
-          document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', b === btn));
-          document.querySelectorAll('.section').forEach(sec => sec.classList.toggle('active', sec.id === 'tab-' + t));
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+      // Mobile sidebar
+      document.getElementById('menu-btn').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+      document.querySelectorAll('.nav-link').forEach(a => {
+        a.addEventListener('click', () => document.body.classList.remove('menu-open'));
       });
 
       // Theme
@@ -1001,206 +1136,95 @@
         applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
       });
 
-      // Calc expand/collapse
-      document.getElementById('expand-all-calc').addEventListener('click', () => {
-        document.querySelectorAll('#tab-calc details.step').forEach(d => d.open = true);
-      });
-      document.getElementById('collapse-all-calc').addEventListener('click', () => {
-        document.querySelectorAll('#tab-calc details.step').forEach(d => d.open = false);
-      });
-
-      // Minkowski interactive calculator
-      const runMk = () => {
-        const x1 = parseFloat(document.getElementById('mk-x1').value) || 0;
-        const x2 = parseFloat(document.getElementById('mk-x2').value) || 0;
-        const y1 = parseFloat(document.getElementById('mk-y1').value) || 0;
-        const y2 = parseFloat(document.getElementById('mk-y2').value) || 0;
-        const d1 = Math.abs(x1 - y1), d2 = Math.abs(x2 - y2);
-        const l1 = d1 + d2;
-        const l2 = Math.hypot(d1, d2);
-        const l3 = Math.cbrt(d1 ** 3 + d2 ** 3);
-        const linf = Math.max(d1, d2);
-        document.getElementById('mk-out').innerHTML =
-          `差值绝对值：|${x1}−${y1}| = <b>${d1}</b>，|${x2}−${y2}| = <b>${d2}</b><br>` +
-          `• <b>p=1（曼哈顿）</b>：${d1} + ${d2} = <b>${l1.toFixed(4).replace(/\.?0+$/, '')}</b><br>` +
-          `• <b>p=2（欧氏）</b>：√(${d1}² + ${d2}²) = √${(d1*d1+d2*d2).toFixed(2).replace(/\.?0+$/, '')} ≈ <b>${l2.toFixed(4)}</b><br>` +
-          `• <b>p=3</b>：∛(${d1}³ + ${d2}³) = ∛${(d1**3+d2**3).toFixed(2).replace(/\.?0+$/, '')} ≈ <b>${l3.toFixed(4)}</b><br>` +
-          `• <b>p=∞（切比雪夫）</b>：max(${d1}, ${d2}) = <b>${linf.toFixed(4).replace(/\.?0+$/, '')}</b>`;
-      };
-      document.getElementById('mk-run').addEventListener('click', runMk);
-      runMk();
-
-      // Mastered toggle
-      const refreshMasterButtons = () => {
-        document.querySelectorAll('[data-master]').forEach(btn => {
-          const id = btn.dataset.master;
-          const ok = Boolean(store.mastered[id]);
-          btn.textContent = ok ? '✓ 已掌握' : '☆ 标记已掌握';
-          btn.classList.toggle('green', ok);
-        });
-        updateProgress();
-      };
-      document.addEventListener('click', e => {
-        const btn = e.target.closest('[data-master]');
-        if (!btn) return;
-        const id = btn.dataset.master;
-        store.mastered[id] = !store.mastered[id];
-        save();
-        refreshMasterButtons();
+      // Mode toggle
+      const modeBtn = document.getElementById('code-mode-btn');
+      modeBtn.addEventListener('click', () => {
+        quizMode = !quizMode;
+        modeBtn.textContent = quizMode
+          ? '代码模式：挖空默写中（点此切直接背）'
+          : '代码模式：直接背答案（点此切默写）';
+        renderCode();
       });
 
-      // Render Code Completion sets
-      let showWordBank = true;
-      let activeInput = null;
-
-      const isBlankRight = (setObj, idx, val) => {
-        const v = norm(val);
-        return setObj.blanks[idx].ans.some(a => norm(a) === v);
-      };
-
-      const renderCodeSets = () => {
-        const container = document.getElementById('code-container');
-        container.innerHTML = CODE_SETS.map((s, si) => {
-          const ansArr = store.answers[s.id] || s.blanks.map(() => '');
-          const graded = Boolean(store.graded[s.id]);
-          let rightCnt = 0;
-          if (graded) {
-            s.blanks.forEach((_, bi) => { if (isBlankRight(s, bi, ansArr[bi])) rightCnt++; });
-          }
-          const linesHtml = s.lines.map((line, li) => {
-            const isComment = line.trim().startsWith('#');
-            let rendered = esc(line).replace(/\{\{(\d+)\}\}/g, (_, biStr) => {
-              const bi = Number(biStr);
-              const val = ansArr[bi] || '';
+      function renderCode() {
+        const wrap = document.getElementById('code-list');
+        wrap.innerHTML = CODE_SETS.map((s, si) => {
+          const arr = userAns[s.id] || s.blanks.map(() => '');
+          const isGraded = Boolean(graded[s.id]);
+          const codeLines = s.lines.map((line, li) => {
+            const isCm = line.trim().startsWith('#');
+            let htmlLine = esc(line).replace(/\{\{(\d+)\}\}/g, (_, idxStr) => {
+              const bi = Number(idxStr);
+              if (!quizMode) {
+                return `<span class="ans-pill"><sub>空${bi+1}</sub>${esc(s.blanks[bi].ans[0])}</span>`;
+              }
+              const val = arr[bi] || '';
               let cls = '';
-              if (graded) cls = isBlankRight(s, bi, val) ? 'ok' : 'bad';
-              return `<input class="blank-in ${cls}" data-set="${s.id}" data-bi="${bi}" value="${esc(val)}" placeholder="空 (${bi+1}) ${esc(s.blanks[bi].hint)}" autocomplete="off" spellcheck="false">`;
+              if (isGraded) cls = isOk(s, bi, val) ? 'ok' : 'bad';
+              return `<input class="blank-in ${cls}" data-set="${s.id}" data-bi="${bi}" value="${esc(val)}" placeholder="空${bi+1} ${esc(s.blanks[bi].hint)}" autocomplete="off" spellcheck="false">`;
             });
-            if (isComment) rendered = `<span class="cm">${rendered}</span>`;
-            return `<div class="code-line"><span class="ln">${li + 1}</span><span>${rendered}</span></div>`;
+            if (isCm) htmlLine = `<span class="c-cm">${htmlLine}</span>`;
+            return `<div class="c-line"><span class="c-ln">${li + 1}</span><span>${htmlLine}</span></div>`;
           }).join('');
 
-          // Deterministic shuffled wordbank per set
-          const wbOrder = s.blanks.map((b, bi) => ({ text: b.ans[0], key: ((bi * 7 + si * 3) % 11) }))
-            .sort((a, b) => a.key - b.key);
+          const explainHtml = (!quizMode || isGraded)
+            ? `<ul class="explain-list">` + s.blanks.map((b, bi) => {
+                let cls = '';
+                let status = `<b>空 ${(bi+1)} 答案：<code>${esc(b.ans[0])}</code></b>`;
+                if (quizMode && isGraded) {
+                  const ok = isOk(s, bi, arr[bi]);
+                  cls = ok ? 'ok' : 'bad';
+                  status = ok
+                    ? `<b>空 ${bi+1}：✓ 回答正确（<code>${esc(b.ans[0])}</code>）</b>`
+                    : `<b>空 ${bi+1}：✕ 正确答案是 <code>${esc(b.ans[0])}</code></b>`;
+                }
+                return `<li class="${cls}">${status}<br>${b.explain}</li>`;
+              }).join('') + `</ul>`
+            : '';
 
-          const fbHtml = graded ? `<div class="fb-list">` + s.blanks.map((b, bi) => {
-            const ok = isBlankRight(s, bi, ansArr[bi]);
-            return `<div class="fb-item ${ok ? 'ok' : 'bad'}">
-              <b>空 (${bi+1})：${ok ? '✓ 正确' : '✕ 参考答案：<code>' + esc(b.ans[0]) + '</code>'}</b>
-              <div style="margin-top:3px;color:var(--text-2)">${b.explain}</div>
-            </div>`;
-          }).join('') + `</div>` : '';
+          const actionsHtml = quizMode
+            ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+                <button class="btn primary" data-grade="${s.id}">批改这 5 个空并看解析</button>
+                <button class="btn" data-reset="${s.id}">清空重写</button>
+              </div>`
+            : '';
 
-          return `<article class="card" id="${s.id}">
-            <div class="card-head">
-              <div>
-                <span class="pill">${esc(s.badge)}</span>
-                ${graded ? `<span class="pill ${rightCnt === 5 ? 'green' : 'amber'}">得分 ${rightCnt}/5</span>` : ''}
-                <h3>实战 0${si+1}：${esc(s.title)}</h3>
-              </div>
-              <button class="btn sm" data-master="${s.id}">☆ 标记已掌握</button>
+          return `<section class="q-card" id="${s.id}">
+            <div class="q-header">
+              <h2 class="q-title">代码 ${si+1} · ${esc(s.title)}</h2>
+              <span class="badge">${esc(s.badge)}</span>
             </div>
-            <p style="margin:0 0 6px;font-size:13.5px;color:var(--text-2)">${esc(s.desc)}</p>
-            ${showWordBank ? `<div class="wordbank" data-wb="${s.id}"><span style="font-size:12.5px;color:var(--muted);align-self:center">备选词库（点击填入当前空）：</span>${wbOrder.map(w => `<button type="button" class="wb-chip" data-fill="${esc(w.text)}" data-set="${s.id}">${esc(w.text)}</button>`).join('')}</div>` : ''}
-            <div class="code-wrap">${linesHtml}</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn primary sm" data-grade="${s.id}">批改本题并看解析</button>
-              <button class="btn sm" data-reveal="${s.id}">直接填入标准答案</button>
-              <button class="btn sm" data-clear="${s.id}">重置本题</button>
+            <div class="guide-box">
+              <div class="box-label">零基础套路攻略</div>
+              <div>${s.strategy}</div>
             </div>
-            ${fbHtml}
-          </article>`;
+            <div class="code-box">${codeLines}</div>
+            ${actionsHtml}
+            ${explainHtml}
+          </section>`;
         }).join('');
-        refreshMasterButtons();
-      };
+      }
 
-      document.getElementById('code-container').addEventListener('focusin', e => {
-        if (e.target.classList.contains('blank-in')) activeInput = e.target;
-      });
-      document.getElementById('code-container').addEventListener('input', e => {
+      document.getElementById('code-list').addEventListener('input', e => {
         const inp = e.target.closest('.blank-in');
         if (!inp) return;
         const sid = inp.dataset.set, bi = Number(inp.dataset.bi);
-        if (!store.answers[sid]) store.answers[sid] = ['', '', '', '', ''];
-        store.answers[sid][bi] = inp.value;
-        save();
+        if (!userAns[sid]) userAns[sid] = ['', '', '', '', ''];
+        userAns[sid][bi] = inp.value;
       });
-      document.getElementById('code-container').addEventListener('click', e => {
-        const wb = e.target.closest('.wb-chip');
-        if (wb) {
-          const sid = wb.dataset.set;
-          const val = wb.dataset.fill;
-          let target = (activeInput && activeInput.dataset.set === sid) ? activeInput : null;
-          if (!target) {
-            const inputs = [...document.querySelectorAll(`.blank-in[data-set="${sid}"]`)];
-            target = inputs.find(i => !i.value.trim()) || inputs[0];
-          }
-          if (target) {
-            target.value = val;
-            const bi = Number(target.dataset.bi);
-            if (!store.answers[sid]) store.answers[sid] = ['', '', '', '', ''];
-            store.answers[sid][bi] = val;
-            save();
-            // Move focus to next empty blank
-            const inputs = [...document.querySelectorAll(`.blank-in[data-set="${sid}"]`)];
-            const nxt = inputs.find(i => !i.value.trim());
-            if (nxt) { nxt.focus(); activeInput = nxt; }
-          }
-          return;
-        }
-        const gbtn = e.target.closest('[data-grade]');
-        if (gbtn) {
-          store.graded[gbtn.dataset.grade] = true;
-          save();
-          renderCodeSets();
-          return;
-        }
-        const rbtn = e.target.closest('[data-reveal]');
-        if (rbtn) {
-          const sid = rbtn.dataset.reveal;
-          const s = CODE_SETS.find(x => x.id === sid);
-          store.answers[sid] = s.blanks.map(b => b.ans[0]);
-          store.graded[sid] = true;
-          save();
-          renderCodeSets();
-          return;
-        }
-        const cbtn = e.target.closest('[data-clear]');
-        if (cbtn) {
-          const sid = cbtn.dataset.clear;
-          store.answers[sid] = ['', '', '', '', ''];
-          store.graded[sid] = false;
-          save();
-          renderCodeSets();
+      document.getElementById('code-list').addEventListener('click', e => {
+        const g = e.target.closest('[data-grade]');
+        if (g) { graded[g.dataset.grade] = true; renderCode(); return; }
+        const r = e.target.closest('[data-reset]');
+        if (r) {
+          const sid = r.dataset.reset;
+          userAns[sid] = ['', '', '', '', ''];
+          graded[sid] = false;
+          renderCode();
         }
       });
 
-      document.getElementById('toggle-wb').addEventListener('change', e => {
-        showWordBank = e.target.checked;
-        renderCodeSets();
-      });
-      document.getElementById('reset-all-code').addEventListener('click', () => {
-        if (!confirm('确定清空全部 8 套代码填空作答记录吗？')) return;
-        store.answers = {};
-        store.graded = {};
-        save();
-        renderCodeSets();
-      });
-
-      function updateProgress() {
-        const calcDone = ['calc-1','calc-2','calc-3','calc-4'].filter(k => store.mastered[k]).length;
-        let blankOk = 0;
-        CODE_SETS.forEach(s => {
-          if (!store.graded[s.id]) return;
-          const arr = store.answers[s.id] || [];
-          s.blanks.forEach((_, bi) => { if (isBlankRight(s, bi, arr[bi])) blankOk++; });
-        });
-        document.getElementById('prog-summary').innerHTML =
-          `计算掌握 <b>${calcDone}/4</b> · 代码答对 <b>${blankOk}/40</b>`;
-      }
-
-      renderCodeSets();
+      renderCode();
     })();
   </script>
 </body>
